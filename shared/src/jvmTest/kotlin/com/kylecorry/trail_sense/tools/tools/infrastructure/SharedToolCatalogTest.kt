@@ -4,12 +4,14 @@ import com.kylecorry.trail_sense.shared.text.ComposeAppStrings
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.test.runTest
 
 class SharedToolCatalogTest {
     @Test
-    fun sharedHostsDoNotOfferClockOrLightMeter() {
+    fun sharedHostsDoNotOfferClockOrLightMeter() = runTest {
+        val strings = ComposeAppStrings.load { it.name }
         val ids = sharedTools(
-            ComposeAppStrings { it.name },
+            strings,
             hasMotion = true,
             hasCompass = true,
             hasTorch = true,

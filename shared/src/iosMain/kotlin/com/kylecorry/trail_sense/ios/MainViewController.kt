@@ -14,7 +14,8 @@ import com.kylecorry.trail_sense.tools.offline_maps.infrastructure.openNativeMap
 import com.kylecorry.trail_sense.settings.backup.FilePortableBackup
 import com.kylecorry.trail_sense.shared.images.IosAppImages
 import com.kylecorry.trail_sense.shared.images.ComposeBundledImages
-import com.kylecorry.trail_sense.shared.text.ComposeAppStrings
+import com.kylecorry.trail_sense.shared.text.AppStrings
+import com.kylecorry.trail_sense.shared.text.loadIosAppStrings
 import com.kylecorry.trail_sense.shared.text.IosPlatformFormats
 import com.kylecorry.trail_sense.shared.generated.resources.Res
 import com.kylecorry.trail_sense.shared.generated.resources.backtrack
@@ -29,6 +30,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.AVFoundation.*
 import platform.CoreMotion.CMMotionManager
@@ -40,12 +42,12 @@ interface IosBacktrackActivity {
 }
 
 @OptIn(ExperimentalForeignApi::class)
-fun MainViewController(
+private fun registerIosApp(
     databasePath: String,
     turnBackScheduler: IosTurnBackScheduler?,
-    backtrackActivity: IosBacktrackActivity
-): UIViewController {
-    val strings = ComposeAppStrings()
+    backtrackActivity: IosBacktrackActivity,
+    strings: AppStrings
+) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val database = iosAppDatabase(databasePath)
     val files = appFiles()
@@ -83,10 +85,24 @@ fun MainViewController(
             ).also { backtrack -> scope.launch { backtrack.restart() } }
         }
     )
+}
 
+fun MainViewController(
+    databasePath: String,
+    turnBackScheduler: IosTurnBackScheduler?,
+    backtrackActivity: IosBacktrackActivity
+): UIViewController {
     return ComposeUIViewController {
-        CompositionLocalProvider(LocalLinearCompassAvailable provides false) {
-            SharedApp(strings, bindNavigation = { BindSharedAppActions(it, iosAppActions) })
+        AppStringStartup(
+            load = {
+                withContext(Dispatchers.Default) { loadIosAppStrings() }.also {
+                    registerIosApp(databasePath, turnBackScheduler, backtrackActivity, it)
+                }
+            }
+        ) { strings ->
+            CompositionLocalProvider(LocalLinearCompassAvailable provides false) {
+                SharedApp(strings, bindNavigation = { BindSharedAppActions(it, iosAppActions) })
+            }
         }
     }
 }

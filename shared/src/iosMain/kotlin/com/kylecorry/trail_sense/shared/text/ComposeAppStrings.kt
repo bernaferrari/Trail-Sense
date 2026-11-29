@@ -1,3 +1,3 @@
 package com.kylecorry.trail_sense.shared.text
 
-fun ComposeAppStrings(): ComposeAppStrings = ComposeAppStrings(::iosSystemString)
+internal suspend fun loadIosAppStrings() = ComposeAppStrings.load(::iosSystemString)

@@ -20,10 +20,12 @@ import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.filesDir
 import io.github.vinceglb.filekit.path
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-fun main() {
+suspend fun main() {
     FileKit.init(appId = "com.kylecorry.trail_sense")
-    val strings = ComposeAppStrings(::portableSystemString)
+    val strings = withContext(Dispatchers.Default) { ComposeAppStrings.load(::portableSystemString) }
     val database = jvmAppDatabase(FileKit.filesDir.path + "/trail-sense.db")
     val files = appFiles()
     registerSharedApp(
