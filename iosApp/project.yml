@@ -3,6 +3,15 @@ options:
   bundleIdPrefix: com.kylecorry
   deploymentTarget:
     iOS: '26.0'
+schemes:
+  TrailSense:
+    build:
+      targets:
+        TrailSense: all
+    test:
+      targets:
+        - TrailSenseTests
+        - TrailSenseUITests
 targets:
   TrailSense:
     type: application
@@ -57,3 +66,24 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.kylecorry.trailsense.ios.backtrack
         SWIFT_VERSION: '5.0'
         APPLICATION_EXTENSION_API_ONLY: YES
+  TrailSenseTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TrailSenseTests]
+    dependencies:
+      - target: TrailSense
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.kylecorry.trailsense.ios.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Trail Sense.app/Trail Sense
+  TrailSenseUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TrailSenseUITests]
+    dependencies:
+      - target: TrailSense
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.kylecorry.trailsense.ios.uitests
