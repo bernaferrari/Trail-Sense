@@ -105,8 +105,8 @@ internal fun SharedApp(
             }) {
                 Box(Modifier.fillMaxSize()) {
                     SharedNavigationDisplay(navigator, Modifier.fillMaxSize()) { route ->
-                        val destinationHost = remember(route, navigator, lifecycleOwner, host, scope) {
-                            SharedComposeDestinationHost(navigator, lifecycleOwner, route, host, scope)
+                        val destinationHost = remember(route, navigator, lifecycleOwner, host, scope, strings) {
+                            SharedComposeDestinationHost(navigator, lifecycleOwner, route, host, scope, strings)
                         }
                         val back: (() -> Unit)? = if (route != navigator.startRoute && tabs.none { it.route == route }) {
                             { if (navigator.currentRoute == route) navigator.navigateUp() }

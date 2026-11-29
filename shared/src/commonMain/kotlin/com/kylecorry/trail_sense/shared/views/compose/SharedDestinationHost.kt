@@ -11,11 +11,13 @@ import androidx.lifecycle.LifecycleOwner
 import com.kylecorry.trail_sense.shared.camera.SharedCameraCaptureOverlay
 import com.kylecorry.trail_sense.shared.camera.rememberSharedPermissionRequester
 import com.kylecorry.trail_sense.shared.camera.saveCapturedPhotoToCache
+import com.kylecorry.trail_sense.shared.generated.resources.*
 import com.kylecorry.trail_sense.shared.navigation.Route
 import com.kylecorry.trail_sense.shared.navigation.TrailSenseNavigator
 import com.kylecorry.trail_sense.shared.sharing.ActionItem
 import com.kylecorry.trail_sense.shared.sharing.ActionSheetContent
 import com.kylecorry.trail_sense.shared.sharing.pickImageFile
+import com.kylecorry.trail_sense.shared.text.AppStrings
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -37,6 +39,7 @@ class SharedComposeDestinationHost(
     override val route: Route,
     private val appHost: AppHost,
     private val scope: CoroutineScope,
+    private val strings: AppStrings,
     private val onOpenWidgets: () -> Unit = {},
     private val onReloadTheme: () -> Unit = {}
 ) : TrailSenseDestinationHost {
@@ -57,7 +60,14 @@ class SharedComposeDestinationHost(
     }
 
     override fun explainPermissionDenied(permission: AppPermission) {
-        showMessage(permission.name)
+        showMessage(strings.get(when (permission) {
+            AppPermission.Camera -> Res.string.camera_permission_denied
+            AppPermission.ActivityRecognition -> Res.string.activity_recognition_permission_denied
+            AppPermission.ExactAlarms -> Res.string.exact_alarm_permission_denied
+            AppPermission.Backtrack -> Res.string.backtrack_no_permission
+            AppPermission.BackgroundLocation -> Res.string.background_location_access_needed
+            AppPermission.IgnoreBatteryOptimizations -> Res.string.battery_settings_limit_accuracy
+        }))
     }
 
     override fun showMessage(message: String, long: Boolean) {

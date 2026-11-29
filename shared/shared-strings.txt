@@ -1396,3 +1396,9 @@ simplifying
 waypoints_deleted
 offline_map_pdf_page_title
 offline_map_pdf_page_number
+camera_permission_denied
+activity_recognition_permission_denied
+exact_alarm_permission_denied
+background_location_access_needed
+copied_to_clipboard_toast
+could_not_copy_to_clipboard

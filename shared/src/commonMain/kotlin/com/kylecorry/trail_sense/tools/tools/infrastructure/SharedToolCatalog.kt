@@ -164,11 +164,6 @@ fun sharedTools(
         additionalRoutes = listOf(Route.TideList::class, Route.CreateTide::class)
     ),
     SharedTool(
-        ToolIds.CLOCK, strings.get(Res.string.tool_clock_title), TrailIcons.ToolClock,
-        Route.Clock, ToolCategory.Time, guideId = RawTexts.guide_tool_clock,
-        settingsRoute = Route.ClockSettings
-    ),
-    SharedTool(
         ToolIds.WATER_BOIL_TIMER, strings.get(Res.string.water_boil_timer), TrailIcons.ToolBoil,
         Route.WaterPurification, ToolCategory.Time, guideId = RawTexts.guide_tool_water_boil_timer,
         settingsRoute = Route.WaterBoilSettings
@@ -272,10 +267,6 @@ fun sharedTools(
         ToolIds.METAL_DETECTOR, strings.get(Res.string.tool_metal_detector_title), TrailIcons.ToolMetalDetector,
         Route.MetalDetector, ToolCategory.Other, guideId = RawTexts.guide_tool_metal_detector
     ) else null,
-    SharedTool(
-        ToolIds.LIGHT_METER, strings.get(Res.string.tool_light_meter_title), TrailIcons.Flashlight,
-        Route.LightMeter, ToolCategory.Other, guideId = RawTexts.guide_tool_light_meter
-    ),
     SharedTool(
         ToolIds.DIAGNOSTICS, strings.get(Res.string.diagnostics), TrailIcons.Sensors,
         Route.Diagnostics, ToolCategory.Other, guideId = RawTexts.guide_tool_diagnostics

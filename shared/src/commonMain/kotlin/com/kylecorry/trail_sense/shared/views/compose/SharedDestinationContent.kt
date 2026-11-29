@@ -62,7 +62,6 @@ import com.kylecorry.trail_sense.settings.ui.CalibrateBarometerToolScreen
 import com.kylecorry.trail_sense.settings.ui.CameraSettingsToolScreen
 import com.kylecorry.trail_sense.settings.ui.CellSignalSettingsToolScreen
 import com.kylecorry.trail_sense.settings.ui.ClinometerSettingsToolScreen
-import com.kylecorry.trail_sense.settings.ui.ClockSettingsToolScreen
 import com.kylecorry.trail_sense.settings.ui.CompassCalibrationContent
 import com.kylecorry.trail_sense.settings.ui.ErrorSettingsToolScreen
 import com.kylecorry.trail_sense.settings.ui.FlashlightSettingsToolScreen
@@ -119,7 +118,6 @@ import com.kylecorry.trail_sense.tools.cliffheight.ui.CliffHeightToolScreen
 import com.kylecorry.trail_sense.tools.climate.ui.ClimateToolScreen
 import com.kylecorry.trail_sense.tools.clinometer.ui.ClinometerView
 import com.kylecorry.trail_sense.tools.clinometer.ui.ClinometerViewModel
-import com.kylecorry.trail_sense.tools.clock.ui.ClockScreen
 import com.kylecorry.trail_sense.tools.clouds.infrastructure.persistence.CloudRepo
 import com.kylecorry.trail_sense.tools.clouds.ui.CloudScreen
 import com.kylecorry.trail_sense.tools.clouds.ui.CloudViewModel
@@ -137,7 +135,6 @@ import com.kylecorry.trail_sense.tools.flashlight.ui.ScreenLight
 import com.kylecorry.trail_sense.tools.guide.ui.GuideListToolScreen
 import com.kylecorry.trail_sense.tools.guide.ui.GuideScreen
 import com.kylecorry.trail_sense.tools.level.ui.LevelScreen
-import com.kylecorry.trail_sense.tools.light.ui.LightMeterScreen
 import com.kylecorry.trail_sense.tools.lightning.ui.LightningScreen
 import com.kylecorry.trail_sense.tools.metaldetector.ui.MetalDetectorToolScreen
 import com.kylecorry.trail_sense.tools.navigation.domain.Destination
@@ -307,19 +304,7 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
         Route.Clinometer -> SharedClinometerScreen(modifier)
         Route.Declination -> DeclinationScreen(modifier)
         Route.SolarPanel -> SolarPanelScreen(modifier)
-        Route.Clock -> {
-            val sensorService = remember { getAppService<SensorService>() }
-            val gps = remember(sensorService) { sensorService.getGPS() }
-            ClockScreen(
-                formatService = formatter,
-                prefs = userPrefs,
-                gps = gps,
-                isGpsTimedOut = { false },
-                getGpsTime = { Clock.System.now() },
-                requestExactAlarms = { it(true) },
-                onScheduleNextMinute = null
-            )
-        }
+        Route.Clock, Route.ClockSettings -> UnsupportedSharedToolScreen(appString(Res.string.tool_clock_title))
         Route.WaterPurification -> WaterPurificationToolScreen()
         Route.TurnBack -> TurnBackToolScreen(remember { getAppService() })
         Route.WhiteNoise -> WhiteNoiseScreen(modifier)
@@ -344,7 +329,7 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
         }
         Route.Whistle -> SharedWhistleScreen(modifier)
         Route.MetalDetector -> MetalDetectorToolScreen(modifier)
-        Route.LightMeter -> LightMeterScreen(modifier)
+        Route.LightMeter -> UnsupportedSharedToolScreen(appString(Res.string.tool_light_meter_title))
         Route.Convert -> ConvertScreen(modifier)
         Route.Ballistics -> BallisticsScreen(modifier)
 
@@ -394,16 +379,12 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
                 onShare = { beacon ->
                     val text = "${beacon.name}: ${formatter.formatLocation(beacon.coordinate)}"
                     coroutineScope.launch {
-                        val chosen = chooseAction(
-                            title = beacon.name,
-                            actions = listOf(
-                                ActionItem("Share", Icons.Default.Share) {},
-                                ActionItem("QR Code", Icons.Default.QrCode) {}
-                            )
-                        )
-                        when (chosen?.name) {
-                            "Share" -> shareText(beacon.name, text)
-                            "QR Code" -> navigator.navigate(Route.ViewQr(beacon.name, GeoUri.from(beacon).toString()))
+                        val send = ActionItem(strings.get(Res.string.share_ellipsis), Icons.Default.Share) {}
+                        val qr = ActionItem(strings.get(Res.string.qr_code), Icons.Default.QrCode) {}
+                        when (chooseAction(title = beacon.name, actions = listOf(send, qr))) {
+                            send -> shareText(beacon.name, text)
+                            qr -> navigator.navigate(Route.ViewQr(beacon.name, GeoUri.from(beacon).toString()))
+                            else -> Unit
                         }
                     }
                 }
@@ -443,7 +424,7 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
                 onCopyError = {
                     coroutineScope.launch {
                         val copied = copyToClipboard(r.error)
-                        showMessage(if (copied) "Copied error details" else "Could not copy error details")
+                        showMessage(strings.get(if (copied) Res.string.copied_to_clipboard_toast else Res.string.could_not_copy_to_clipboard))
                     }
                 },
                 onViewDetails = { Alerts.dialog(host, diagnosticsTitle, r.error, cancelText = null) },
@@ -473,7 +454,6 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
         Route.ClinometerSettings -> ClinometerSettingsToolScreen()
         Route.BubbleLevelSettings -> BubbleLevelSettingsToolScreen(userPrefs.bubbleLevel, formatter)
         Route.RulerSettings -> RulerSettingsToolScreen()
-        Route.ClockSettings -> ClockSettingsToolScreen()
         Route.TurnBackSettings -> TurnBackSettingsToolScreen()
         Route.WaterBoilSettings -> WaterBoilSettingsToolScreen()
         Route.ThermometerSettings -> ThermometerSettingsToolScreen()
@@ -1121,7 +1101,6 @@ private fun SharedSettingsHubScreen(modifier: Modifier = Modifier) {
         if (catalog.isToolAvailable(ToolIds.CLINOMETER)) appString(Res.string.clinometer_title) to Route.ClinometerSettings else null,
         if (catalog.isToolAvailable(ToolIds.BUBBLE_LEVEL)) appString(Res.string.tool_bubble_level_title) to Route.BubbleLevelSettings else null,
         appString(Res.string.tool_ruler_title) to Route.RulerSettings,
-        appString(Res.string.tool_clock_title) to Route.ClockSettings,
         if (catalog.isToolAvailable(ToolIds.TURN_BACK)) appString(Res.string.tool_turn_back) to Route.TurnBackSettings else null,
         appString(Res.string.water_boil_timer) to Route.WaterBoilSettings,
         appString(Res.string.tool_thermometer_title) to Route.ThermometerSettings,

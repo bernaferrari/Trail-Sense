@@ -25,12 +25,14 @@
     <string name="plugin_name">Plugin: %s</string>
     <!--Dialogs-->
     <string name="copied_to_clipboard_toast">Copied to clipboard</string>
+    <string name="could_not_copy_to_clipboard">Could not copy to clipboard</string>
     <string name="plugin_connect_title">Connect plugin?</string>
     <string name="plugin_connect_message">Only connect to %s if you trust it.</string>
     <string name="plugin_disconnect_title">Disconnect plugin?</string>
     <string name="plugin_disconnect_message">Disconnect %s?</string>
     <!--Permissions-->
     <string name="access_background_location">Update location settings</string>
+    <string name="background_location_access_needed">Allow background location in Settings to use this feature.</string>
     <string name="access_background_location_rationale">Trail Sense uses location data in the background for the sea level pressure calibration in weather monitoring and to provide more accurate sunset alerts. [View Privacy Policy](https://kylecorry.com/Trail-Sense/privacy_policy.html)</string>
     <!--Disclaimer-->
     <string name="disclaimer_message_title">Disclaimer</string>

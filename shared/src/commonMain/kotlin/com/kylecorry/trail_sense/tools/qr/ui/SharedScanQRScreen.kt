@@ -36,10 +36,13 @@ import com.kylecorry.trail_sense.shared.toBeacon
 import com.kylecorry.trail_sense.shared.camera.SharedCameraController
 import com.kylecorry.trail_sense.shared.camera.SharedCameraPreview
 import com.kylecorry.trail_sense.shared.generated.resources.Res
+import com.kylecorry.trail_sense.shared.generated.resources.copied_to_clipboard_toast
+import com.kylecorry.trail_sense.shared.generated.resources.could_not_copy_to_clipboard
 import com.kylecorry.trail_sense.shared.generated.resources.qr_code_scanner
 import com.kylecorry.trail_sense.shared.sharing.copyToClipboard
 import com.kylecorry.trail_sense.shared.sharing.openExternalUrl
 import com.kylecorry.trail_sense.shared.sharing.pickImageFile
+import com.kylecorry.trail_sense.shared.text.LocalAppStrings
 import com.kylecorry.trail_sense.shared.text.SystemString
 import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.shared.text.systemString
@@ -62,6 +65,7 @@ fun SharedScanQRScreen(
     modifier: Modifier = Modifier
 ) {
     val effects = LocalScreenEffects.current
+    val strings = LocalAppStrings.current
     val scope = rememberCoroutineScope()
     var hasPermission by remember { mutableStateOf<Boolean?>(null) }
     var camera by remember { mutableStateOf<SharedCameraController?>(null) }
@@ -238,7 +242,7 @@ fun SharedScanQRScreen(
                                 }
                                 else -> {
                                     val copied = copyToClipboard(value)
-                                    effects.showMessage(if (copied) "Copied to clipboard" else "Could not copy")
+                                    effects.showMessage(strings.get(if (copied) Res.string.copied_to_clipboard_toast else Res.string.could_not_copy_to_clipboard))
                                 }
                             }
                         }

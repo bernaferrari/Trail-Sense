@@ -10,12 +10,6 @@ import com.kylecorry.trail_sense.shared.text.AppStrings
 
 import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.views.compose.drawCenteredText
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import com.kylecorry.trail_sense.shared.text.toDecimalInputOrNull
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseGroupShape
@@ -29,7 +23,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.lerp
 import kotlin.math.log10
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.graphics.shapes.Morph
 import com.kylecorry.trail_sense.shared.views.compose.toComposePath
 import androidx.compose.foundation.layout.Arrangement
@@ -108,7 +101,6 @@ fun LightMeterScreen(
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
-        lightSensor.start(::onReading)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
             lightSensor.stop(::onReading)
@@ -260,8 +252,7 @@ private fun lightScalePosition(lux: Float): Float {
 /**
  * The instrument: a sun inside a ring that fills along the worded light scale (dark, dim, indoor, daylight, with a
  * notch between each band and the two ends named). The sun is the reading made visible: an unlit grey disc in the
- * dark, it warms from primary to tertiary, grows, morphs into a rayed sun and spreads its halo as the light rises,
- * and it turns slowly.
+ * dark, it warms from primary to tertiary, grows, morphs into a rayed sun and spreads its halo as the light rises.
  * The reading sits under the sun and the verdict under the ring.
  */
 @Composable
@@ -292,14 +283,6 @@ private fun LightHero(
     val unlit = scheme.outlineVariant
     val warm = scheme.tertiary
     val sunMorph = remember { Morph(MaterialShapes.Circle, MaterialShapes.VerySunny) }
-    val turn = rememberInfiniteTransition(label = "sun")
-    val spin by turn.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(90_000, easing = LinearEasing), RepeatMode.Restart),
-        label = "sunSpin"
-    )
-
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -377,17 +360,15 @@ private fun LightHero(
                     dx = sunCenter.x - body / 2f,
                     dy = sunCenter.y - body / 2f
                 )
-                rotate(spin, pivot = sunCenter) {
-                    drawPath(
-                        shape,
-                        Brush.radialGradient(
-                            0f to lerp(sun, Color.White, 0.22f * b),
-                            1f to sun,
-                            center = sunCenter,
-                            radius = body / 2f
-                        )
+                drawPath(
+                    shape,
+                    Brush.radialGradient(
+                        0f to lerp(sun, Color.White, 0.22f * b),
+                        1f to sun,
+                        center = sunCenter,
+                        radius = body / 2f
                     )
-                }
+                )
             }
             Text(
                 text = luxText,
