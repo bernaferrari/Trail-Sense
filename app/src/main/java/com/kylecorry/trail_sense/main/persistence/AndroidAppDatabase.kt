@@ -6,7 +6,6 @@ import androidx.room3.migration.Migration
 import androidx.room3.useWriterConnection
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
-import kotlinx.coroutines.runBlocking
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.kylecorry.trail_sense.main.getAppService
@@ -34,11 +33,9 @@ object AndroidAppDatabase {
         }
     }
 
-    fun createCheckpoint(context: Context) {
-        runBlocking {
-            getInstance(context).useWriterConnection { transactor ->
-                transactor.usePrepared("pragma wal_checkpoint(full)") { it.step() }
-            }
+    suspend fun createCheckpoint(context: Context) {
+        getInstance(context).useWriterConnection { connection ->
+            connection.usePrepared("PRAGMA wal_checkpoint(FULL)") { it.step() }
         }
     }
 
@@ -591,8 +588,6 @@ object AndroidAppDatabase {
                 MIGRATION_60_61,
                 MIGRATION_61_62
             ))
-            // TODO: Temporary for the android tests, will remove once AppDatabase is injected with hilt
-            .allowMainThreadQueries()
             .build()
     }
 }

@@ -21,6 +21,7 @@ kotlin {
     }
 
     jvm {
+        testRuns["test"].executionTask.configure { useJUnitPlatform() }
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
@@ -75,6 +76,11 @@ kotlin {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.multiplatform.settings.test)
+        }
+        jvmTest.dependencies {
+            implementation(kotlin("test-junit5"))
+            runtimeOnly(libs.junit.jupiter.engine)
+            runtimeOnly(libs.junit.platform.launcher)
         }
     }
 }
