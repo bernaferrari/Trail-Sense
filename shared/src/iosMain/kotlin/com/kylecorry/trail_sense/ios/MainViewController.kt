@@ -34,6 +34,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.AVFoundation.*
 import platform.CoreMotion.CMMotionManager
+import platform.CoreMotion.CMPedometer
 import platform.UIKit.UIViewController
 
 interface IosBacktrackActivity {
@@ -60,6 +61,9 @@ private fun registerIosApp(
         formats = IosPlatformFormats(),
         hasMotion = CMMotionManager().deviceMotionAvailable,
         hasCamera = AVCaptureDevice.defaultDeviceWithMediaType(AVMediaTypeVideo) != null,
+        recentStepHistory = createIosStepHistory(),
+        hasStepCounter = CMPedometer.isStepCountingAvailable(),
+        canReadSteps = ::canReadIosSteps,
         mapFiles = SharedMapFiles(diskOfflineMapStorage(files), ::openNativeMapPdf),
         portableBackup = FilePortableBackup(database, files),
         createSunAlerts = { preferences, sensors ->

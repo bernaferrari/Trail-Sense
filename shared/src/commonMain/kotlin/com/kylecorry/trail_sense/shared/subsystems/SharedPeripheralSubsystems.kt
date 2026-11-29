@@ -359,22 +359,24 @@ class SharedPedometerSubsystem(
 
     override fun enable() {
         prefs.pedometer.isEnabled = true
+        _state.value = calculateState()
         ToolBroadcasts.broadcast(PedometerBroadcasts.PEDOMETER_ENABLED)
         syncSensorListener()
     }
 
     override fun disable() {
         prefs.pedometer.isEnabled = false
+        _state.value = calculateState()
         ToolBroadcasts.broadcast(PedometerBroadcasts.PEDOMETER_DISABLED)
         syncSensorListener()
     }
 
     override fun isDisabledDueToPermissions(): Boolean {
-        return !hasActivityPermissionCheck() && !prefs.isLowPowerModeOn
+        return hasStepCounterCheck() && !hasActivityPermissionCheck() && !prefs.isLowPowerModeOn
     }
 
     private fun syncSensorListener() {
-        val shouldListen = _state.value == FeatureState.On
+        val shouldListen = _state.value == FeatureState.On && hasStepCounterCheck() && hasActivityPermissionCheck()
         if (shouldListen && !listening) {
             listening = true
             lastSensorSteps = null

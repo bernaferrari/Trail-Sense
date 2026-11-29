@@ -29,7 +29,8 @@ class StepTrackerService(
     private val repository: IStepTrackerRepository,
     private val eventBus: IEventEmitter,
     private val preferences: IPedometerPreferences,
-    private val timeProvider: ZonedDateTimeProvider = SystemZonedDateTimeProvider()
+    private val timeProvider: ZonedDateTimeProvider = SystemZonedDateTimeProvider(),
+    private val recentHistory: HourlyStepHistory? = null
 ) : IStepTrackerService {
 
     private val stepMutex = Mutex()
@@ -53,14 +54,14 @@ class StepTrackerService(
         val hourlyStepCounts = mutableListOf<HourlyStepCount>()
         var hourStart = startTime
         while ((hourStart < endTime)) {
-            val hourEnd = hourStart.plus(1.hours)
+            val hourEnd = minOf(hourStart + 1.hours, endTime)
             val steps = buckets.sumOf { bucket ->
                 getProportionalSteps(bucket, hourStart, hourEnd).toDouble()
             }.roundToLong()
             hourlyStepCounts.add(HourlyStepCount(hourStart, hourEnd, steps))
             hourStart = hourEnd
         }
-        return hourlyStepCounts
+        return recentHistory?.resolve(hourlyStepCounts, timeProvider.getTime().instant, preferences.stepHistory) ?: hourlyStepCounts
     }
 
     private fun getProportionalSteps(

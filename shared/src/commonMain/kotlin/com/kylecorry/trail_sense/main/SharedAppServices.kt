@@ -74,6 +74,7 @@ import com.kylecorry.trail_sense.tools.paths.infrastructure.BacktrackRestarter
 import com.kylecorry.trail_sense.tools.paths.infrastructure.persistence.IPathRepo
 import com.kylecorry.trail_sense.tools.paths.infrastructure.persistence.IWaypointRepo
 import com.kylecorry.trail_sense.tools.paths.infrastructure.persistence.PathService
+import com.kylecorry.trail_sense.tools.pedometer.domain.HourlyStepHistory
 import com.kylecorry.trail_sense.tools.pedometer.domain.IStepTrackerService
 import com.kylecorry.trail_sense.tools.pedometer.domain.StepTrackerService
 import com.kylecorry.trail_sense.tools.pedometer.infrastructure.persistence.StepTrackerRepo
@@ -100,6 +101,9 @@ internal fun registerSharedApp(
     formats: PlatformFormats,
     hasMotion: Boolean = false,
     hasCamera: Boolean = false,
+    recentStepHistory: HourlyStepHistory? = null,
+    hasStepCounter: Boolean = false,
+    canReadSteps: () -> Boolean = { false },
     mapFiles: SharedMapFiles? = null,
     portableBackup: PortableBackup? = null,
     turnBackAlarm: TurnBackAlarm? = null,
@@ -143,7 +147,7 @@ internal fun registerSharedApp(
         override fun broadcast(eventId: String, data: EventData?) = ToolBroadcasts.broadcast(eventId, data)
     }
     val stepRepo = StepTrackerRepo(database.stepTrackerDao())
-    val stepService = StepTrackerService(stepRepo, eventEmitter, userPreferences.pedometer)
+    val stepService = StepTrackerService(stepRepo, eventEmitter, userPreferences.pedometer, recentHistory = recentStepHistory)
     DependencyRegistry.addSingleton(stepService)
     DependencyRegistry.addSingleton<IStepTrackerService>(stepService)
 
@@ -200,7 +204,14 @@ internal fun registerSharedApp(
     DependencyRegistry.addSingleton<IHapticSubsystem>(SharedHapticSubsystem())
     DependencyRegistry.addSingleton<IFlashlightSubsystem>(SharedFlashlightSubsystem(preferences, userPreferences))
     DependencyRegistry.addSingleton<IPedometerSubsystem>(
-        SharedPedometerSubsystem(preferences, userPreferences, stepService, sensorService)
+        SharedPedometerSubsystem(
+            preferences,
+            userPreferences,
+            stepService,
+            sensorService,
+            hasStepCounterCheck = { hasStepCounter },
+            hasActivityPermissionCheck = canReadSteps
+        )
     )
     DependencyRegistry.addSingleton<TonePlayerFactory>(SharedTonePlayerFactory())
     DependencyRegistry.addSingleton<WhiteNoisePlayer>(SharedWhiteNoisePlayer(preferences))
