@@ -94,6 +94,7 @@ fun CloudResultsScreen(
     subtitle: String,
     isLoading: Boolean,
     canSave: Boolean,
+    modifier: Modifier = Modifier,
     onDateClick: () -> Unit,
     onSave: () -> Unit,
     onSelectionChanged: (CloudGenus?, Boolean) -> Unit
@@ -121,7 +122,7 @@ fun CloudResultsScreen(
 
     TrailSensePage(
         title = title,
-        modifier = Modifier.testTag("cloud_title"),
+        modifier = modifier.testTag("cloud_title"),
         backLabel = appString(Res.string.back),
         actions = {
             IconButton(

@@ -850,6 +850,8 @@
     <string name="beacon_qr_import_instructions">Scan a QR code to import</string>
     <string name="no_qr_code_detected">No QR code detected</string>
     <string name="last_duration">Last %s</string>
+    <string name="could_not_read_cloud_photo">Could not read this photo. Choose the cloud type manually.</string>
+    <string name="could_not_save_cloud_observation">Could not save the observation. Try again.</string>
     <string name="elevation_history_length">Elevation history length</string>
     <string name="gps_signal_lost">GPS signal lost</string>
     <string name="quarter_moon">Quarter moon</string>

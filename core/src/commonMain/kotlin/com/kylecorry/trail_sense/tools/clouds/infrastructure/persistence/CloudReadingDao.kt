@@ -22,6 +22,9 @@ interface CloudReadingDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(cloud: CloudReadingEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(readings: List<CloudReadingEntity>)
+
     @Delete
     suspend fun delete(cloud: CloudReadingEntity)
 

@@ -118,9 +118,8 @@ import com.kylecorry.trail_sense.tools.cliffheight.ui.CliffHeightToolScreen
 import com.kylecorry.trail_sense.tools.climate.ui.ClimateToolScreen
 import com.kylecorry.trail_sense.tools.clinometer.ui.ClinometerView
 import com.kylecorry.trail_sense.tools.clinometer.ui.ClinometerViewModel
-import com.kylecorry.trail_sense.tools.clouds.infrastructure.persistence.CloudRepo
-import com.kylecorry.trail_sense.tools.clouds.ui.CloudScreen
-import com.kylecorry.trail_sense.tools.clouds.ui.CloudViewModel
+import com.kylecorry.trail_sense.tools.clouds.ui.SharedCloudResultsDestination
+import com.kylecorry.trail_sense.tools.clouds.ui.SharedCloudsScreen
 import com.kylecorry.trail_sense.tools.convert.ui.ConvertScreen
 import com.kylecorry.trail_sense.tools.declination.ui.DeclinationScreen
 import com.kylecorry.trail_sense.tools.diagnostics.ui.DiagnosticsToolScreen
@@ -172,7 +171,6 @@ import com.kylecorry.trail_sense.shared.sharing.ActionItem
 import com.kylecorry.trail_sense.shared.sharing.copyToClipboard
 import com.kylecorry.trail_sense.shared.sharing.openEmail
 import com.kylecorry.trail_sense.shared.sharing.openExternalUrl
-import com.kylecorry.trail_sense.shared.sharing.pickImageFile
 import com.kylecorry.trail_sense.shared.sharing.shareText
 import com.kylecorry.trail_sense.tools.mirror.ui.SharedMirrorCameraScreen
 import com.kylecorry.trail_sense.tools.packs.ui.SharedPackingListFiles
@@ -405,7 +403,8 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
         is Route.PhotoMaps -> if (getAppService<ToolCatalog>().isToolAvailable(ToolIds.OFFLINE_MAPS)) {
             SharedPhotoMapScreen(r.mapId)
         } else UnsupportedSharedToolScreen(appString(Res.string.photo_maps))
-        is Route.Clouds -> SharedCloudsScreen(modifier)
+        is Route.Clouds -> SharedCloudsScreen(r, modifier)
+        is Route.CloudResults -> SharedCloudResultsDestination(r, modifier)
         Route.Diagnostics, Route.SensorDetails -> DiagnosticsToolScreen(exportLogs = null)
         is Route.ErrorHandler -> {
             val coroutineScope = rememberCoroutineScope()
@@ -1031,49 +1030,6 @@ private fun SharedWhistleScreen(modifier: Modifier = Modifier) {
             }
         }
     }
-}
-
-@Composable
-private fun SharedCloudsScreen(modifier: Modifier = Modifier) {
-    val navigator = LocalNavigator.current
-    val effects = LocalScreenEffects.current
-    val scope = rememberCoroutineScope()
-    val cloudsTitle = appString(Res.string.clouds)
-    val repo = remember { getAppService<CloudRepo>() }
-    val viewModel = viewModel { CloudViewModel(repo) }
-    val clouds by viewModel.clouds.collectAsStateWithLifecycle()
-
-    CloudScreen(
-        subtitle = "48h",
-        clouds = clouds ?: emptyList(),
-        onGuideClick = {
-            navigator.navigate(Route.Guide(cloudsTitle, RawTexts.guide_tool_clouds))
-        },
-        onCameraClick = {
-            scope.launch {
-                val uri = effects.capturePhoto()
-                if (uri != null) {
-                    effects.showMessage("Photo captured")
-                }
-            }
-        },
-        onFileClick = {
-            scope.launch {
-                val picked = pickImageFile()
-                if (picked != null) {
-                    effects.showMessage("Selected ${picked.name}")
-                }
-            }
-        },
-        onManualClick = {},
-        onCloudClick = { viewModel.selectedCloudImage = it.value.genus },
-        onCloudImageClick = { viewModel.selectedCloudImage = it.value.genus },
-        onDeleteCloud = { viewModel.delete(it) },
-        selectedCloudImage = viewModel.selectedCloudImage,
-        onDismissCloudImage = { viewModel.selectedCloudImage = null },
-        modifier = modifier,
-        loaded = clouds != null
-    )
 }
 
 @Composable

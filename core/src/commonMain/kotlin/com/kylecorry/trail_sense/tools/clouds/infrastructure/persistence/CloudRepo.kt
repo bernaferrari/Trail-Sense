@@ -2,6 +2,7 @@ package com.kylecorry.trail_sense.tools.clouds.infrastructure.persistence
 
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
+import kotlin.time.Instant
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -9,6 +10,7 @@ import com.kylecorry.luna.concurrency.onIO
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
+import com.kylecorry.sol.science.meteorology.clouds.CloudGenus
 import com.kylecorry.sol.units.Reading
 import com.kylecorry.trail_sense.main.persistence.IReadingRepo
 
@@ -43,6 +45,11 @@ class CloudRepo(private val dao: CloudReadingDao) :
         }
         notifyReadingsChanged()
         id
+    }
+
+    suspend fun addObservations(genera: List<CloudGenus?>, time: Instant) = onIO {
+        dao.insertAll(genera.map { CloudReadingEntity(time, it) })
+        notifyReadingsChanged()
     }
 
     override suspend fun delete(reading: Reading<CloudObservation>) = onIO {

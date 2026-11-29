@@ -128,7 +128,7 @@ fun CloudScreen(
     subtitle: String,
     clouds: List<Reading<CloudObservation>>,
     onGuideClick: () -> Unit,
-    onCameraClick: () -> Unit,
+    onCameraClick: (() -> Unit)?,
     onFileClick: () -> Unit,
     onManualClick: () -> Unit,
     onCloudClick: (Reading<CloudObservation>) -> Unit,
@@ -504,7 +504,7 @@ private fun CloudScreenPreview() {
 private fun CloudCreateMenu(
     expanded: Boolean,
     onDismiss: () -> Unit,
-    onCameraClick: () -> Unit,
+    onCameraClick: (() -> Unit)?,
     onFileClick: () -> Unit,
     onManualClick: () -> Unit
 ) {
@@ -512,14 +512,16 @@ private fun CloudCreateMenu(
         expanded = expanded,
         onDismissRequest = onDismiss
     ) {
-        DropdownMenuItem(
-            text = { Text(appString(Res.string.camera)) },
-            leadingIcon = { Icon(TrailIcons.Camera, contentDescription = null) },
-            onClick = {
-                onDismiss()
-                onCameraClick()
-            }
-        )
+        if (onCameraClick != null) {
+            DropdownMenuItem(
+                text = { Text(appString(Res.string.camera)) },
+                leadingIcon = { Icon(TrailIcons.Camera, contentDescription = null) },
+                onClick = {
+                    onDismiss()
+                    onCameraClick()
+                }
+            )
+        }
         DropdownMenuItem(
             text = { Text(appString(Res.string.file)) },
             leadingIcon = { Icon(TrailIcons.File, contentDescription = null) },

@@ -1402,3 +1402,6 @@ exact_alarm_permission_denied
 background_location_access_needed
 copied_to_clipboard_toast
 could_not_copy_to_clipboard
+last_duration
+could_not_read_cloud_photo
+could_not_save_cloud_observation
