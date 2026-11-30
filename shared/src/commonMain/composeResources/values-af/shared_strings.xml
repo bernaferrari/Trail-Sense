@@ -210,6 +210,7 @@
     <string name="beacon_more_options">Nog opsies</string>
     <string name="beacon_search_clear">Vee soektog uit</string>
     <string name="calibration_chart_legend">Die gekleurde lyn is gekalibreerde lesings, die grys lyn is sensordata.</string>
+    <string name="camera_unavailable_description">Laat kameratoegang in instellings toe om hierdie hulpmiddel te gebruik.</string>
     <string name="cliff_again">Weer</string>
     <string name="cliff_falling">Val · %1$s</string>
     <string name="cliff_fell_for">Het %1$s geval</string>
@@ -308,6 +309,11 @@
     <string name="location_datum_value">Datum %s</string>
     <string name="location_satellites_label">Satelliete</string>
     <string name="location_updated_label">Bygewerk</string>
+    <string name="magnifier_allow_camera">Laat kamera toe</string>
+    <string name="magnifier_camera_needed_title">Vergrootglas het kameratoegang nodig</string>
+    <string name="magnifier_close_up">Nabyskoot</string>
+    <string name="magnifier_freeze">Vries</string>
+    <string name="magnifier_live">Regstreeks</string>
     <string name="map_empty_description">Voeg ’n foto, PDF of kaartlêer by om te sien waar jy is, selfs sonder sein.</string>
     <string name="map_options">Kaartopsies</string>
     <string name="metal_detected">Metaal bespeur</string>

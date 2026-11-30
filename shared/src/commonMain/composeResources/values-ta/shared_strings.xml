@@ -329,7 +329,10 @@
     <string name="calibrate_new_tide">புதிய அலைக்கு அளவீடு செய்யவா?</string>
     <string name="calibration_chart_legend">வண்ணக் கோடு அளவுதிருத்திய அளவீடுகள், சாம்பல் கோடு சென்சார் தரவு.</string>
     <string name="camera">கேமரா</string>
+    <string name="camera_capture">பிடிப்பு</string>
     <string name="camera_permission_denied">கேமரா இசைவு மறுக்கப்பட்டது, கேமரா அம்சங்களை இயக்க முடியவில்லை. நீங்கள் அதை அமைப்புகளில் இயக்கலாம்.</string>
+    <string name="camera_unavailable">கேமரா கிடைக்கவில்லை</string>
+    <string name="camera_unavailable_description">இந்தக் கருவியைப் பயன்படுத்த அமைப்புகளில் கேமரா அணுகலை அனுமதிக்கவும்.</string>
     <string name="candela_format">%s குறுவட்டு</string>
     <string name="category">வகை</string>
     <string name="category_clothing">ஆடை</string>
@@ -729,6 +732,11 @@
     <string name="magnetic_field_format_precise">%s</string>
     <string name="magnetic_north">காந்த வடக்கு</string>
     <string name="magnetic_north_description">காந்த வட துருவத்தை சுட்டிக்காட்டுகிறது. இது பெரும்பாலான திசைகாட்டிகளுடன் இணைந்துவிடும்.</string>
+    <string name="magnifier_allow_camera">கேமராவை அனுமதி</string>
+    <string name="magnifier_camera_needed_title">உருப்பெருக்கிக்கு கேமரா அணுகல் தேவை</string>
+    <string name="magnifier_close_up">நெருக்கமான காட்சி</string>
+    <string name="magnifier_freeze">உறைய வைக்கவும்</string>
+    <string name="magnifier_live">நேரலை</string>
     <string name="magnitude">வீச்சளவு</string>
     <string name="mammal">பாலூட்டி</string>
     <string name="manual">கையேடு</string>
@@ -857,6 +865,7 @@
     <string name="onboarding_private_by_design">உங்கள் இருப்பிடம் இந்தச் சாதனத்திலேயே இருக்கும். Trail Sense இணைய அணுகலைக் கேட்பதில்லை.</string>
     <string name="onboarding_setup_intro">வழிசெலுத்தல், வானிலை, வானியல், பாதுகாப்புக்கான ஆஃப்லைன் கருவிகள்.</string>
     <string name="one">1</string>
+    <string name="open_settings">திறந்த அமைப்புகள்</string>
     <string name="other">மற்றொன்று</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">அவுன்ச்</string>

@@ -294,7 +294,10 @@
     <string name="calibrate_new_tide">Kalibrer til et nyt tidevand?</string>
     <string name="calibration_chart_legend">Den farvede linje er kalibrerede målinger, den grå er sensordata.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Brug kamera</string>
     <string name="camera_permission_denied">Kameratilladelse nægtet, kan ikke aktivere kamerafunktioner. Du kan aktivere det i indstillinger.</string>
+    <string name="camera_unavailable">Kamera utilgængeligt</string>
+    <string name="camera_unavailable_description">Tillad kameraadgang i indstillingerne for at bruge dette værktøj.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategori</string>
     <string name="category_clothing">Beklædning</string>
@@ -602,6 +605,11 @@
     <string name="lunar_eclipses">Måneformørkelser</string>
     <string name="lux_format">%s lx</string>
     <string name="magnetic_field_format_precise">%s uT</string>
+    <string name="magnifier_allow_camera">Tillad kamera</string>
+    <string name="magnifier_camera_needed_title">Luppen skal have kameraadgang</string>
+    <string name="magnifier_close_up">Nærbillede</string>
+    <string name="magnifier_freeze">Frys</string>
+    <string name="magnifier_live">Live</string>
     <string name="manual">Manuelt</string>
     <string name="map_distance">Kort: %s</string>
     <string name="map_empty_description">Tilføj et foto, en PDF eller en kortfil for at se, hvor du er, selv uden dækning.</string>

@@ -319,6 +319,8 @@
     <string name="calibrate_compass_dialog_content">قم بتدوير هاتفك على شكل رقم 8 أو في جميع الاتجاهات عدة مرات، انقر على %s عند الانتهاء.</string>
     <string name="calibration_chart_legend">الخط الملون هو القراءات المعايرة، والرمادي بيانات المستشعر.</string>
     <string name="camera">الكاميرا</string>
+    <string name="camera_capture">التقاط</string>
+    <string name="camera_unavailable_description">اسمح بالوصول إلى الكاميرا من الإعدادات لاستخدام هذه الأداة.</string>
     <string name="candela_format">%s كانديلا</string>
     <string name="category">الفئة</string>
     <string name="category_clothing">الملابس</string>
@@ -551,6 +553,11 @@
     <string name="low_tide">الجزر المنخفض</string>
     <string name="lux_format">%s لوكس</string>
     <string name="magnetic_field_format_precise">%s ميكروتسلا</string>
+    <string name="magnifier_allow_camera">السماح بالكاميرا</string>
+    <string name="magnifier_camera_needed_title">تحتاج العدسة المكبرة إلى الوصول إلى الكاميرا</string>
+    <string name="magnifier_close_up">لقطة قريبة</string>
+    <string name="magnifier_freeze">تجميد</string>
+    <string name="magnifier_live">مباشر</string>
     <string name="manual">يدوي</string>
     <string name="map_auto_rotated">تم تعديل دوران الخريطة بالمعايرة</string>
     <string name="map_distance">الخريطة: %s</string>

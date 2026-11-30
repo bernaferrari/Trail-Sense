@@ -341,7 +341,10 @@
     <string name="calibrate_new_tide">Відкалібрувати новий приплив?</string>
     <string name="calibration_chart_legend">Кольорова лінія — відкалібровані показники, сіра — дані датчика.</string>
     <string name="camera">Камера</string>
+    <string name="camera_capture">Знімкувати</string>
     <string name="camera_permission_denied">Відмовлено в дозволі на камеру, дозвольте, щоб увімкнути функції камери. Ви можете надати дозвіл у налаштуваннях.</string>
+    <string name="camera_unavailable">Камера недоступна</string>
+    <string name="camera_unavailable_description">Дозвольте доступ до камери в налаштуваннях, щоб використовувати цей засіб.</string>
     <string name="candela_format">%s кандела</string>
     <string name="category">Категорія</string>
     <string name="category_clothing">Одяг</string>
@@ -692,6 +695,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Магнітна Північ</string>
     <string name="magnetic_north_description">Вказує на Північний магнітний полюс. Це буде узгоджено з більшістю компасів.</string>
+    <string name="magnifier_allow_camera">Дозволити камеру</string>
+    <string name="magnifier_camera_needed_title">Лупі потрібен доступ до камери</string>
+    <string name="magnifier_close_up">Великий план</string>
+    <string name="magnifier_freeze">Заморозити</string>
+    <string name="magnifier_live">Наживо</string>
     <string name="magnitude">Величина</string>
     <string name="manual">Вручну</string>
     <string name="map_auto_rotated">Обертання мапи відрегульовано за допомогою калібрування</string>

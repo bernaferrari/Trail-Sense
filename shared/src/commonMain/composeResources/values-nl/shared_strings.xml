@@ -351,7 +351,10 @@
     <string name="calibrate_new_tide">Kalibreren voor een nieuw tij?</string>
     <string name="calibration_chart_legend">De gekleurde lijn is de gekalibreerde meting; de grijze lijn is wat de sensor meldde.</string>
     <string name="camera">Camera</string>
+    <string name="camera_capture">Opname</string>
     <string name="camera_permission_denied">Cameratoestemming geweigerd, kan camerafuncties niet inschakelen. Je kunt het inschakelen in de instellingen.</string>
+    <string name="camera_unavailable">Camera niet beschikbaar</string>
+    <string name="camera_unavailable_description">Sta cameratoegang toe in de instellingen om dit hulpmiddel te gebruiken.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Categorie</string>
     <string name="category_clothing">Kleding</string>
@@ -771,6 +774,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Magnetisch noorden</string>
     <string name="magnetic_north_description">Wijst naar de magnetische Noordpool. Dit werkt met de meeste kompassen.</string>
+    <string name="magnifier_allow_camera">Camera toestaan</string>
+    <string name="magnifier_camera_needed_title">Vergrootglas heeft cameratoegang nodig</string>
+    <string name="magnifier_close_up">Close-up</string>
+    <string name="magnifier_freeze">Bevriezen</string>
+    <string name="magnifier_live">Live</string>
     <string name="magnitude">Omvang</string>
     <string name="mammal">Zoogdieren</string>
     <string name="manual">Handmatig</string>
@@ -914,6 +922,7 @@
     <string name="onboarding_private_by_design">Je locatie blijft op dit apparaat. Trail Sense vraagt geen internettoegang.</string>
     <string name="onboarding_setup_intro">Offline veldhulpmiddelen voor navigatie, weer, astronomie en veiligheid.</string>
     <string name="one">1</string>
+    <string name="open_settings">Instellingen openen</string>
     <string name="other">Anders</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Ons</string>
@@ -1412,6 +1421,7 @@
     <string name="tool_lightning_description">De afstand tot een blikseminslag meten</string>
     <string name="tool_lightning_title">Afstand tot blikseminslag</string>
     <string name="tool_long_press_hint_toast">Houd een hulpmiddel ingedrukt voor meer opties</string>
+    <string name="tool_magnifier_title">Vergrootglas</string>
     <string name="tool_metal_detector_title">Metaaldetector</string>
     <string name="tool_notes_title">Notities</string>
     <string name="tool_ruler_title">Liniaal</string>

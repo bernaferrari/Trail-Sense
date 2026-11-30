@@ -172,6 +172,7 @@ import com.kylecorry.trail_sense.shared.sharing.copyToClipboard
 import com.kylecorry.trail_sense.shared.sharing.openEmail
 import com.kylecorry.trail_sense.shared.sharing.openExternalUrl
 import com.kylecorry.trail_sense.shared.sharing.shareText
+import com.kylecorry.trail_sense.tools.magnifier.ui.SharedMagnifierScreen
 import com.kylecorry.trail_sense.tools.mirror.ui.SharedMirrorCameraScreen
 import com.kylecorry.trail_sense.tools.packs.ui.SharedPackingListFiles
 import com.kylecorry.trail_sense.tools.pedometer.ui.PedometerSettingsScreen
@@ -236,6 +237,8 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
             Res.string.tool_turn_back.takeUnless { catalog.isToolAvailable(ToolIds.TURN_BACK) }
         Route.FlashlightSettings ->
             Res.string.flashlight_title.takeUnless { catalog.isToolAvailable(ToolIds.FLASHLIGHT) }
+        Route.Magnifier ->
+            Res.string.tool_magnifier_title.takeUnless { catalog.isToolAvailable(ToolIds.MAGNIFIER) }
         else -> null
     }
     if (unavailableTitle != null) {
@@ -367,6 +370,10 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
             modifier = modifier
         )
         Route.MirrorCamera -> SharedMirrorCameraScreen(
+            onBack = { navigator.navigateUp() },
+            modifier = modifier
+        )
+        Route.Magnifier -> SharedMagnifierScreen(
             onBack = { navigator.navigateUp() },
             modifier = modifier
         )

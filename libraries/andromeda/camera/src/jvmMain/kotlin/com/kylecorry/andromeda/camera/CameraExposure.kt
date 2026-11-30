@@ -7,6 +7,7 @@ internal actual fun setCameraExposure(camera: CameraController, value: Float): U
     throw UnsupportedOperationException("Exposure compensation is unavailable on desktop")
 
 internal actual fun cameraManualFocusSupported(camera: CameraController): Boolean = false
+internal actual fun cameraTorchAvailable(camera: CameraController): Boolean = false
 internal actual fun setCameraFocus(camera: CameraController, position: Float?): Unit =
     throw UnsupportedOperationException("Focus control is unavailable on desktop")
 

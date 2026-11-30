@@ -34,6 +34,7 @@ targets:
         NSAlarmKitUsageDescription: Schedule the Turn Back, water boil, sunrise, and sunset alarms you enable in Trail Sense.
         UIBackgroundModes:
           - location
+          - audio
         NSCameraUsageDescription: Take photos, scan QR codes, and use the mirror or camera sightline in Trail Sense.
         NSPhotoLibraryUsageDescription: Import photos and QR codes from your library in Trail Sense.
         NSMotionUsageDescription: Measure device orientation, steps, and movement in Trail Sense tools.

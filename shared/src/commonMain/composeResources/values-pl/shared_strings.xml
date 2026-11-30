@@ -376,7 +376,10 @@
     <string name="calibrate_new_tide">Skalibrować do nowego przypływu?</string>
     <string name="calibration_chart_legend">Kolorowa linia to skalibrowane odczyty, szara to dane z czujnika.</string>
     <string name="camera">Aparat</string>
+    <string name="camera_capture">Przechwyć</string>
     <string name="camera_permission_denied">Odmówiono uprawnień dostępu do aparatu, nie można włączyć funkcji używających aparatu. Możesz to zmienić w ustawieniach.</string>
+    <string name="camera_unavailable">Aparat niedostępny</string>
+    <string name="camera_unavailable_description">Zezwól na dostęp do aparatu w ustawieniach, aby używać tego narzędzia.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategoria</string>
     <string name="category_clothing">Odzież</string>
@@ -785,6 +788,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Magnetyczna północ</string>
     <string name="magnetic_north_description">Wskaż na magnetyczny biegun północny. Zgodne z większością kompasów.</string>
+    <string name="magnifier_allow_camera">Zezwól na aparat</string>
+    <string name="magnifier_camera_needed_title">Lupa potrzebuje dostępu do aparatu</string>
+    <string name="magnifier_close_up">Zbliżenie</string>
+    <string name="magnifier_freeze">Zamroź</string>
+    <string name="magnifier_live">Na żywo</string>
     <string name="magnitude">Wielkość</string>
     <string name="mammal">Ssak</string>
     <string name="manual">Ręczny</string>
@@ -926,6 +934,7 @@
     <string name="onboarding_private_by_design">Twoja lokalizacja zostaje na tym urządzeniu. Trail Sense nie prosi o dostęp do internetu.</string>
     <string name="onboarding_setup_intro">Narzędzia offline do nawigacji, pogody, astronomii i bezpieczeństwa.</string>
     <string name="one">1</string>
+    <string name="open_settings">Otwórz ustawienia</string>
     <string name="other">Inne</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Uncje</string>
@@ -1414,6 +1423,7 @@
     <string name="tool_lightning_description">Zmierz odległość od uderzenia pioruna</string>
     <string name="tool_lightning_title">Odległość uderzenia pioruna</string>
     <string name="tool_long_press_hint_toast">Przytrzymaj narzędzie, aby wyświetlić więcej opcji</string>
+    <string name="tool_magnifier_title">Lupa</string>
     <string name="tool_metal_detector_title">Wykrywacz metalu</string>
     <string name="tool_notes_title">Notatki</string>
     <string name="tool_ruler_title">Linijka</string>

@@ -354,7 +354,10 @@
     <string name="calibrate_new_tide">Calibrate to a new tide?</string>
     <string name="calibration_chart_legend">The colored line is the calibrated reading; the gray line is what the sensor reported.</string>
     <string name="camera">Camera</string>
+    <string name="camera_capture">Capture</string>
     <string name="camera_permission_denied">Camera permission denied, unable to turn on camera features. You can enable it in settings.</string>
+    <string name="camera_unavailable">Camera unavailable</string>
+    <string name="camera_unavailable_description">Allow camera access in settings to use this tool.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Category</string>
     <string name="category_clothing">Clothing</string>
@@ -779,6 +782,13 @@
     <string name="magnetic_field_format_precise">%s µT</string>
     <string name="magnetic_north">Magnetic north</string>
     <string name="magnetic_north_description">Points to the magnetic North Pole. This will align with most compasses.</string>
+    <string name="magnifier_allow_camera">Allow camera</string>
+    <string name="magnifier_camera_needed_title">Magnifier needs camera access</string>
+    <string name="magnifier_capture_failed">Unable to freeze the camera image</string>
+    <string name="magnifier_close_up">Close-up</string>
+    <string name="magnifier_freeze">Freeze</string>
+    <string name="magnifier_live">Live</string>
+    <string name="magnifier_torch_failed">Unable to change the flashlight</string>
     <string name="magnitude">Magnitude</string>
     <string name="mammal">Mammal</string>
     <string name="manual">Manual</string>
@@ -924,6 +934,7 @@
     <string name="onboarding_private_by_design">Your location stays on this device. Trail Sense does not request Internet access.</string>
     <string name="onboarding_setup_intro">Offline field tools for navigation, weather, astronomy, and safety.</string>
     <string name="one">1</string>
+    <string name="open_settings">Open settings</string>
     <string name="other">Other</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Ounces</string>
@@ -1179,6 +1190,7 @@
     <string name="reset_distance_title">Reset distance?</string>
     <string name="restart_app">Restart app</string>
     <string name="restore">Restore</string>
+    <string name="retry">Retry</string>
     <string name="return_before_dark">Return before dark</string>
     <string name="return_time">Return time</string>
     <string name="right">Right</string>
@@ -1441,6 +1453,7 @@
     <string name="tool_lightning_description">Measure the distance from a lightning strike</string>
     <string name="tool_lightning_title">Lightning Strike Distance</string>
     <string name="tool_long_press_hint_toast">Long press a tool to see more options</string>
+    <string name="tool_magnifier_title">Magnifier</string>
     <string name="tool_metal_detector_title">Metal Detector</string>
     <string name="tool_notes_title">Notes</string>
     <string name="tool_ruler_title">Ruler</string>
@@ -1587,6 +1600,7 @@
     <string name="whistle_signal_repeats">Repeats until you stop it</string>
     <string name="white_noise_hours_short">%1$d h</string>
     <string name="white_noise_minutes_short">%1$d min</string>
+    <string name="white_noise_playback_failed">Unable to play the sleep sound</string>
     <string name="white_noise_tap_to_play">Tap to play</string>
     <string name="white_noise_tap_to_stop">Tap to stop</string>
     <string name="wind_speed">Wind speed</string>
@@ -1595,6 +1609,7 @@
     <string name="yards_format">%s yd</string>
     <string name="yes">Yes</string>
     <string name="yesterday">Yesterday</string>
+    <string name="zoom">Zoom</string>
     <string-array name="shared_plural_forms">
         <item>ballistics_clicks</item>
         <item>one</item>

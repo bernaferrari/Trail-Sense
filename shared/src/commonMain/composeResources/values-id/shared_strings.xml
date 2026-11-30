@@ -327,7 +327,10 @@
     <string name="calibrate_new_tide">Kalibrasi ke gelombang baru?</string>
     <string name="calibration_chart_legend">Garis berwarna adalah pembacaan terkalibrasi, garis abu-abu data sensor.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Tangkap</string>
     <string name="camera_permission_denied">Izin kamera ditolak, tidak dapat mengaktifkan fitur kamera. Anda dapat mengaktifkannya di pengaturan.</string>
+    <string name="camera_unavailable">Kamera tidak tersedia</string>
+    <string name="camera_unavailable_description">Izinkan akses kamera di pengaturan untuk menggunakan alat ini.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategori</string>
     <string name="category_clothing">Pakaian</string>
@@ -741,6 +744,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Utara magnetis</string>
     <string name="magnetic_north_description">Menunjuk ke Kutub Utara magnetis. Ini akan selaras dengan sebagian besar kompas.</string>
+    <string name="magnifier_allow_camera">Izinkan kamera</string>
+    <string name="magnifier_camera_needed_title">Kaca pembesar memerlukan akses kamera</string>
+    <string name="magnifier_close_up">Close-up</string>
+    <string name="magnifier_freeze">Bekukan</string>
+    <string name="magnifier_live">Langsung</string>
     <string name="magnitude">Magnitudo</string>
     <string name="mammal">Mamalia</string>
     <string name="manual">Manual</string>
@@ -880,6 +888,7 @@
     <string name="onboarding_private_by_design">Lokasi Anda tetap di perangkat ini. Trail Sense tidak meminta akses internet.</string>
     <string name="onboarding_setup_intro">Alat offline untuk navigasi, cuaca, astronomi, dan keselamatan.</string>
     <string name="one">1</string>
+    <string name="open_settings">Buka pengaturan</string>
     <string name="other">Lainnya</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Ons</string>
@@ -1368,6 +1377,7 @@
     <string name="tool_lightning_description">Mengukur jarak dari sambaran petir</string>
     <string name="tool_lightning_title">Jarak Sambaran Petir</string>
     <string name="tool_long_press_hint_toast">Tekan lama alat untuk melihat lebih banyak opsi</string>
+    <string name="tool_magnifier_title">Kaca Pembesar</string>
     <string name="tool_metal_detector_title">Detektor Logam</string>
     <string name="tool_notes_title">Catatan</string>
     <string name="tool_ruler_title">Penggaris</string>

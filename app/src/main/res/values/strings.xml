@@ -2192,4 +2192,9 @@
     <string name="select_a_chapter">Select a chapter to read it.</string>
     <string name="offline_map_pdf_page_title">Choose PDF page</string>
     <string name="offline_map_pdf_page_number">Page number (1–%d)</string>
+    <string name="retry">Retry</string>
+    <string name="zoom">Zoom</string>
+    <string name="magnifier_capture_failed">Unable to freeze the camera image</string>
+    <string name="magnifier_torch_failed">Unable to change the flashlight</string>
+    <string name="white_noise_playback_failed">Unable to play the sleep sound</string>
 </resources>

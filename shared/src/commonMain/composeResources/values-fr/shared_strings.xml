@@ -364,7 +364,10 @@
     <string name="calibrate_new_tide">Calibrer à une nouvelle marée ?</string>
     <string name="calibration_chart_legend">La ligne colorée est la valeur calibrée ; la ligne grise est ce que le capteur a mesuré.</string>
     <string name="camera">Caméra</string>
+    <string name="camera_capture">Capturer</string>
     <string name="camera_permission_denied">Accès à la caméra refusé, peut être activé dans les paramètres.</string>
+    <string name="camera_unavailable">Caméra indisponible</string>
+    <string name="camera_unavailable_description">Autorisez l'accès à la caméra dans les paramètres pour utiliser cet outil.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Catégorie</string>
     <string name="category_clothing">Habits</string>
@@ -783,6 +786,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Nord magnétique</string>
     <string name="magnetic_north_description">Indique le pôle Nord magnétique. Cette valeur correspondra à celle de la plupart des boussoles.</string>
+    <string name="magnifier_allow_camera">Autoriser la caméra</string>
+    <string name="magnifier_camera_needed_title">La loupe a besoin de la caméra</string>
+    <string name="magnifier_close_up">Gros plan</string>
+    <string name="magnifier_freeze">Figer</string>
+    <string name="magnifier_live">En direct</string>
     <string name="magnitude">Magnitude</string>
     <string name="mammal">mammifère</string>
     <string name="manual">Manuel</string>
@@ -925,6 +933,7 @@
     <string name="onboarding_private_by_design">Votre position reste sur cet appareil. Trail Sense ne demande pas d'accès à Internet.</string>
     <string name="onboarding_setup_intro">Des outils de terrain hors ligne pour la navigation, la météo, l'astronomie et la sécurité.</string>
     <string name="one">1</string>
+    <string name="open_settings">Ouvrir les paramètres</string>
     <string name="other">Autres</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Onces</string>
@@ -1418,6 +1427,7 @@
     <string name="tool_lightning_description">Mesure la distance d'un éclair</string>
     <string name="tool_lightning_title">Distance de frappe de la foudre</string>
     <string name="tool_long_press_hint_toast">Faire un appui long sur un outil pour voir plus d'options</string>
+    <string name="tool_magnifier_title">Loupe</string>
     <string name="tool_metal_detector_title">Détecteur de métaux</string>
     <string name="tool_notes_title">Notes</string>
     <string name="tool_ruler_title">Règle</string>

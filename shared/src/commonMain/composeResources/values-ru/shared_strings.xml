@@ -362,7 +362,10 @@
     <string name="calibrate_new_tide">Откалибровать новый прилив?</string>
     <string name="calibration_chart_legend">Цветная линия — откалиброванные показания, серая — данные датчика.</string>
     <string name="camera">Камера</string>
+    <string name="camera_capture">Снимок</string>
     <string name="camera_permission_denied">В разрешении камеры отказано, невозможно включить функции камеры. Вы можете включить его в настройках.</string>
+    <string name="camera_unavailable">Камера недоступна</string>
+    <string name="camera_unavailable_description">Разрешите доступ к камере в настройках, чтобы использовать этот инструмент.</string>
     <string name="candela_format">%s кд</string>
     <string name="category">Категория</string>
     <string name="category_clothing">Одежда</string>
@@ -750,6 +753,11 @@
     <string name="magnetic_field_format_precise">%s мкТл</string>
     <string name="magnetic_north">Магнитный Север</string>
     <string name="magnetic_north_description">Указывать на Магнитный Северный Полюс. Это будет соответствовать большинству компасов.</string>
+    <string name="magnifier_allow_camera">Разрешить камеру</string>
+    <string name="magnifier_camera_needed_title">Лупе нужен доступ к камере</string>
+    <string name="magnifier_close_up">Крупный план</string>
+    <string name="magnifier_freeze">Заморозить</string>
+    <string name="magnifier_live">В реальном времени</string>
     <string name="magnitude">Величина</string>
     <string name="mammal">Млекопитающее</string>
     <string name="manual">Вручную</string>
@@ -873,6 +881,7 @@
     <string name="onboarding_private_by_design">Ваше местоположение остаётся на этом устройстве. Trail Sense не запрашивает доступ к интернету.</string>
     <string name="onboarding_setup_intro">Офлайн-инструменты для навигации, погоды, астрономии и безопасности.</string>
     <string name="one">1</string>
+    <string name="open_settings">Открыть настройки</string>
     <string name="other">Прочее</string>
     <string name="ounces_volume_format">%s унций</string>
     <string name="ounces_weight">Унции</string>

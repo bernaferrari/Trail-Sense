@@ -56,6 +56,7 @@ public actual fun CameraSurface(modifier: Modifier, onReady: (PhotoCamera?) -> U
             override fun setManualExposure(duration: kotlin.time.Duration?, iso: Int?) = camera.setSharedManualExposure(duration, iso)
             override val manualFocusSupported: Boolean get() = camera.manualFocusSupported
             override fun setFocus(position: Float?) = camera.setSharedFocus(position)
+            override val torchAvailable: Boolean get() = camera.torchAvailable
             override val meteringSupported: Boolean get() = camera.sharedMeteringSupported
             override fun focusAt(x: Float, y: Float) = camera.focusAt(x, y)
             override fun resetFocusAndMetering() = camera.stopFocusAndMetering()

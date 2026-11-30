@@ -329,7 +329,10 @@
     <string name="calibrate_new_tide">校准到新的潮汐？</string>
     <string name="calibration_chart_legend">彩色线为校准后的读数，灰色线为传感器数据。</string>
     <string name="camera">相机</string>
+    <string name="camera_capture">拍摄</string>
     <string name="camera_permission_denied">相机权限被拒绝，无法打开相机功能。 你可以在设置中启用它。</string>
+    <string name="camera_unavailable">相机不可用</string>
+    <string name="camera_unavailable_description">请在设置中允许访问相机以使用此工具。</string>
     <string name="candela_format">%s cd</string>
     <string name="category">类别</string>
     <string name="category_clothing">着装</string>
@@ -749,6 +752,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">磁北</string>
     <string name="magnetic_north_description">指向磁北极。这么做会与多数指南针对齐。</string>
+    <string name="magnifier_allow_camera">允许相机</string>
+    <string name="magnifier_camera_needed_title">放大镜需要访问相机</string>
+    <string name="magnifier_close_up">特写</string>
+    <string name="magnifier_freeze">冻结</string>
+    <string name="magnifier_live">实时</string>
     <string name="magnitude">食分</string>
     <string name="mammal">哺乳动物</string>
     <string name="manual">手动</string>
@@ -892,6 +900,7 @@
     <string name="onboarding_private_by_design">你的位置保留在此设备上。Trail Sense 不请求互联网访问权限。</string>
     <string name="onboarding_setup_intro">用于导航、天气、天文和安全的离线工具。</string>
     <string name="one">1</string>
+    <string name="open_settings">打开设置</string>
     <string name="other">其他</string>
     <string name="ounces_volume_format">%s 盎司</string>
     <string name="ounces_weight">盎司</string>
@@ -1390,6 +1399,7 @@
     <string name="tool_lightning_description">测量到雷电发生地点的距离</string>
     <string name="tool_lightning_title">雷击距离</string>
     <string name="tool_long_press_hint_toast">长按工具查看更多选项</string>
+    <string name="tool_magnifier_title">放大镜</string>
     <string name="tool_metal_detector_title">金属探测器</string>
     <string name="tool_notes_title">笔记</string>
     <string name="tool_ruler_title">尺子</string>

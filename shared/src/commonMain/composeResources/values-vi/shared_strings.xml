@@ -207,6 +207,7 @@
     <string name="beacon_more_options">Tùy chọn khác</string>
     <string name="beacon_search_clear">Xóa tìm kiếm</string>
     <string name="calibration_chart_legend">Đường màu là giá trị đã hiệu chỉnh, đường xám là dữ liệu cảm biến.</string>
+    <string name="camera_unavailable_description">Cho phép truy cập máy ảnh trong cài đặt để dùng công cụ này.</string>
     <string name="cliff_again">Lần nữa</string>
     <string name="cliff_falling">Đang rơi · %1$s</string>
     <string name="cliff_fell_for">Đã rơi %1$s</string>
@@ -315,6 +316,11 @@
     <string name="location_datum_value">Hệ quy chiếu %s</string>
     <string name="location_satellites_label">Vệ tinh</string>
     <string name="location_updated_label">Đã cập nhật</string>
+    <string name="magnifier_allow_camera">Cho phép máy ảnh</string>
+    <string name="magnifier_camera_needed_title">Kính lúp cần quyền truy cập máy ảnh</string>
+    <string name="magnifier_close_up">Cận cảnh</string>
+    <string name="magnifier_freeze">Đóng băng</string>
+    <string name="magnifier_live">Trực tiếp</string>
     <string name="map_empty_description">Thêm ảnh, PDF hoặc tệp bản đồ để biết bạn đang ở đâu, kể cả khi không có sóng.</string>
     <string name="map_options">Tùy chọn bản đồ</string>
     <string name="maps">Bản đồ</string>

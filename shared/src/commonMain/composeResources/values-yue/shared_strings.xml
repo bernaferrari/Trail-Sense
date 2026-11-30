@@ -292,7 +292,10 @@
     <string name="calibrate_new_tide">係咪要校正去新嘅潮汐？</string>
     <string name="calibration_chart_legend">彩色線為校準後的讀數，灰色線為感測器資料。</string>
     <string name="camera">相機</string>
+    <string name="camera_capture">影相</string>
     <string name="camera_permission_denied">攞唔到相機權限，相機功能冇得用。您可以喺設定入面啟用。</string>
+    <string name="camera_unavailable">相機用唔到</string>
+    <string name="camera_unavailable_description">請在設定中允許存取相機以使用此架生。</string>
     <string name="candela_format">%s 坎德拉</string>
     <string name="category">分類</string>
     <string name="category_clothing">衫褲</string>
@@ -642,6 +645,11 @@
     <string name="lux_format">%s 勒克司</string>
     <string name="magnetic_field_format_precise">%s 微特斯拉</string>
     <string name="magnetic_north">磁北</string>
+    <string name="magnifier_allow_camera">允許相機</string>
+    <string name="magnifier_camera_needed_title">放大鏡需要存取相機</string>
+    <string name="magnifier_close_up">特寫</string>
+    <string name="magnifier_freeze">凍結</string>
+    <string name="magnifier_live">即時</string>
     <string name="magnitude">食分</string>
     <string name="mammal">哺乳類</string>
     <string name="manual">手動</string>

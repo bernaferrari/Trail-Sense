@@ -232,6 +232,7 @@
     <string name="beacon_more_options">Ďalšie možnosti</string>
     <string name="beacon_search_clear">Vymazať hľadanie</string>
     <string name="calibration_chart_legend">Farebná čiara sú kalibrované hodnoty, sivá údaje zo senzora.</string>
+    <string name="camera_unavailable_description">Povoľte prístup k fotoaparátu v nastaveniach, aby ste mohli použiť tento nástroj.</string>
     <string name="cliff_again">Znova</string>
     <string name="cliff_falling">Padá · %1$s</string>
     <string name="cliff_fell_for">Padal %1$s</string>
@@ -346,6 +347,11 @@
     <string name="location_datum_value">Dátum %s</string>
     <string name="location_satellites_label">Satelity</string>
     <string name="location_updated_label">Aktualizované</string>
+    <string name="magnifier_allow_camera">Povoliť fotoaparát</string>
+    <string name="magnifier_camera_needed_title">Lupa potrebuje prístup k fotoaparátu</string>
+    <string name="magnifier_close_up">Detail</string>
+    <string name="magnifier_freeze">Zmraziť</string>
+    <string name="magnifier_live">Naživo</string>
     <string name="map_empty_description">Pridajte fotku, PDF alebo súbor mapy, aby ste videli, kde ste, aj bez signálu.</string>
     <string name="map_options">Možnosti mapy</string>
     <string name="maps">Mapy</string>

@@ -15,8 +15,16 @@ import com.kylecorry.andromeda.sound.stream.AudioStream
 import com.kylecorry.andromeda.sound.stream.nextBuffer
 import kotlinx.coroutines.ensureActive
 
+private class PlaybackResource<T : AutoCloseable>(val value: T) : AutoCloseable {
+    private val closed = kotlinx.atomicfu.atomic(false)
+    override fun close() {
+        if (closed.compareAndSet(false, true)) value.close()
+    }
+}
+
 private fun interface SoundPlayback {
-    suspend fun play(volume: () -> Float)
+    fun open(): PlaybackResource<*>? = null
+    suspend fun play(resource: PlaybackResource<*>?, volume: () -> Float)
 }
 
 /**
@@ -29,14 +37,16 @@ public class GeneratedSoundPlayer private constructor(
     private val playbackSource: SoundPlayback,
 ) : SoundPlayer {
     public constructor(scope: CoroutineScope, sampleRate: Int = 44100, sample: (Long) -> Double) :
-        this(scope, sampleRate, SoundPlayback { volume ->
+        this(scope, sampleRate, SoundPlayback { _, volume ->
             playGeneratedSound(sampleRate) { index -> sample(index) * volume() }
         })
 
     internal constructor(scope: CoroutineScope, sampleRate: Int, stream: AudioStream) :
-        this(scope, sampleRate, SoundPlayback { volume ->
-            val speaker = PcmSpeaker(sampleRate)
-            try {
+        this(scope, sampleRate, object : SoundPlayback {
+            override fun open(): PlaybackResource<PcmSpeaker> = PlaybackResource(PcmSpeaker(sampleRate))
+
+            override suspend fun play(resource: PlaybackResource<*>?, volume: () -> Float) {
+                val speaker = checkNotNull(resource?.value as? PcmSpeaker) { "PCM output is unavailable" }
                 stream.reset()
                 val buffer = ShortArray((sampleRate / 20).coerceAtLeast(1))
                 while (true) {
@@ -46,8 +56,6 @@ public class GeneratedSoundPlayer private constructor(
                     for (index in buffer.indices) buffer[index] = (buffer[index] * gain).toInt().toShort()
                     speaker.write(buffer)
                 }
-            } finally {
-                speaker.close()
             }
         })
     private val lock = SynchronizedObject()
@@ -68,17 +76,21 @@ public class GeneratedSoundPlayer private constructor(
             if (playback != null) return
             volume.value = if (fadeIn) 0f else 1f
             val previous = previousPlayback
+            val resource = playbackSource.open()
             val job = scope.launch(start = CoroutineStart.LAZY) {
                 try {
                     previous?.join()
-                    playbackSource.play { volume.value }
+                    playbackSource.play(resource) { volume.value }
                 } finally {
                     val current = currentCoroutineContext()[Job]
                     synchronized(lock) { if (playback === current) playback = null }
                 }
             }
             playback = job
-            job.invokeOnCompletion { synchronized(lock) { if (playback === job) playback = null } }
+            job.invokeOnCompletion {
+                resource?.close()
+                synchronized(lock) { if (playback === job) playback = null }
+            }
             val fading = if (fadeIn) newFadeLocked(1f, false, false) else null
             job to fading
         }

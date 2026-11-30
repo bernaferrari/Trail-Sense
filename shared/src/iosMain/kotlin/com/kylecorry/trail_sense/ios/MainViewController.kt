@@ -62,6 +62,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import platform.AVFoundation.AVMediaTypeVideo
 import platform.AVFoundation.AVCaptureDevice
+import platform.AVFoundation.AVCaptureDeviceDiscoverySession
+import platform.AVFoundation.AVCaptureDevicePositionBack
+import platform.AVFoundation.AVCaptureDeviceTypeBuiltInWideAngleCamera
 import platform.CoreMotion.CMMotionManager
 import platform.CoreMotion.CMPedometer
 import platform.UIKit.UIViewController
@@ -253,6 +256,11 @@ private fun registerIosApp(
         formats = IosPlatformFormats(),
         hasMotion = CMMotionManager().deviceMotionAvailable,
         hasCamera = AVCaptureDevice.defaultDeviceWithMediaType(AVMediaTypeVideo) != null,
+        hasRearCamera = AVCaptureDeviceDiscoverySession.discoverySessionWithDeviceTypes(
+            listOf(AVCaptureDeviceTypeBuiltInWideAngleCamera),
+            AVMediaTypeVideo,
+            AVCaptureDevicePositionBack
+        ).devices.isNotEmpty(),
         recentStepHistory = createIosStepHistory(),
         hasStepCounter = CMPedometer.isStepCountingAvailable(),
         canReadSteps = ::canReadIosSteps,
@@ -267,6 +275,7 @@ private fun registerIosApp(
         createWaterTimer = { preferences, userPreferences ->
             iosWaterTimer(preferences, userPreferences, reminderScheduler, strings)
         },
+        sleepAudioSession = IosSleepAudioSession(),
         createBacktrack = { preferences, paths, logger ->
             LocationBacktrackService(
                 strings.get(Res.string.backtrack), preferences.paths, BacktrackRecorder(paths), paths::endBacktrackPath,

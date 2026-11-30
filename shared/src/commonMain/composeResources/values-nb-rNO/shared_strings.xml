@@ -324,7 +324,10 @@
     <string name="calibrate_new_tide">Kalibrere til et nytt tidevann?</string>
     <string name="calibration_chart_legend">Den fargede linjen er kalibrerte målinger, den grå er sensordata.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Ta bilde</string>
     <string name="camera_permission_denied">Kameratillatelse avslått, kan ikke slå på kamerafunksjoner. Du kan aktivere tillatelse i innstillinger.</string>
+    <string name="camera_unavailable">Kamera utilgjengelig</string>
+    <string name="camera_unavailable_description">Gi kameratilgang i innstillingene for å bruke dette verktøyet.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategori</string>
     <string name="category_clothing">Klær</string>
@@ -686,6 +689,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Magnetisk nord</string>
     <string name="magnetic_north_description">Peker mot den magnetiske nordpolen. Dette vil samsvare med de fleste kompasser.</string>
+    <string name="magnifier_allow_camera">Tillat kamera</string>
+    <string name="magnifier_camera_needed_title">Forstørrelsesglasset trenger kameratilgang</string>
+    <string name="magnifier_close_up">Nærbilde</string>
+    <string name="magnifier_freeze">Frys</string>
+    <string name="magnifier_live">Direkte</string>
     <string name="magnitude">Magnitude</string>
     <string name="manual">Manuelt</string>
     <string name="map">Kart</string>
@@ -812,6 +820,7 @@
     <string name="onboarding_private_by_design">Posisjonen din blir på denne enheten. Trail Sense ber ikke om internettilgang.</string>
     <string name="onboarding_setup_intro">Verktøy uten nett for navigasjon, vær, astronomi og sikkerhet.</string>
     <string name="one">1</string>
+    <string name="open_settings">Åpne innstillinger</string>
     <string name="other">Annet</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Unser</string>
@@ -1262,6 +1271,7 @@
     <string name="tool_lightning_description">Mål avstanden til lynet</string>
     <string name="tool_lightning_title">Lynavstand</string>
     <string name="tool_long_press_hint_toast">Lang-trykk et verktøy for å se flere alternativer</string>
+    <string name="tool_magnifier_title">Forstørrelsesglass</string>
     <string name="tool_metal_detector_title">Metalldetektor</string>
     <string name="tool_notes_title">Notater</string>
     <string name="tool_ruler_title">Linjal</string>

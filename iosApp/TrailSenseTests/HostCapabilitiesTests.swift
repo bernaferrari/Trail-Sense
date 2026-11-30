@@ -14,6 +14,7 @@ final class HostCapabilitiesTests: XCTestCase {
         XCTAssertEqual(app.object(forInfoDictionaryKey: "NSSupportsLiveActivities") as? Bool, true)
         let modes = app.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String]
         XCTAssertTrue(modes?.contains("location") == true)
+        XCTAssertTrue(modes?.contains("audio") == true)
     }
 
     func testBacktrackWidgetIsEmbedded() {

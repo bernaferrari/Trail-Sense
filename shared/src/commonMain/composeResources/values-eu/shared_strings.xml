@@ -242,6 +242,7 @@
     <string name="calibrate">Kalibratu</string>
     <string name="calibrate_compass_dialog_content">Biratu zure mugikorra 8 formako patroi bat irudikatuz edo norabide guztietan behin baino gehiagotan, %s sakatu amaitzean.</string>
     <string name="calibration_chart_legend">Lerro koloreduna irakurketa kalibratuak dira; grisa, sentsorearen datuak.</string>
+    <string name="camera_unavailable_description">Baimendu kamerarako sarbidea ezarpenetan tresna hau erabiltzeko.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategoria</string>
     <string name="category_clothing">Arropa</string>
@@ -445,6 +446,11 @@
     <string name="low_tide">Baxua</string>
     <string name="lux_format">%s lx</string>
     <string name="magnetic_field_format_precise">%s uT</string>
+    <string name="magnifier_allow_camera">Baimendu kamera</string>
+    <string name="magnifier_camera_needed_title">Luparak kamerarako sarbidea behar du</string>
+    <string name="magnifier_close_up">Gertutik</string>
+    <string name="magnifier_freeze">Izoztu</string>
+    <string name="magnifier_live">Zuzenean</string>
     <string name="map_distance">Mapa: %s</string>
     <string name="map_empty_description">Gehitu argazki bat, PDF bat edo mapa-fitxategi bat non zauden ikusteko, estaldurarik gabe ere.</string>
     <string name="map_fractional_separator">:</string>

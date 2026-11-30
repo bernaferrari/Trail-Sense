@@ -208,6 +208,7 @@
     <string name="beacon_create_menu_close">Tsekani menyu</string>
     <string name="beacon_search_clear">Chotsani kusaka</string>
     <string name="calibration_chart_legend">Mzere wamitundu ndi zowerengedwa zokonzedwa, wotuwa ndi deta ya sensa.</string>
+    <string name="camera_unavailable_description">Lolani mwayi wa kamera mu Makonda kuti mugwiritse ntchito chida ichi.</string>
     <string name="cliff_again">Kachiwiri</string>
     <string name="cliff_falling">Ikugwa · %1$s</string>
     <string name="cliff_fell_for">Inagwa kwa %1$s</string>
@@ -305,6 +306,11 @@
     <string name="location_datum_value">Datum %s</string>
     <string name="location_satellites_label">Ma setilaiti</string>
     <string name="location_updated_label">Zasinthidwa</string>
+    <string name="magnifier_allow_camera">Lolani kamera</string>
+    <string name="magnifier_camera_needed_title">Galasi lokulitsa likufunika mwayi wa kamera</string>
+    <string name="magnifier_close_up">Pafupi kwambiri</string>
+    <string name="magnifier_freeze">Imitsani chithunzi</string>
+    <string name="magnifier_live">Pompano</string>
     <string name="map_empty_description">Onjezani chithunzi, PDF kapena fayilo ya mapu kuti muwone komwe muli, ngakhale popanda netiweki.</string>
     <string name="map_options">Zosankha za mapu</string>
     <string name="metal_detected">Chitsulo chapezeka</string>

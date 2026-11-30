@@ -350,7 +350,10 @@
     <string name="calibrate_new_tide">Kalibrera mot ett nytt tidvatten?</string>
     <string name="calibration_chart_legend">Den färgade linjen är kalibrerade värden, den grå är sensordata.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Ta bild</string>
     <string name="camera_permission_denied">Kamerabehörighet nekades. Kamerafunktionerna kan inte aktiveras. Du kan ge behörighet i inställningarna.</string>
+    <string name="camera_unavailable">Kameran är inte tillgänglig</string>
+    <string name="camera_unavailable_description">Tillåt kameraåtkomst i inställningarna för att använda det här verktyget.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategori</string>
     <string name="category_clothing">Kläder</string>
@@ -767,6 +770,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Magnetisk nord</string>
     <string name="magnetic_north_description">Pekar mot den magnetiska nordpolen. Detta stämmer överens med de flesta kompasser.</string>
+    <string name="magnifier_allow_camera">Tillåt kamera</string>
+    <string name="magnifier_camera_needed_title">Förstoringsglaset behöver kameraåtkomst</string>
+    <string name="magnifier_close_up">Närbild</string>
+    <string name="magnifier_freeze">Frys</string>
+    <string name="magnifier_live">Live</string>
     <string name="magnitude">Magnitud</string>
     <string name="mammal">Däggdjur</string>
     <string name="manual">Manuellt</string>
@@ -906,6 +914,7 @@
     <string name="onboarding_private_by_design">Din plats stannar på den här enheten. Trail Sense ber inte om internetåtkomst.</string>
     <string name="onboarding_setup_intro">Offlineverktyg för navigering, väder, astronomi och säkerhet.</string>
     <string name="one">1</string>
+    <string name="open_settings">Öppna inställningarna</string>
     <string name="other">Ibland</string>
     <string name="ounces_volume_format">%s fl oz</string>
     <string name="ounces_weight">Uns</string>
@@ -1389,6 +1398,7 @@
     <string name="tool_lightning_description">Mät avståndet till ett blixtnedslag</string>
     <string name="tool_lightning_title">Avstånd till blixtnedslag</string>
     <string name="tool_long_press_hint_toast">Tryck länge på ett verktyg för att visa fler alternativ</string>
+    <string name="tool_magnifier_title">Förstoringsglas</string>
     <string name="tool_metal_detector_title">Metalldetektor</string>
     <string name="tool_notes_title">Anteckningar</string>
     <string name="tool_ruler_title">Linjal</string>

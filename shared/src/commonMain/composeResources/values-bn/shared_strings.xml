@@ -210,6 +210,7 @@
     <string name="beacon_more_options">আরও বিকল্প</string>
     <string name="beacon_search_clear">খোঁজ মুছুন</string>
     <string name="calibration_chart_legend">রঙিন রেখা ক্যালিব্রেট করা রিডিং, ধূসর রেখা সেন্সর ডেটা।</string>
+    <string name="camera_unavailable_description">এই টুল ব্যবহার করতে সেটিংসে ক্যামেরা অ্যাক্সেসের অনুমতি দিন।</string>
     <string name="cliff_again">আবার</string>
     <string name="cliff_falling">পড়ছে · %1$s</string>
     <string name="cliff_fell_for">%1$s পড়েছে</string>
@@ -320,6 +321,11 @@
     <string name="location_datum_value">ডেটাম %s</string>
     <string name="location_satellites_label">স্যাটেলাইট</string>
     <string name="location_updated_label">আপডেট হয়েছে</string>
+    <string name="magnifier_allow_camera">ক্যামেরার অনুমতি দিন</string>
+    <string name="magnifier_camera_needed_title">ম্যাগনিফায়ারের ক্যামেরা অ্যাক্সেস দরকার</string>
+    <string name="magnifier_close_up">ক্লোজ-আপ</string>
+    <string name="magnifier_freeze">স্থির করুন</string>
+    <string name="magnifier_live">লাইভ</string>
     <string name="map_empty_description">সংকেত ছাড়াও আপনি কোথায় আছেন দেখতে ছবি, PDF বা মানচিত্র ফাইল যোগ করুন।</string>
     <string name="map_options">মানচিত্রের বিকল্প</string>
     <string name="metal_detected">ধাতু শনাক্ত হয়েছে</string>

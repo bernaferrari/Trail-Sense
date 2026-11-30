@@ -368,7 +368,10 @@
     <string name="calibrate_new_tide">Kalibrovat na nový příliv/odliv?</string>
     <string name="calibration_chart_legend">Barevná čára jsou kalibrované hodnoty, šedá data ze senzoru.</string>
     <string name="camera">Fotoaparát</string>
+    <string name="camera_capture">Zachytit</string>
     <string name="camera_permission_denied">Povolení používání fotoaparátu bylo zamítnuto, nelze zapnout funkce, které používající fotoaparát. Můžete je povolit v nastavení.</string>
+    <string name="camera_unavailable">Fotoaparát není k dispozici</string>
+    <string name="camera_unavailable_description">Povolte přístup k fotoaparátu v nastavení, abyste mohli použít tento nástroj.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategorie</string>
     <string name="category_clothing">Oblečení</string>
@@ -772,6 +775,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Magnetický sever</string>
     <string name="magnetic_north_description">Ukazuje na magnetický severní pól. To odpovídá většině kompasů.</string>
+    <string name="magnifier_allow_camera">Povolit fotoaparát</string>
+    <string name="magnifier_camera_needed_title">Lupa potřebuje přístup k fotoaparátu</string>
+    <string name="magnifier_close_up">Detail</string>
+    <string name="magnifier_freeze">Zmrazit</string>
+    <string name="magnifier_live">Živě</string>
     <string name="magnitude">Rozsah</string>
     <string name="mammal">Savec</string>
     <string name="manual">Manuální</string>
@@ -901,6 +909,7 @@
     <string name="onboarding_private_by_design">Vaše poloha zůstává v tomto zařízení. Trail Sense nežádá o přístup k internetu.</string>
     <string name="onboarding_setup_intro">Offline nástroje pro navigaci, počasí, astronomii a bezpečnost.</string>
     <string name="one">1</string>
+    <string name="open_settings">Otevřít nastavení</string>
     <string name="other">Ostatní</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Unce</string>

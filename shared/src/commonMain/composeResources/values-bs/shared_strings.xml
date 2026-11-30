@@ -313,7 +313,10 @@
     <string name="calibrate_new_tide">Kalibrirati na novu plimu?</string>
     <string name="calibration_chart_legend">Obojena linija su kalibrisana očitavanja, a siva podaci senzora.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Snimanje</string>
     <string name="camera_permission_denied">Dozvola za kameru je odbijena, nije moguće uključiti funkcije kamere. Možete ih omogućiti u postavkama.</string>
+    <string name="camera_unavailable">Kamera je nedostupna</string>
+    <string name="camera_unavailable_description">Dozvolite pristup kameri u postavkama da koristite ovaj alat.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategorija</string>
     <string name="category_clothing">Odjeća</string>
@@ -623,6 +626,11 @@
     <string name="lunar_eclipses">Pomračenja Mjeseca</string>
     <string name="lux_format">%s lx</string>
     <string name="magnetic_field_format_precise">%s uT</string>
+    <string name="magnifier_allow_camera">Dozvoli kameru</string>
+    <string name="magnifier_camera_needed_title">Lupi treba pristup kameri</string>
+    <string name="magnifier_close_up">Izbliza</string>
+    <string name="magnifier_freeze">Zamrzni</string>
+    <string name="magnifier_live">Uživo</string>
     <string name="magnitude">Veličina</string>
     <string name="manual">Priručnik</string>
     <string name="map_distance">Karta: %s</string>

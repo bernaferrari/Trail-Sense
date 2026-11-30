@@ -210,6 +210,7 @@
     <string name="beacon_more_options">Още опции</string>
     <string name="beacon_search_clear">Изчисти търсенето</string>
     <string name="calibration_chart_legend">Цветната линия са калибрираните отчитания, сивата – данните от сензора.</string>
+    <string name="camera_unavailable_description">Разрешете достъп до камерата в настройките, за да използвате този инструмент.</string>
     <string name="cliff_again">Отново</string>
     <string name="cliff_falling">Пада · %1$s</string>
     <string name="cliff_fell_for">Пада %1$s</string>
@@ -308,6 +309,11 @@
     <string name="location_datum_value">Датум %s</string>
     <string name="location_satellites_label">Сателити</string>
     <string name="location_updated_label">Актуализирано</string>
+    <string name="magnifier_allow_camera">Разреши камерата</string>
+    <string name="magnifier_camera_needed_title">Лупата се нуждае от достъп до камерата</string>
+    <string name="magnifier_close_up">Отблизо</string>
+    <string name="magnifier_freeze">Замрази</string>
+    <string name="magnifier_live">На живо</string>
     <string name="map_empty_description">Добавете снимка, PDF или файл с карта, за да виждате къде сте дори без сигнал.</string>
     <string name="map_options">Опции на картата</string>
     <string name="metal_detected">Открит е метал</string>

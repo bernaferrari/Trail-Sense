@@ -208,6 +208,7 @@
     <string name="beacon_create_menu_close">منویی قاپات</string>
     <string name="beacon_search_clear">آرامەیی تمیزلە</string>
     <string name="calibration_chart_legend">رنكلی خط معایرە ایدیلمش اوقومەلر، بوز خط حساس معلوماتیدر.</string>
+    <string name="camera_unavailable_description">بو آراجی قوللانمق ایچون عیارلردە قامەرا ارشیمنە اذن ویریڭز.</string>
     <string name="cliff_again">ینە</string>
     <string name="cliff_falling">دوشیور · %1$s</string>
     <string name="cliff_fell_for">%1$s دوشدی</string>
@@ -305,6 +306,11 @@
     <string name="location_datum_value">Datum %s</string>
     <string name="location_satellites_label">پیكلر</string>
     <string name="location_updated_label">گونجللەندی</string>
+    <string name="magnifier_allow_camera">قامەرایە اذن ویر</string>
+    <string name="magnifier_camera_needed_title">بویوتەجك قامەرا ارشیمنە محتاج</string>
+    <string name="magnifier_close_up">یاقیندن</string>
+    <string name="magnifier_freeze">دوندیر</string>
+    <string name="magnifier_live">جانلی</string>
     <string name="map_empty_description">قاپسامە اولماسە بیلە نرەدە اولدیغڭزی گورمك ایچون بر رسم، PDF یاخود خریطە دوسیەسی علاوە ایدیڭز.</string>
     <string name="map_options">خریطە اختیارلری</string>
     <string name="metal_detected">معدن بولوندی</string>

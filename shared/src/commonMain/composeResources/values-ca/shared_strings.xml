@@ -277,6 +277,8 @@
     <string name="calibrate_compass_dialog_content">Gireu el dispositiu en un patró de 8 (o en totes les direccions) diverses vegades; toqueu %s quan acabeu.</string>
     <string name="calibration_chart_legend">La línia de color són les lectures calibrades; la grisa, les dades del sensor.</string>
     <string name="camera">Càmera</string>
+    <string name="camera_unavailable">La càmera no està disponible</string>
+    <string name="camera_unavailable_description">Permeteu l'accés a la càmera a la configuració per fer servir aquesta eina.</string>
     <string name="category">Categoria</string>
     <string name="category_clothing">Abric</string>
     <string name="category_fire">Foc</string>
@@ -517,6 +519,11 @@
     <string name="location_updated_label">Actualitzat</string>
     <string name="lowest_point_elevation">Punt més baix</string>
     <string name="magnetic_field_format_precise">%s uT</string>
+    <string name="magnifier_allow_camera">Permet la càmera</string>
+    <string name="magnifier_camera_needed_title">La lupa necessita accés a la càmera</string>
+    <string name="magnifier_close_up">Primer pla</string>
+    <string name="magnifier_freeze">Congela</string>
+    <string name="magnifier_live">En directe</string>
     <string name="mammal">Mamífer</string>
     <string name="map_distance">Mapa: %s</string>
     <string name="map_empty_description">Afegiu una foto, un PDF o un fitxer de mapa per veure on sou, fins i tot sense cobertura.</string>

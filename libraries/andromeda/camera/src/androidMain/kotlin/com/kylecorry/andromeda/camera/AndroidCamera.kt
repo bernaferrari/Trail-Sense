@@ -359,6 +359,9 @@ public class AndroidCamera(
         }
     }
 
+    internal val torchAvailable: Boolean
+        get() = camera?.cameraInfo?.hasFlashUnit() == true
+
     override fun setTorch(isOn: Boolean) {
         camera?.cameraControl?.enableTorch(isOn)
     }

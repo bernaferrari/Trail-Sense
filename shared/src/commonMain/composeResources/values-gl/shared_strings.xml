@@ -350,7 +350,10 @@
     <string name="calibrate_new_tide">Calibrar para unha nova marea?</string>
     <string name="calibration_chart_legend">A liña de cor son as lecturas calibradas; a gris, os datos do sensor.</string>
     <string name="camera">Cámara</string>
+    <string name="camera_capture">Captura</string>
     <string name="camera_permission_denied">Permiso de acceso á cámara denegado. Non se poden activar as funcións da cámara. Podes activalas na configuración.</string>
+    <string name="camera_unavailable">Cámara non dispoñible</string>
+    <string name="camera_unavailable_description">Permite o acceso á cámara na configuración para usar esta ferramenta.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Categoría</string>
     <string name="category_clothing">Roupa</string>
@@ -767,6 +770,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Norte magnético</string>
     <string name="magnetic_north_description">Apunta ao Polo Norte magnético. Isto aliñarase coa maioría dos compases.</string>
+    <string name="magnifier_allow_camera">Permitir a cámara</string>
+    <string name="magnifier_camera_needed_title">A lupa precisa acceso á cámara</string>
+    <string name="magnifier_close_up">Primeiro plano</string>
+    <string name="magnifier_freeze">Conxelar</string>
+    <string name="magnifier_live">En directo</string>
     <string name="magnitude">Magnitude</string>
     <string name="mammal">Mamíferos</string>
     <string name="manual">Manual</string>
@@ -906,6 +914,7 @@
     <string name="onboarding_private_by_design">A túa localización queda neste dispositivo. Trail Sense non pide acceso a internet.</string>
     <string name="onboarding_setup_intro">Ferramentas sen conexión para navegación, meteoroloxía, astronomía e seguridade.</string>
     <string name="one">1</string>
+    <string name="open_settings">Abrir configuración</string>
     <string name="other">Outros</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Onzas</string>
@@ -1394,6 +1403,7 @@
     <string name="tool_lightning_description">Medir a distancia dende a caída dun raio</string>
     <string name="tool_lightning_title">Distancia de impacto do raio</string>
     <string name="tool_long_press_hint_toast">Mantén premida unha ferramenta para ver máis opcións</string>
+    <string name="tool_magnifier_title">Lupa</string>
     <string name="tool_metal_detector_title">Detector de metais</string>
     <string name="tool_notes_title">Notas</string>
     <string name="tool_ruler_title">Regra</string>

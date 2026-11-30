@@ -43,6 +43,9 @@ internal actual fun setCameraExposure(camera: CameraController, value: Float) {
 internal actual fun cameraManualFocusSupported(camera: CameraController): Boolean =
     selectedCameraDevice(camera)?.lockingFocusWithCustomLensPositionSupported == true
 
+internal actual fun cameraTorchAvailable(camera: CameraController): Boolean =
+    selectedCameraDevice(camera)?.let { it.hasTorch && it.torchAvailable } == true
+
 internal actual fun setCameraFocus(camera: CameraController, position: Float?) {
     val device = checkNotNull(selectedCameraDevice(camera)) { "Focus control is unavailable" }
     if (position != null) {

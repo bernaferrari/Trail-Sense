@@ -252,6 +252,8 @@
     <string name="calibrate">Still inn</string>
     <string name="calibrate_compass_dialog_content">Vrid mobilen i eit åttetal eller i alle retningar fleire gonger og trykk %s når du er ferdig.</string>
     <string name="calibration_chart_legend">Den farga linja er kalibrerte målingar, den grå er sensordata.</string>
+    <string name="camera_unavailable">Kameraet er utilgjengeleg</string>
+    <string name="camera_unavailable_description">Gje kameratilgang i innstillingane for å bruke dette verktøyet.</string>
     <string name="category">Kategori</string>
     <string name="category_clothing">Klede</string>
     <string name="category_fire">Eld</string>
@@ -471,6 +473,11 @@
     <string name="longest">Lengste</string>
     <string name="low_pressure">Lågt</string>
     <string name="low_pressure_system_description">Gjev gjerne dåleg og varmare vêr med skya himmel.</string>
+    <string name="magnifier_allow_camera">Tillat kamera</string>
+    <string name="magnifier_camera_needed_title">Forstørringsglaset treng kameratilgang</string>
+    <string name="magnifier_close_up">Nærbilete</string>
+    <string name="magnifier_freeze">Frys</string>
+    <string name="magnifier_live">Direkte</string>
     <string name="manual">Manuell</string>
     <string name="map_empty_description">Legg til eit bilete, ein PDF eller ei kartfil for å sjå kvar du er, sjølv utan dekning.</string>
     <string name="map_options">Kartval</string>

@@ -212,6 +212,7 @@
     <string name="beacon_more_options">Rohkem valikuid</string>
     <string name="beacon_search_clear">Tühjenda otsing</string>
     <string name="calibration_chart_legend">Värviline joon on kalibreeritud näidud, hall anduri andmed.</string>
+    <string name="camera_unavailable_description">Selle tööriista kasutamiseks lubage seadetes kaamera juurdepääs.</string>
     <string name="cliff_again">Uuesti</string>
     <string name="cliff_falling">Kukub · %1$s</string>
     <string name="cliff_fell_for">Kukkus %1$s</string>
@@ -326,6 +327,11 @@
     <string name="location_datum_value">Datum %s</string>
     <string name="location_satellites_label">Satelliidid</string>
     <string name="location_updated_label">Uuendatud</string>
+    <string name="magnifier_allow_camera">Luba kaamera</string>
+    <string name="magnifier_camera_needed_title">Luup vajab kaamera juurdepääsu</string>
+    <string name="magnifier_close_up">Lähivõte</string>
+    <string name="magnifier_freeze">Külmuta</string>
+    <string name="magnifier_live">Otse</string>
     <string name="map_empty_description">Lisage foto, PDF või kaardifail, et näha oma asukohta ka levita.</string>
     <string name="map_options">Kaardi valikud</string>
     <string name="metal_detected">Metall tuvastatud</string>

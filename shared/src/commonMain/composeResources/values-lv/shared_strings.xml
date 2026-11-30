@@ -230,6 +230,7 @@
     <string name="beacon_search_clear">Notīrīt meklēšanu</string>
     <string name="calibrate">Kalibrēt</string>
     <string name="calibration_chart_legend">Krāsainā līnija ir kalibrētie rādījumi, pelēkā – sensora dati.</string>
+    <string name="camera_unavailable_description">Atļaujiet piekļuvi kamerai iestatījumos, lai izmantotu šo rīku.</string>
     <string name="category">Kategorija</string>
     <string name="celsius">Celsija grādi</string>
     <string name="cliff_again">Vēlreiz</string>
@@ -359,6 +360,11 @@
     <string name="location_datum_value">Datums %s</string>
     <string name="location_satellites_label">Satelīti</string>
     <string name="location_updated_label">Atjaunināts</string>
+    <string name="magnifier_allow_camera">Atļaut kameru</string>
+    <string name="magnifier_camera_needed_title">Lupai vajag piekļuvi kamerai</string>
+    <string name="magnifier_close_up">Tuvplāns</string>
+    <string name="magnifier_freeze">Iesaldēt</string>
+    <string name="magnifier_live">Tiešraide</string>
     <string name="map_empty_description">Pievienojiet fotoattēlu, PDF vai kartes failu, lai redzētu, kur esat, pat bez zonas.</string>
     <string name="map_options">Kartes opcijas</string>
     <string name="maps">Kartes</string>

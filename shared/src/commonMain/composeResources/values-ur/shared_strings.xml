@@ -210,6 +210,7 @@
     <string name="beacon_more_options">مزید اختیارات</string>
     <string name="beacon_search_clear">تلاش صاف کریں</string>
     <string name="calibration_chart_legend">رنگین لکیر کیلیبریٹ شدہ ریڈنگز ہے، سرمئی سینسر ڈیٹا۔</string>
+    <string name="camera_unavailable_description">یہ اوزار استعمال کرنے کے لیے ترتیبات میں کیمرے تک رسائی کی اجازت دیں۔</string>
     <string name="cliff_again">دوبارہ</string>
     <string name="cliff_falling">گر رہا ہے · %1$s</string>
     <string name="cliff_fell_for">%1$s گرا</string>
@@ -307,6 +308,11 @@
     <string name="location_datum_value">ڈیٹم %s</string>
     <string name="location_satellites_label">سیٹلائٹس</string>
     <string name="location_updated_label">اپ ڈیٹ ہوا</string>
+    <string name="magnifier_allow_camera">کیمرے کی اجازت دیں</string>
+    <string name="magnifier_camera_needed_title">میگنیفائر کو کیمرے تک رسائی چاہیے</string>
+    <string name="magnifier_close_up">قریبی منظر</string>
+    <string name="magnifier_freeze">منجمد کریں</string>
+    <string name="magnifier_live">براہ راست</string>
     <string name="map_empty_description">تصویر، PDF یا نقشے کی فائل شامل کریں تاکہ سگنل کے بغیر بھی دیکھ سکیں کہ آپ کہاں ہیں۔</string>
     <string name="map_options">نقشے کے اختیارات</string>
     <string name="metal_detected">دھات کا پتہ چلا</string>

@@ -49,6 +49,8 @@ public interface PhotoCamera {
     public val manualFocusSupported: Boolean
     /** Sets a lens position from 0 (near) to 1 (far), or null to resume autofocus. */
     public fun setFocus(position: Float?)
+    /** Whether the active camera has a usable torch. */
+    public val torchAvailable: Boolean get() = false
     /** Whether focus or exposure metering can be targeted within the preview. */
     public val meteringSupported: Boolean
     /** Targets a preview point using normalized coordinates (0..1), measured from the top left. */

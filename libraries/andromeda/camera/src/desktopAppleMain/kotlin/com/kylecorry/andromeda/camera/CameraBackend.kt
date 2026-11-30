@@ -12,6 +12,7 @@ import com.kashif.cameraK.compose.CameraPreviewView
 import com.kashif.cameraK.compose.rememberCameraKState
 import com.kashif.cameraK.result.ImageCaptureResult
 import com.kashif.cameraK.state.CameraKState
+import com.kashif.cameraK.enums.CameraLens
 import com.kashif.cameraK.enums.FlashMode
 import com.kashif.cameraK.enums.TorchMode
 import com.kashif.cameraK.enums.Directory
@@ -31,7 +32,7 @@ import kotlin.time.Clock
 
 @Composable
 internal fun CameraSurfaceImpl(modifier: Modifier, onReady: (PhotoCamera?) -> Unit, onError: (Throwable) -> Unit, frameAnalysis: Boolean) {
-    val configuration = remember { CameraConfiguration(directory = Directory.DOCUMENTS) }
+    val configuration = remember { CameraConfiguration(directory = Directory.DOCUMENTS, cameraLens = CameraLens.BACK) }
     val state by rememberCameraKState(configuration)
     val ready = state as? CameraKState.Ready
     val currentReady = rememberUpdatedState(onReady)
@@ -80,6 +81,7 @@ internal fun CameraSurfaceImpl(modifier: Modifier, onReady: (PhotoCamera?) -> Un
                 override fun setManualExposure(duration: kotlin.time.Duration?, iso: Int?) = setCameraManualExposure(camera, duration, iso)
                 override val manualFocusSupported: Boolean get() = cameraManualFocusSupported(camera)
                 override fun setFocus(position: Float?) = setCameraFocus(camera, position)
+                override val torchAvailable: Boolean get() = cameraTorchAvailable(camera)
                 override val meteringSupported: Boolean get() = cameraMeteringSupported(camera)
                 override fun focusAt(x: Float, y: Float) = focusCameraAt(camera, x, y)
                 override fun resetFocusAndMetering() = resetCameraMetering(camera)

@@ -210,6 +210,7 @@
     <string name="beacon_more_options">थप विकल्पहरू</string>
     <string name="beacon_search_clear">खोज खाली गर्नुहोस्</string>
     <string name="calibration_chart_legend">रङ्गीन रेखा क्यालिब्रेट गरिएका रिडिङ हुन्, खैरो सेन्सर डेटा।</string>
+    <string name="camera_unavailable_description">यो उपकरण प्रयोग गर्न सेटिङमा क्यामेरा पहुँच अनुमति दिनुहोस्।</string>
     <string name="cliff_again">फेरि</string>
     <string name="cliff_falling">खस्दै · %1$s</string>
     <string name="cliff_fell_for">%1$s खस्यो</string>
@@ -308,6 +309,11 @@
     <string name="location_datum_value">डेटम %s</string>
     <string name="location_satellites_label">उपग्रहहरू</string>
     <string name="location_updated_label">अपडेट भयो</string>
+    <string name="magnifier_allow_camera">क्यामेरा अनुमति दिनुहोस्</string>
+    <string name="magnifier_camera_needed_title">म्याग्निफायरलाई क्यामेरा पहुँच चाहिन्छ</string>
+    <string name="magnifier_close_up">नजिकको दृश्य</string>
+    <string name="magnifier_freeze">स्थिर गर्नुहोस्</string>
+    <string name="magnifier_live">प्रत्यक्ष</string>
     <string name="map_empty_description">संकेत नभए पनि आफू कहाँ हुनुहुन्छ हेर्न फोटो, PDF वा नक्सा फाइल थप्नुहोस्।</string>
     <string name="map_options">नक्सा विकल्पहरू</string>
     <string name="metal_detected">धातु भेटियो</string>

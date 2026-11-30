@@ -344,7 +344,10 @@
     <string name="calibrate_new_tide">Für eine neue Gezeit kalibrieren?</string>
     <string name="calibration_chart_legend">Die farbige Linie ist der kalibrierte Wert, die graue Linie der Sensorwert.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Aufnahme</string>
     <string name="camera_permission_denied">Kameraberechtigung verweigert, kann Kamera-Features nicht aktivieren. Du kannst sie in den Einstellungen erteilen.</string>
+    <string name="camera_unavailable">Kamera nicht verfügbar</string>
+    <string name="camera_unavailable_description">Erlaube den Kamerazugriff in den Einstellungen, um dieses Werkzeug zu nutzen.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategorie</string>
     <string name="category_clothing">Bekleidung</string>
@@ -750,6 +753,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Magnetischer Norden</string>
     <string name="magnetic_north_description">Zeigt in die Richtung des magnetischen Nordpols. Dies sollte mit den meisten Kompassen übereinstimmen.</string>
+    <string name="magnifier_allow_camera">Kamera erlauben</string>
+    <string name="magnifier_camera_needed_title">Die Lupe braucht Kamerazugriff</string>
+    <string name="magnifier_close_up">Nahaufnahme</string>
+    <string name="magnifier_freeze">Einfrieren</string>
+    <string name="magnifier_live">Live</string>
     <string name="magnitude">Größe</string>
     <string name="mammal">Säugetier</string>
     <string name="manual">Manuell</string>
@@ -878,6 +886,7 @@
     <string name="onboarding_private_by_design">Dein Standort bleibt auf diesem Gerät. Trail Sense fordert keinen Internetzugriff an.</string>
     <string name="onboarding_setup_intro">Offline-Werkzeuge für Navigation, Wetter, Astronomie und Sicherheit.</string>
     <string name="one">1</string>
+    <string name="open_settings">Einstellungen öffnen</string>
     <string name="other">Sonstiges</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Unzen</string>
@@ -1357,6 +1366,7 @@
     <string name="tool_lightning_description">Miss die Entfernung eines Blitzes</string>
     <string name="tool_lightning_title">Blitz-Entfernung</string>
     <string name="tool_long_press_hint_toast">Lange drücken um mehr Optionen zu sehen</string>
+    <string name="tool_magnifier_title">Lupe</string>
     <string name="tool_metal_detector_title">Metalldetektor</string>
     <string name="tool_notes_title">Notizen</string>
     <string name="tool_ruler_title">Lineal</string>

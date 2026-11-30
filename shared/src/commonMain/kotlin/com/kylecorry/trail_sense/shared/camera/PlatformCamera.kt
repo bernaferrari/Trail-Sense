@@ -14,14 +14,24 @@ data class SharedCameraFrame(
 
 interface SharedCameraController {
     val frames: Flow<SharedCameraFrame>
+    val zoomRange: ClosedFloatingPointRange<Float>?
+    val manualFocusSupported: Boolean
+    val torchAvailable: Boolean get() = false
     suspend fun capture(): ByteArray
     fun setTorch(enabled: Boolean)
     fun flip()
     fun setZoom(ratio: Float)
+    fun setFocus(position: Float?)
 }
 
 @Composable
 expect fun rememberSharedPermissionRequester(): suspend (AppPermission) -> Boolean
+
+@Composable
+internal expect fun rememberCameraSettingsOpener(): (() -> Unit)?
+
+@Composable
+internal expect fun rememberCameraPermissionStatusReader(): suspend () -> Boolean
 
 @Composable
 expect fun SharedCameraPreview(

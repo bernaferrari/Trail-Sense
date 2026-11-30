@@ -78,6 +78,7 @@ import com.kylecorry.trail_sense.shared.views.compose.rememberTrailSenseBack
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseConnectedChoice
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseChoice
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
+import com.kylecorry.trail_sense.shared.views.compose.LocalScreenEffects
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSwitchRow
 import com.kylecorry.trail_sense.shared.views.compose.trailSensePressScale
 import com.kylecorry.trail_sense.shared.withId
@@ -96,6 +97,8 @@ fun WhiteNoiseScreen(
 ) {
     val player = remember { getAppService<WhiteNoisePlayer>() }
     val cache = remember { getAppService<Preferences>() }
+    val effects = LocalScreenEffects.current
+    val playbackFailureMessage = appString(Res.string.white_noise_playback_failed)
     val soundTypes = remember {
         listOf(
             SleepSound.WhiteNoise to getAppService<AppStrings>().get(Res.string.sleep_sound_white_noise),
@@ -150,6 +153,9 @@ fun WhiteNoiseScreen(
         setDuration(Duration.ZERO)
         while (true) {
             isRunning = player.isRunning
+            if (player.consumePlaybackFailure() == true) {
+                effects.showMessage(playbackFailureMessage)
+            }
             val stopTime = cache.getInstant(WhiteNoisePlayer.CACHE_KEY_OFF_TIME)
             if (stopTime != null && stopTime > kotlin.time.Clock.System.now()) {
                 useSleepTimer = true
@@ -184,11 +190,12 @@ fun WhiteNoiseScreen(
                         if (isRunning) {
                             stopWhiteNoise()
                         } else {
-                            player.play(
+                            val started = player.play(
                                 null,
                                 if (useSleepTimer) currentDuration() else null
                             )
-                            isRunning = true
+                            isRunning = started
+                            if (!started) effects.showMessage(playbackFailureMessage)
                         }
                     }
                 )

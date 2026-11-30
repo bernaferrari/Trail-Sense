@@ -39,6 +39,7 @@ import com.kylecorry.trail_sense.shared.subsystems.SharedPedometerSubsystem
 import com.kylecorry.trail_sense.shared.subsystems.SharedTonePlayerFactory
 import com.kylecorry.trail_sense.shared.subsystems.SharedWaterPurificationTimer
 import com.kylecorry.trail_sense.shared.subsystems.SharedWhiteNoisePlayer
+import com.kylecorry.trail_sense.shared.subsystems.SleepAudioSession
 import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.text.ComposeRawTextReader
 import com.kylecorry.trail_sense.shared.text.PlatformFormats
@@ -101,6 +102,7 @@ internal fun registerSharedApp(
     formats: PlatformFormats,
     hasMotion: Boolean = false,
     hasCamera: Boolean = false,
+    hasRearCamera: Boolean = false,
     recentStepHistory: HourlyStepHistory? = null,
     hasStepCounter: Boolean = false,
     canReadSteps: () -> Boolean = { false },
@@ -109,7 +111,8 @@ internal fun registerSharedApp(
     turnBackAlarm: TurnBackAlarm? = null,
     createSunAlerts: ((UserPreferences, ISensorSubsystem) -> List<ToolService>)? = null,
     createBacktrack: ((UserPreferences, IPathService, Logger) -> ToolService)? = null,
-    createWaterTimer: ((Preferences, UserPreferences) -> WaterPurificationTimer)? = null
+    createWaterTimer: ((Preferences, UserPreferences) -> WaterPurificationTimer)? = null,
+    sleepAudioSession: SleepAudioSession? = null
 ) {
     val rawTexts = ComposeRawTextReader()
     val preferences = Preferences()
@@ -215,7 +218,7 @@ internal fun registerSharedApp(
         )
     )
     DependencyRegistry.addSingleton<TonePlayerFactory>(SharedTonePlayerFactory())
-    DependencyRegistry.addSingleton<WhiteNoisePlayer>(SharedWhiteNoisePlayer(preferences))
+    DependencyRegistry.addSingleton<WhiteNoisePlayer>(SharedWhiteNoisePlayer(preferences, sleepAudioSession))
     val waterTimer = createWaterTimer?.invoke(preferences, userPreferences) ?: SharedWaterPurificationTimer(preferences)
     DependencyRegistry.addSingleton<WaterPurificationTimer>(waterTimer)
     val sunAlerts = createSunAlerts?.invoke(userPreferences, sensorSubsystem).orEmpty()
@@ -272,6 +275,7 @@ internal fun registerSharedApp(
             hasTorch = deviceTorch().isAvailable(),
             hasScreenLight = screenBrightness() != null,
             hasCamera = hasCamera,
+            hasRearCamera = hasRearCamera,
             platformServices = sunAlerts + listOfNotNull(backtrack),
             hasTurnBack = turnBackAlarm != null,
             hasOfflineMaps = mapFiles != null,

@@ -7,8 +7,9 @@ class AndroidWhiteNoisePlayer(private val context: Context) : WhiteNoisePlayer {
     override val isRunning: Boolean
         get() = WhiteNoiseService.isRunning
 
-    override fun play(sleepSound: SleepSound?, duration: Duration?) {
+    override fun play(sleepSound: SleepSound?, duration: Duration?): Boolean {
         WhiteNoiseService.play(context, sleepSound, duration)
+        return true
     }
 
     override fun stop() {

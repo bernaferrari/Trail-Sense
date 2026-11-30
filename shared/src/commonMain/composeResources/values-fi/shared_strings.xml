@@ -350,7 +350,10 @@
     <string name="calibrate_new_tide">Kalibroidaanko uudelle vuorovedelle?</string>
     <string name="calibration_chart_legend">Värillinen viiva on kalibroidut lukemat, harmaa anturin tiedot.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Kaappaa</string>
     <string name="camera_permission_denied">Kameran käyttöoikeus evätty, joten kameraominaisuuksia ei voitu ottaa käyttöön. Voit ottaa ne käyttöön asetuksista.</string>
+    <string name="camera_unavailable">Kamera ei ole käytettävissä</string>
+    <string name="camera_unavailable_description">Salli kameran käyttö asetuksissa käyttääksesi tätä työkalua.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategoria</string>
     <string name="category_clothing">Vaatetus</string>
@@ -768,6 +771,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Magneettinen pohjoinen</string>
     <string name="magnetic_north_description">Osoittaa magneettiseen pohjoisnapaan. Vastaa useimpien kompassien pohjoista.</string>
+    <string name="magnifier_allow_camera">Salli kamera</string>
+    <string name="magnifier_camera_needed_title">Suurennuslasi tarvitsee kameran käyttöoikeuden</string>
+    <string name="magnifier_close_up">Lähikuva</string>
+    <string name="magnifier_freeze">Pysäytä kuva</string>
+    <string name="magnifier_live">Live</string>
     <string name="magnitude">Magnitudi</string>
     <string name="mammal">Nisäkäs</string>
     <string name="manual">Manuaalinen</string>
@@ -910,6 +918,7 @@
     <string name="onboarding_private_by_design">Sijaintisi pysyy tällä laitteella. Trail Sense ei pyydä internetyhteyttä.</string>
     <string name="onboarding_setup_intro">Verkottomat työkalut navigointiin, säähän, tähtitieteeseen ja turvallisuuteen.</string>
     <string name="one">1</string>
+    <string name="open_settings">Avaa asetukset</string>
     <string name="other">Muut</string>
     <string name="ounces_volume_format">%s unssia</string>
     <string name="ounces_weight">Unssia</string>
@@ -1402,6 +1411,7 @@
     <string name="tool_lightning_description">Mittaa etäisyys salamaniskusta</string>
     <string name="tool_lightning_title">Salamaniskun etäisyys</string>
     <string name="tool_long_press_hint_toast">Paina työkalua pitkään nähdäksesi lisää vaihtoehtoja</string>
+    <string name="tool_magnifier_title">Suurennuslasi</string>
     <string name="tool_metal_detector_title">Metallinilmaisin</string>
     <string name="tool_notes_title">Muistiinpanot</string>
     <string name="tool_ruler_title">Viivoitin</string>

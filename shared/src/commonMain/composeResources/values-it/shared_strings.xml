@@ -364,7 +364,10 @@
     <string name="calibrate_new_tide">Calibrare su una nuova marea?</string>
     <string name="calibration_chart_legend">La linea colorata è la lettura calibrata; la linea grigia è ciò che ha rilevato il sensore.</string>
     <string name="camera">Fotocamera</string>
+    <string name="camera_capture">Acquisisci</string>
     <string name="camera_permission_denied">Accesso alla fotocamera negato, impossibile abilitare le funzioni con fotocamera. Puoi abilitarla nelle impostazioni.</string>
+    <string name="camera_unavailable">Fotocamera non disponibile</string>
+    <string name="camera_unavailable_description">Consenti l'accesso alla fotocamera nelle impostazioni per usare questo strumento.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Categoria</string>
     <string name="category_clothing">Vestiario</string>
@@ -780,6 +783,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Nord magnetico</string>
     <string name="magnetic_north_description">Indica il Polo Nord magnetico. Questo combacerà con quello indicato nella maggior parte delle bussole.</string>
+    <string name="magnifier_allow_camera">Consenti fotocamera</string>
+    <string name="magnifier_camera_needed_title">La lente d'ingrandimento richiede la fotocamera</string>
+    <string name="magnifier_close_up">Primo piano</string>
+    <string name="magnifier_freeze">Blocca</string>
+    <string name="magnifier_live">Dal vivo</string>
     <string name="magnitude">Magnitudo</string>
     <string name="mammal">Mammifero</string>
     <string name="manual">Manuale</string>
@@ -1407,6 +1415,7 @@
     <string name="tool_lightning_description">Misura la distanza con la caduta di un fulmine</string>
     <string name="tool_lightning_title">Distanza caduta del fulmine</string>
     <string name="tool_long_press_hint_toast">Premi a lungo uno strumento per visualizzare più opzioni</string>
+    <string name="tool_magnifier_title">Lente d'ingrandimento</string>
     <string name="tool_metal_detector_title">Metal Detector</string>
     <string name="tool_notes_title">Note</string>
     <string name="tool_ruler_title">Righello</string>

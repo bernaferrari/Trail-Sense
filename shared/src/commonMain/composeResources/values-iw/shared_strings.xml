@@ -352,7 +352,10 @@
     <string name="calibrate_new_tide">לכייל לגאות חדשה?</string>
     <string name="calibration_chart_legend">הקו הצבעוני הוא קריאות מכוילות, האפור הוא נתוני החיישן.</string>
     <string name="camera">מצלמה</string>
+    <string name="camera_capture">לכידה</string>
     <string name="camera_permission_denied">הרשאת המצלמה נדחתה, לא ניתן להפעיל תכונות מצלמה. באפשרותך להפוך אותו לזמין בהגדרות.</string>
+    <string name="camera_unavailable">המצלמה אינה זמינה</string>
+    <string name="camera_unavailable_description">אפשרו גישה למצלמה בהגדרות כדי להשתמש בכלי הזה.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">קטגוריה</string>
     <string name="category_clothing">ביגוד</string>
@@ -747,6 +750,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">צפון מגנטי</string>
     <string name="magnetic_north_description">מצביע על הקוטב הצפוני המגנטי. זה יתיישר עם רוב המצפנים.</string>
+    <string name="magnifier_allow_camera">אישור מצלמה</string>
+    <string name="magnifier_camera_needed_title">זכוכית המגדלת צריכה גישה למצלמה</string>
+    <string name="magnifier_close_up">תקריב</string>
+    <string name="magnifier_freeze">הקפאה</string>
+    <string name="magnifier_live">חי</string>
     <string name="magnitude">עוצמה</string>
     <string name="mammal">יונקים</string>
     <string name="manual">ידני</string>

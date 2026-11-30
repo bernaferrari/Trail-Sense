@@ -35,6 +35,7 @@ class SharedToolCatalogImpl(
     private val hasTorch: Boolean = false,
     private val hasScreenLight: Boolean = false,
     private val hasCamera: Boolean = false,
+    private val hasRearCamera: Boolean = false,
     private val platformServices: List<ToolService> = emptyList(),
     private val hasTurnBack: Boolean = false,
     private val hasOfflineMaps: Boolean = false,
@@ -49,6 +50,7 @@ class SharedToolCatalogImpl(
             hasTorch = hasTorch,
             hasScreenLight = hasScreenLight,
             hasCamera = hasCamera,
+            hasRearCamera = hasRearCamera,
             hasTurnBack = hasTurnBack,
             hasOfflineMaps = hasOfflineMaps,
             hasWaterAlarm = hasWaterAlarm
@@ -83,6 +85,14 @@ class SharedToolCatalogImpl(
 }
 
 /** Tools whose screens and services are available in the shared app. */
+
+private fun magnifierTool(strings: AppStrings, hasRearCamera: Boolean): SharedTool? {
+    return if (hasRearCamera) SharedTool(
+        ToolIds.MAGNIFIER, strings.get(Res.string.tool_magnifier_title), TrailIcons.Magnifier,
+        Route.Magnifier, ToolCategory.Other, guideId = RawTexts.guide_tool_magnifier
+    ) else null
+}
+
 fun sharedTools(
     strings: AppStrings,
     hasMotion: Boolean = false,
@@ -90,6 +100,7 @@ fun sharedTools(
     hasTorch: Boolean = false,
     hasScreenLight: Boolean = false,
     hasCamera: Boolean = false,
+    hasRearCamera: Boolean = false,
     hasTurnBack: Boolean = false,
     hasOfflineMaps: Boolean = false,
     hasWaterAlarm: Boolean = false
@@ -278,6 +289,7 @@ fun sharedTools(
         ToolIds.MIRROR_CAMERA, strings.get(Res.string.mirror_camera), TrailIcons.MirrorCamera,
         Route.MirrorCamera, ToolCategory.Other, guideId = RawTexts.guide_tool_mirror_camera
     ) else null,
+    magnifierTool(strings, hasRearCamera),
     SharedTool(
         ToolIds.QR_CODE_SCANNER, strings.get(Res.string.qr_code_scanner), TrailIcons.QrCode,
         Route.ScanQr, ToolCategory.Other, guideId = RawTexts.guide_tool_qr_code_scanner

@@ -327,7 +327,10 @@
     <string name="calibrate_new_tide">Kalibrálás új árapályhoz?</string>
     <string name="calibration_chart_legend">A színes vonal a kalibrált értékek, a szürke az érzékelő adatai.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Felvétel</string>
     <string name="camera_permission_denied">Kamerahozzáférés megtagadva, a kamera funkciók nem bekapcsolhatók. A beállításokban tudod engedélyezni.</string>
+    <string name="camera_unavailable">Kamera nem elérhető</string>
+    <string name="camera_unavailable_description">Engedélyezze a kamerahozzáférést a beállításokban az eszköz használatához.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategória</string>
     <string name="category_clothing">Ruházat</string>
@@ -718,6 +721,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Mágneses észak</string>
     <string name="magnetic_north_description">A mágneses Északi Sark felé mutat. Ez a legtöbb iránytűvel meg fog egyezni.</string>
+    <string name="magnifier_allow_camera">Kamera engedélyezése</string>
+    <string name="magnifier_camera_needed_title">A nagyítónak kamerahozzáférésre van szüksége</string>
+    <string name="magnifier_close_up">Közeli</string>
+    <string name="magnifier_freeze">Kimerevítés</string>
+    <string name="magnifier_live">Élő</string>
     <string name="magnitude">Mértéke</string>
     <string name="mammal">Emlős</string>
     <string name="manual">Manuális</string>

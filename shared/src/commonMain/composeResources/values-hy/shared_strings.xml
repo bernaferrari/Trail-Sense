@@ -210,6 +210,7 @@
     <string name="beacon_more_options">Այլ ընտրանքներ</string>
     <string name="beacon_search_clear">Մաքրել որոնումը</string>
     <string name="calibration_chart_legend">Գունավոր գիծը տրամաչափված ցուցմունքներն են, մոխրագույնը՝ սենսորի տվյալները։</string>
+    <string name="camera_unavailable_description">Թույլատրեք տեսախցիկի հասանելիությունը կարգավորումներում՝ այս գործիքն օգտագործելու համար։</string>
     <string name="cliff_again">Կրկին</string>
     <string name="cliff_falling">Ընկնում է · %1$s</string>
     <string name="cliff_fell_for">Ընկավ %1$s</string>
@@ -308,6 +309,11 @@
     <string name="location_datum_value">Datum %s</string>
     <string name="location_satellites_label">Արբանյակներ</string>
     <string name="location_updated_label">Թարմացված է</string>
+    <string name="magnifier_allow_camera">Թույլատրել տեսախցիկը</string>
+    <string name="magnifier_camera_needed_title">Խոշորացույցին պետք է տեսախցիկի հասանելիություն</string>
+    <string name="magnifier_close_up">Մոտիկից</string>
+    <string name="magnifier_freeze">Սառեցնել</string>
+    <string name="magnifier_live">Ուղիղ</string>
     <string name="map_empty_description">Ավելացրեք լուսանկար, PDF կամ քարտեզի ֆայլ՝ տեսնելու, թե որտեղ եք, նույնիսկ առանց ծածկույթի։</string>
     <string name="map_options">Քարտեզի ընտրանքներ</string>
     <string name="metal_detected">Հայտնաբերվել է մետաղ</string>

@@ -226,6 +226,7 @@
     <string name="calibrate">Calibrate</string>
     <string name="calibrate_compass_dialog_content">Rotate your phone in a figure 8 pattern several times, click %s when finished.</string>
     <string name="calibration_chart_legend">色付きの線は補正済みの値、灰色の線はセンサーのデータです。</string>
+    <string name="camera_unavailable_description">このツールを使うには、設定でカメラへのアクセスを許可してください。</string>
     <string name="category">カテゴリ</string>
     <string name="category_clothing">衣料</string>
     <string name="category_fire">火おこし</string>
@@ -388,6 +389,11 @@
     <string name="location_datum_value">測地系 %s</string>
     <string name="location_satellites_label">衛星</string>
     <string name="location_updated_label">更新</string>
+    <string name="magnifier_allow_camera">カメラを許可</string>
+    <string name="magnifier_camera_needed_title">ルーペにはカメラへのアクセスが必要です</string>
+    <string name="magnifier_close_up">クローズアップ</string>
+    <string name="magnifier_freeze">静止</string>
+    <string name="magnifier_live">ライブ</string>
     <string name="map_empty_description">写真、PDF、地図ファイルを追加すると、圏外でも現在地を確認できます。</string>
     <string name="map_options">地図のオプション</string>
     <string name="maps">地図</string>

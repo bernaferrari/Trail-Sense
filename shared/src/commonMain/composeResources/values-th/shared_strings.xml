@@ -220,6 +220,7 @@
     <string name="calibrate_compass_dialog_content">หมุนอุปกรณ์ของคุณเป็นรูปเลขแปดในหลายทิศทางหลายๆรอบ, แตะ %s เมื่อเสร็จแล้ว</string>
     <string name="calibration_chart_legend">เส้นสีคือค่าที่ปรับเทียบแล้ว เส้นสีเทาคือข้อมูลเซ็นเซอร์</string>
     <string name="camera">กล้องถ่ายรูป</string>
+    <string name="camera_unavailable_description">อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อใช้เครื่องมือนี้</string>
     <string name="cell_signal">สัญญาณโทรศัพท์มือถือ</string>
     <string name="celsius">เซลเซียส</string>
     <string name="cliff_again">อีกครั้ง</string>
@@ -383,6 +384,11 @@
     <string name="location_satellites_label">ดาวเทียม</string>
     <string name="location_updated_label">อัปเดตแล้ว</string>
     <string name="low_power_mode_on_message">เมื่อโหมดประหยัดพลังงานเปิดอยู่ ฟีเจอร์อย่างอาจจะถูกปิดใช้งาน</string>
+    <string name="magnifier_allow_camera">อนุญาตกล้อง</string>
+    <string name="magnifier_camera_needed_title">แว่นขยายต้องเข้าถึงกล้อง</string>
+    <string name="magnifier_close_up">ภาพระยะใกล้</string>
+    <string name="magnifier_freeze">หยุดภาพ</string>
+    <string name="magnifier_live">สด</string>
     <string name="manual">ด้วยตนเอง</string>
     <string name="map_empty_description">เพิ่มรูปภาพ PDF หรือไฟล์แผนที่เพื่อดูว่าคุณอยู่ที่ไหน แม้ไม่มีสัญญาณ</string>
     <string name="map_file">ไฟล์ (JPG, PNG, PDF)</string>

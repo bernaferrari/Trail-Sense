@@ -296,7 +296,10 @@
     <string name="calibrate_new_tide">Βαθμονόμηση σε νέα παλίρροια;</string>
     <string name="calibration_chart_legend">Η έγχρωμη γραμμή είναι βαθμονομημένες τιμές, η γκρι δεδομένα αισθητήρα.</string>
     <string name="camera">Φωτογραφική Μηχανή</string>
+    <string name="camera_capture">Απαθανάτιση</string>
     <string name="camera_permission_denied">Η πρόσβαση στην κάμερα δεν επιτρέπεται, δεν είναι δυνατή η ενεργοποίηση των λειτουργιών της κάμερας. Μπορείτε να το ενεργοποιήσετε στις ρυθμίσεις.</string>
+    <string name="camera_unavailable">Η φωτογραφική μηχανή δεν είναι διαθέσιμη</string>
+    <string name="camera_unavailable_description">Επιτρέψτε την πρόσβαση στην κάμερα στις ρυθμίσεις για να χρησιμοποιήσετε αυτό το εργαλείο.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Κατηγορία</string>
     <string name="category_clothing">Ιματισμός</string>
@@ -626,6 +629,11 @@
     <string name="lunar_eclipses">Εκλείψεις σελήνης</string>
     <string name="lux_format">%s lx</string>
     <string name="magnetic_field_format_precise">%s uT</string>
+    <string name="magnifier_allow_camera">Να επιτρέπεται η κάμερα</string>
+    <string name="magnifier_camera_needed_title">Ο μεγεθυντικός φακός χρειάζεται πρόσβαση στην κάμερα</string>
+    <string name="magnifier_close_up">Κοντινό</string>
+    <string name="magnifier_freeze">Πάγωμα</string>
+    <string name="magnifier_live">Ζωντανά</string>
     <string name="magnitude">Κλίμακα</string>
     <string name="manual">Χειροκίνητα</string>
     <string name="map_auto_rotated">Η περιστροφή του χάρτη προσαρμόστηκε με την βαθμονόμηση</string>

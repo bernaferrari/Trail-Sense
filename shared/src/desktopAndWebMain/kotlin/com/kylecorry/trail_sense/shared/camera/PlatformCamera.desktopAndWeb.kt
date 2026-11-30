@@ -18,6 +18,12 @@ actual fun rememberSharedPermissionRequester(): suspend (AppPermission) -> Boole
 }
 
 @Composable
+internal actual fun rememberCameraSettingsOpener(): (() -> Unit)? = null
+
+@Composable
+internal actual fun rememberCameraPermissionStatusReader(): suspend () -> Boolean = { false }
+
+@Composable
 actual fun SharedCameraPreview(
     modifier: Modifier,
     onReady: (SharedCameraController?) -> Unit,

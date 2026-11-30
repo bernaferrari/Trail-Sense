@@ -364,7 +364,10 @@
     <string name="calibrate_new_tide">¿Calibrar a una nueva marea?</string>
     <string name="calibration_chart_legend">La línea de color es la lectura calibrada; la línea gris es lo que indicó el sensor.</string>
     <string name="camera">Cámara</string>
+    <string name="camera_capture">Captura</string>
     <string name="camera_permission_denied">Permiso de la cámara denegado, no se pueden activar las funciones de la cámara. Puede habilitarlo en la configuración.</string>
+    <string name="camera_unavailable">Cámara no disponible</string>
+    <string name="camera_unavailable_description">Permite el acceso a la cámara en los ajustes para usar esta herramienta.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Categoría</string>
     <string name="category_clothing">Vestimenta</string>
@@ -783,6 +786,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Polo Norte magnético</string>
     <string name="magnetic_north_description">Apunta al Polo Norte magnético. Se alineará con la mayoría de las brújulas.</string>
+    <string name="magnifier_allow_camera">Permitir cámara</string>
+    <string name="magnifier_camera_needed_title">La lupa necesita acceso a la cámara</string>
+    <string name="magnifier_close_up">Primer plano</string>
+    <string name="magnifier_freeze">Congelar</string>
+    <string name="magnifier_live">En vivo</string>
     <string name="magnitude">Magnitud</string>
     <string name="mammal">Mamíferos</string>
     <string name="manual">Manual</string>
@@ -925,6 +933,7 @@
     <string name="onboarding_private_by_design">Tu ubicación se queda en este dispositivo. Trail Sense no solicita acceso a internet.</string>
     <string name="onboarding_setup_intro">Herramientas de campo sin conexión para navegación, meteorología, astronomía y seguridad.</string>
     <string name="one">1</string>
+    <string name="open_settings">Abrir ajustes</string>
     <string name="other">Otros</string>
     <string name="ounces_volume_format">%s oz</string>
     <string name="ounces_weight">Onzas</string>
@@ -1418,6 +1427,7 @@
     <string name="tool_lightning_description">Calcula la distancia hasta un relámpago</string>
     <string name="tool_lightning_title">Distancia de Relámpago</string>
     <string name="tool_long_press_hint_toast">Pulsación larga sobre herramienta para más opciones</string>
+    <string name="tool_magnifier_title">Lupa</string>
     <string name="tool_metal_detector_title">Detector de Metales</string>
     <string name="tool_notes_title">Notas</string>
     <string name="tool_ruler_title">Regla</string>

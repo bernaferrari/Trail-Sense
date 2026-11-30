@@ -329,7 +329,10 @@
     <string name="calibrate_new_tide">Yeni gelgit için kalibre etmek istediğinizden emin misiniz?</string>
     <string name="calibration_chart_legend">Renkli çizgi kalibre edilmiş değerler, gri çizgi sensör verileridir.</string>
     <string name="camera">Kamera</string>
+    <string name="camera_capture">Yakala</string>
     <string name="camera_permission_denied">Kamera izni reddedildi, kamera özellikleri açılamıyor. Ayarlardan etkinleştirebilirsiniz.</string>
+    <string name="camera_unavailable">Kamera kullanılamıyor</string>
+    <string name="camera_unavailable_description">Bu aracı kullanmak için ayarlardan kamera erişimine izin verin.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">Kategori</string>
     <string name="category_clothing">Giyim kuşam</string>
@@ -731,6 +734,11 @@
     <string name="magnetic_field_format_precise">%s uT</string>
     <string name="magnetic_north">Manyetik kuzey</string>
     <string name="magnetic_north_description">Manyetik Kuzey Kutbunu gösterir. Bu, çoğu pusula ile uyumlu olacaktır.</string>
+    <string name="magnifier_allow_camera">Kameraya izin ver</string>
+    <string name="magnifier_camera_needed_title">Büyüteç kamera erişimine ihtiyaç duyar</string>
+    <string name="magnifier_close_up">Yakın plan</string>
+    <string name="magnifier_freeze">Dondur</string>
+    <string name="magnifier_live">Canlı</string>
     <string name="magnitude">Büyüklük</string>
     <string name="mammal">Memeli</string>
     <string name="manual">El ile</string>
@@ -857,6 +865,7 @@
     <string name="onboarding_private_by_design">Konumunuz bu cihazda kalır. Trail Sense internet erişimi istemez.</string>
     <string name="onboarding_setup_intro">Navigasyon, hava, astronomi ve güvenlik için çevrimdışı araçlar.</string>
     <string name="one">1</string>
+    <string name="open_settings">Ayarları aç</string>
     <string name="other">Diğer</string>
     <string name="ounces_volume_format">%s ons</string>
     <string name="ounces_weight">Ons</string>

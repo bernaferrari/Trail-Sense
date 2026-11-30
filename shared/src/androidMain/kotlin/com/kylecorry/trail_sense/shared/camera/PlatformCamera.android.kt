@@ -47,6 +47,20 @@ private fun AppPermission.toAndromedaPermission(): AndromedaPermission? = when (
 }
 
 @Composable
+internal actual fun rememberCameraSettingsOpener(): (() -> Unit)? {
+    val access = rememberPermissionAccess()
+    return remember(access) { { access.openSettings() } }
+}
+
+@Composable
+internal actual fun rememberCameraPermissionStatusReader(): suspend () -> Boolean {
+    val access = rememberPermissionAccess()
+    return remember(access) {
+        { access.status(AndromedaPermission.Camera) == PermissionStatus.Granted }
+    }
+}
+
+@Composable
 actual fun SharedCameraPreview(
     modifier: Modifier,
     onReady: (SharedCameraController?) -> Unit,
@@ -73,6 +87,15 @@ private class AndroidPhotoCameraAdapter(
         )
     }
 
+    override val zoomRange: ClosedFloatingPointRange<Float>?
+        get() = delegate.zoom?.let { it.minimum..it.maximum }
+
+    override val manualFocusSupported: Boolean
+        get() = delegate.manualFocusSupported
+
+    override val torchAvailable: Boolean
+        get() = delegate.torchAvailable
+
     override suspend fun capture(): ByteArray = delegate.capture()
 
     override fun setTorch(enabled: Boolean) {
@@ -85,6 +108,10 @@ private class AndroidPhotoCameraAdapter(
 
     override fun setZoom(ratio: Float) {
         delegate.setZoom(ratio)
+    }
+
+    override fun setFocus(position: Float?) {
+        delegate.setFocus(position)
     }
 }
 

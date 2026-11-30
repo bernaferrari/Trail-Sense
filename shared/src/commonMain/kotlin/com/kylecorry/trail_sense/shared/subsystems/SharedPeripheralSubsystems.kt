@@ -5,7 +5,6 @@ import com.kylecorry.andromeda.haptics.HapticFeedbackType
 import com.kylecorry.andromeda.haptics.deviceHaptics
 import com.kylecorry.andromeda.preferences.Preferences
 import com.kylecorry.andromeda.sound.SoundPlayer
-import com.kylecorry.andromeda.sound.streamPlayer
 import com.kylecorry.andromeda.sound.tonePlayer
 import com.kylecorry.andromeda.torch.Torch
 import com.kylecorry.andromeda.torch.TorchState
@@ -40,14 +39,6 @@ import com.kylecorry.trail_sense.tools.pedometer.infrastructure.subsystem.IPedom
 import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WATER_PURIFICATION_END_TIME_KEY
 import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterBoilCountdown
 import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterPurificationTimer
-import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.SleepSound
-import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.WhiteNoisePlayer
-import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.streams.BrownNoiseAudioStream
-import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.streams.CricketsAudioStream
-import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.streams.FanNoiseAudioStream
-import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.streams.OceanWavesAudioStream
-import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.streams.PinkNoiseAudioStream
-import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.streams.WhiteNoiseAudioStream
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.CoroutineScope
@@ -423,74 +414,6 @@ class SharedTonePlayerFactory : TonePlayerFactory {
         return tonePlayer(scope, frequencyHz.toDouble())
     }
 }
-
-/** Multiplatform [WhiteNoisePlayer] backed by Andromeda's [streamPlayer] and procedural audio streams. */
-class SharedWhiteNoisePlayer(private val cache: Preferences) : WhiteNoisePlayer {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private var player: SoundPlayer? = null
-    private val offTimer = CoroutineTimer(scope = scope) {
-        stop()
-    }
-
-    override var isRunning: Boolean = false
-        private set
-
-    override fun play(sleepSound: SleepSound?, duration: Duration?) {
-        val chosen = sleepSound ?: run {
-            val savedId = cache.getLong(WhiteNoisePlayer.CACHE_KEY_SLEEP_SOUND_ID) ?: SleepSound.PinkNoise.id
-            SleepSound.entries.withId(savedId) ?: SleepSound.PinkNoise
-        }
-        cache.putLong(WhiteNoisePlayer.CACHE_KEY_SLEEP_SOUND_ID, chosen.id)
-
-        if (duration != null) {
-            val endTime = Clock.System.now() + duration
-            cache.putInstant(WhiteNoisePlayer.CACHE_KEY_OFF_TIME, endTime)
-            offTimer.once(duration)
-        } else {
-            cache.remove(WhiteNoisePlayer.CACHE_KEY_OFF_TIME)
-            offTimer.stop()
-        }
-
-        val stream = when (chosen) {
-            SleepSound.WhiteNoise -> WhiteNoiseAudioStream()
-            SleepSound.PinkNoise -> PinkNoiseAudioStream()
-            SleepSound.BrownNoise -> BrownNoiseAudioStream()
-            SleepSound.Crickets -> CricketsAudioStream()
-            SleepSound.CricketsNoChirp -> CricketsAudioStream(false)
-            SleepSound.OceanWaves -> OceanWavesAudioStream()
-            SleepSound.Fan -> FanNoiseAudioStream()
-        }
-
-        player?.fadeOff(true)
-        player = streamPlayer(scope, stream).also { it.fadeOn() }
-        isRunning = true
-        ToolBroadcasts.broadcast(BROADCAST_PLAYBACK_STATE_CHANGED)
-    }
-
-    override fun stop() {
-        offTimer.stop()
-        cache.remove(WhiteNoisePlayer.CACHE_KEY_OFF_TIME)
-        player?.fadeOff(true)
-        player = null
-        val wasRunning = isRunning
-        isRunning = false
-        if (wasRunning) {
-            ToolBroadcasts.broadcast(BROADCAST_PLAYBACK_STATE_CHANGED)
-            ToolBroadcasts.broadcast(BROADCAST_PLAYBACK_FINISHED)
-        }
-    }
-
-    override fun clearSleepTimer() {
-        offTimer.stop()
-        cache.remove(WhiteNoisePlayer.CACHE_KEY_OFF_TIME)
-    }
-
-    companion object {
-        const val BROADCAST_PLAYBACK_STATE_CHANGED = "whitenoise-broadcast-playback-state-changed"
-        const val BROADCAST_PLAYBACK_FINISHED = "whitenoise-broadcast-playback-finished"
-    }
-}
-
 
 /** Multiplatform [WaterPurificationTimer] backed by [CoroutineTimer] and [Preferences]. */
 class SharedWaterPurificationTimer(

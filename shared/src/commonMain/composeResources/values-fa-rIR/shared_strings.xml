@@ -274,6 +274,7 @@
     <string name="calibration_chart_legend">خط رنگی مقادیر کالیبره‌شده و خط خاکستری داده حسگر است.</string>
     <string name="camera">دوربین</string>
     <string name="camera_permission_denied">اجازه دوربین رد شد، نمی‌توان ویژگی‌های دوربین را روشن کرد. می توانید آن را در تنظیمات فعال کنید.</string>
+    <string name="camera_unavailable_description">برای استفاده از این ابزار، دسترسی به دوربین را در تنظیمات مجاز کنید.</string>
     <string name="candela_format">%s cd</string>
     <string name="category">دسته بندی</string>
     <string name="category_clothing">تن پوش</string>
@@ -551,6 +552,11 @@
     <string name="lunar_eclipses">ماه گرفتگی</string>
     <string name="lux_format">%s lx</string>
     <string name="magnetic_field_format_precise">%s uT</string>
+    <string name="magnifier_allow_camera">اجازه دوربین</string>
+    <string name="magnifier_camera_needed_title">ذره‌بین به دسترسی دوربین نیاز دارد</string>
+    <string name="magnifier_close_up">نمای نزدیک</string>
+    <string name="magnifier_freeze">ثابت کردن</string>
+    <string name="magnifier_live">زنده</string>
     <string name="magnitude">اندازه</string>
     <string name="map_auto_rotated">چرخش نقشه با کالیبراسیون تنظیم شده است</string>
     <string name="map_distance">نقشه:%s</string>

@@ -14,11 +14,21 @@ Turn Back, water boil, sunrise, and sunset reminders use local user notification
 
 A reproducible physical-device checklist is:
 
-1. Start Backtrack from a control, walk with the phone locked, and see distance advance.
-2. Mark a spot, verify that the place is saved, stop Backtrack, and confirm no later points are appended.
-3. Relaunch offline and confirm the path and spot persist with no orphaned Live Activity.
-4. Schedule Turn Back with notifications enabled, lock the phone, and verify both reminders arrive; cancel it and verify neither arrives later.
-5. Repeat Turn Back and the water boil timer with AlarmKit enabled, including cancellation before the scheduled time.
-6. Enable sunrise or sunset alerts in each delivery mode and verify the next scheduled reminder; disable it and verify the pending reminder is removed.
+1. Enable Airplane Mode with Wi-Fi also off, relaunch, and confirm the app and saved data remain usable offline.
+2. Start Backtrack from Control Center and an App Shortcut, walk with the phone locked, and see distance advance.
+3. Mark a spot from Control Center and an App Shortcut, verify that the place is saved, stop Backtrack, and confirm no later points are appended.
+4. Deny location access and verify no fix or spot is saved, with labeled permission feedback; verify Stop still works independently.
+5. Relaunch offline and confirm the path and spot persist with no orphaned Live Activity.
+6. Schedule Turn Back with notifications enabled, lock the phone, and verify both reminders arrive; cancel it and verify neither arrives later.
+7. Repeat Turn Back and the water boil timer with AlarmKit enabled, including cancellation before the scheduled time.
+8. Enable sunrise or sunset alerts in each delivery mode and verify the next scheduled reminder; disable it and verify the pending reminder is removed.
+9. Play a sleep sound with a sleep timer, lock the phone, and verify playback continues and stops at the deadline.
+10. During sleep playback, unplug wired headphones or disconnect the audio route and verify playback stops rather than automatically resuming.
+11. Receive a phone call during sleep playback and verify playback stops and does not restart by itself after the call.
+12. Open Magnifier and verify the rear camera is used; deny camera access on a fresh install and verify the labeled explanation, Settings path, and no repeated prompt loop.
+13. Move through the full zoom slider range and verify zoom stops at the camera-reported bounds without jumping beyond them; on a torch-capable rear camera verify the torch toggle and that it does not turn itself on after resume.
+14. Freeze the magnifier image, move the phone, verify the frozen image does not track the scene, then return to Live and verify the preview resumes.
+15. Using a new test profile only, restore a portable ZIP and verify it replaces the test profile data; never use real user data for this destructive check.
+16. Import a calibrated multipage PDF map, relaunch offline, and verify page selection, calibration, and pinch zoom remain correct.
 
-Any missing control, permission failure without a labeled accessible error, later recorded point, missing saved data, stale activity, resurrected cancelled reminder, or reminder from the wrong backend is a failure. No compatible physical iPhone walk or locked-device alert delivery has been performed or claimed.
+Any missing control, permission failure without a labeled accessible error, later recorded point, missing saved data, stale activity, resurrected cancelled reminder, reminder from the wrong backend, unexpected audio restart, or front-camera magnifier feed is a failure. No compatible physical iPhone walk, locked-device alert/audio delivery, or rear-camera magnifier pass has been performed or claimed.
