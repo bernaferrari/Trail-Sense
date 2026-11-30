@@ -74,6 +74,7 @@ jobs:
           path: |
             app/emulator.log
             app/build/reports/androidTests/
+            app/build/reports/hiking/
             app/build/outputs/androidTest-results/
       
       - name: Raise error on test failure

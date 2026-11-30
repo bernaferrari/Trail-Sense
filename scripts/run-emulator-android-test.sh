@@ -21,10 +21,19 @@ cleanup() {
 trap cleanup EXIT
 
 if [[ "${TRAIL_SENSE_HIKING_SMOKE:-false}" == true ]]; then
+  result=0
+  shopt -s nullglob
   for test in waterpurification.ToolWaterBoilTimerTest turn_back.ToolTurnBackTest \
               whitenoise.ToolWhiteNoiseTest magnifier.ToolMagnifierTest; do
-    ./scripts/emulator-integration-tests.sh "com.kylecorry.trail_sense.tools.$test" 300
+    ./scripts/emulator-integration-tests.sh "com.kylecorry.trail_sense.tools.$test" 300 || result=1
+    reports=(app/build/outputs/androidTest-results/connected/debug/TEST-*.xml)
+    if ((${#reports[@]})); then
+      destination="app/build/reports/hiking/$test"
+      mkdir -p "$destination"
+      cp "${reports[@]}" "$destination/"
+    fi
   done
+  exit "$result"
 else
   ./scripts/emulator-integration-tests.sh "" 3600
 fi

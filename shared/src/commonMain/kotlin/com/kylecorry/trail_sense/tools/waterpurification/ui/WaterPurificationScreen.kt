@@ -59,6 +59,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
@@ -302,10 +304,13 @@ private fun BoilPot(
     val ink = scheme.onPrimaryContainer
     val inkColor by animateColorAsState(ink, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "ink")
 
+    // Leave space for the duration and Start controls on short phones.
+    val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val diameter = (windowHeight * 0.32f).coerceIn(176.dp, 288.dp)
     Box(
         modifier = Modifier
             .padding(vertical = TrailSenseSpacing.sm)
-            .size(288.dp)
+            .size(diameter)
             .testTag("water_boil_dial"),
         contentAlignment = Alignment.Center
     ) {

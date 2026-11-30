@@ -7,6 +7,7 @@ import com.kylecorry.trail_sense.test_utils.AutomationLibrary.GPS_WAIT_FOR_TIMEO
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.click
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollUntil
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
 import com.kylecorry.trail_sense.test_utils.notifications.hasTitle
@@ -34,7 +35,7 @@ class ToolWaterBoilTimerTest : ToolTestBase(ToolIds.WATER_BOIL_TIMER) {
         hasText(dial, Regex("1:00"))
 
         // Start the timer
-        click(string(R.string.start), exact = true)
+        scrollUntil { click(string(R.string.start), exact = true) }
 
         // Verify it is started
         hasText(string(android.R.string.cancel), exact = true)
