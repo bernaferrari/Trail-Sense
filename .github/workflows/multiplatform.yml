@@ -43,36 +43,25 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v6.4.0
+      - name: Verify XcodeGen declares camera and photo permissions
+        run: |
+          for key in NSCameraUsageDescription NSPhotoLibraryUsageDescription; do
+            test "$(grep -Ec "^[[:space:]]+$key:[[:space:]]+[^[:space:]]" iosApp/project.yml)" = 1
+          done
       - name: Test shared code on the iOS simulator target
         run: ./gradlew :core:iosSimulatorArm64Test :shared:iosSimulatorArm64Test
       - name: Launch the iOS app and test navigation
         run: |
-          device=$(xcrun simctl list devices available -j | python3 -c '
-          import json, re, sys
-          phones = []
-          for runtime, devices in json.load(sys.stdin)["devices"].items():
-              version = re.fullmatch(r"com\.apple\.CoreSimulator\.SimRuntime\.iOS-([\d-]+)", runtime)
-              if version:
-                  parts = tuple(map(int, version[1].split("-")))
-                  phones.extend((parts, d["name"], d["udid"]) for d in devices
-                                if parts >= (26,) and d["name"].startswith("iPhone"))
-          if not phones:
-              sys.exit("The iOS host tests require an available iPhone simulator on iOS 26 or later")
-          print(max(phones)[2])')
-          xcrun simctl bootstatus "$device" -b
+          device=$(python3 scripts/create-ios-test-simulator.py)
+          trap 'xcrun simctl delete "$device"' EXIT
           xcodebuild test -project iosApp/TrailSense.xcodeproj -scheme TrailSense \
-            -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO \
+            -destination "platform=iOS Simulator,id=$device" -destination-timeout 120 -parallel-testing-enabled NO \
             -resultBundlePath "$RUNNER_TEMP/TrailSense.xcresult"
       - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
           name: ios-test-results
           path: ${{ runner.temp }}/TrailSense.xcresult
-      - name: Verify XcodeGen declares camera and photo permissions
-        run: |
-          for key in NSCameraUsageDescription NSPhotoLibraryUsageDescription; do
-            test "$(rg -c "$key" iosApp/project.yml)" = 1
-          done
 
   web:
     runs-on: ubuntu-latest
