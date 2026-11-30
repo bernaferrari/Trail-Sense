@@ -1,6 +1,22 @@
 import SwiftUI
 import TrailSenseShared
 
+enum TrailSenseHost {
+    static let shared: IosHikingHost = {
+        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return IosHikingHost(
+            databasePath: documents.appendingPathComponent("notes.sqlite").path,
+            turnBackScheduler: makeTurnBackScheduler(),
+            backtrackActivity: BacktrackLiveActivity()
+        )
+    }()
+
+    private static func makeTurnBackScheduler() -> IosTurnBackScheduler? {
+        if #available(iOS 26, *) { return TurnBackScheduler() }
+        return nil
+    }
+}
+
 @main
 struct TrailSenseApp: App {
     var body: some Scene {
@@ -18,17 +34,7 @@ struct TrailSenseApp: App {
 
 private struct SharedContent: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        return MainViewControllerKt.MainViewController(
-            databasePath: documents.appendingPathComponent("notes.sqlite").path,
-            turnBackScheduler: makeTurnBackScheduler(),
-            backtrackActivity: BacktrackLiveActivity()
-        )
-    }
-
-    private func makeTurnBackScheduler() -> IosTurnBackScheduler? {
-        if #available(iOS 26, *) { return TurnBackScheduler() }
-        return nil
+        TrailSenseHost.shared.makeViewController()
     }
 
     func updateUIViewController(_ controller: UIViewController, context: Context) {}
