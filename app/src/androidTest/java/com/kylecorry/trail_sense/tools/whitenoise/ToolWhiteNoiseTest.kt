@@ -5,11 +5,12 @@ import com.kylecorry.trail_sense.test_utils.views.desc
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.click
-import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isChecked
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isFalse
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isTrue
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollUntil
 import com.kylecorry.trail_sense.test_utils.TestUtils
 import com.kylecorry.trail_sense.test_utils.TestUtils.waitFor
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
@@ -61,10 +62,11 @@ class ToolWhiteNoiseTest : ToolTestBase(ToolIds.WHITE_NOISE) {
     }
 
     private fun canChangeSleepSound() {
-        // The sounds are listed inline and a tap selects one, no dialog
-        click("Pink noise", exact = true)
-        click("Crickets", exact = true)
-        hasText("Crickets", exact = true)
+        val pink = string(R.string.sleep_sound_pink_noise)
+        val crickets = string(R.string.sleep_sound_crickets)
+        scrollUntil { click(pink, exact = true) }
+        scrollUntil { click(crickets, exact = true) }
+        isChecked(crickets, exact = true)
     }
 
     private fun canSetSleepTimer() {
