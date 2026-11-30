@@ -1487,6 +1487,7 @@
     <string name="water_boil_for">煮沸</string>
     <string name="water_boil_left">剩餘</string>
     <string name="water_boil_timer">水煮沸計時器</string>
+    <string name="water_boil_timer_done_title">水已煮沸</string>
     <string name="water_boil_verdict_idle">水滾後開始</string>
     <string name="water_boil_verdict_running">保持大滾</string>
     <string name="water_purification_step_1">過濾水</string>

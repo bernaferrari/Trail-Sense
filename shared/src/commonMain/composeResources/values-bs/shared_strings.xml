@@ -1167,6 +1167,7 @@
     <string name="water_boil_for">Kuhati</string>
     <string name="water_boil_left">Preostalo</string>
     <string name="water_boil_timer">Mjerilac za Prokuhavanje Vode</string>
+    <string name="water_boil_timer_done_title">Gotovo ključanje vode</string>
     <string name="water_boil_verdict_idle">Počnite kad proključa</string>
     <string name="water_boil_verdict_running">Održavajte snažno ključanje</string>
     <string name="water_purification_step_1">Filtrirajte vodu</string>

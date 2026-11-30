@@ -1406,6 +1406,7 @@
     <string name="water_boil_for">הרתחה</string>
     <string name="water_boil_left">נותרו</string>
     <string name="water_boil_timer">טיימר להרתחת מים</string>
+    <string name="water_boil_timer_done_title">המים רתחו</string>
     <string name="water_boil_verdict_idle">התחילו כשהמים רותחים</string>
     <string name="water_boil_verdict_running">שמרו על רתיחה חזקה</string>
     <string name="water_purification_step_1">סינון המים</string>

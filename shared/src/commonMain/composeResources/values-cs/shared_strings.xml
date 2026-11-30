@@ -1476,6 +1476,7 @@
     <string name="water_boil_for">Vařit</string>
     <string name="water_boil_left">Zbývá</string>
     <string name="water_boil_timer">Časovač varu vody</string>
+    <string name="water_boil_timer_done_title">Voda se dovařila</string>
     <string name="water_boil_verdict_idle">Začněte, jakmile se voda vaří</string>
     <string name="water_boil_verdict_running">Udržujte prudký var</string>
     <string name="water_purification_step_1">Vyfiltrujte vodu</string>

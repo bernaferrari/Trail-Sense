@@ -1493,6 +1493,7 @@
     <string name="water_boil_for">Ferver</string>
     <string name="water_boil_left">Quedan</string>
     <string name="water_boil_timer">Temporizador de ferver a auga</string>
+    <string name="water_boil_timer_done_title">A auga xa ferveu</string>
     <string name="water_boil_verdict_idle">Comeza cando ferva</string>
     <string name="water_boil_verdict_running">Mantén unha fervura forte</string>
     <string name="water_purification_step_1">Filtrar a auga</string>

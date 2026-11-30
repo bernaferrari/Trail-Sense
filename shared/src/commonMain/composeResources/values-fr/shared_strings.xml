@@ -1517,6 +1517,7 @@
     <string name="water_boil_for">Faire bouillir</string>
     <string name="water_boil_left">Restant</string>
     <string name="water_boil_timer">Minuteur d'ébullition</string>
+    <string name="water_boil_timer_done_title">L'eau ne bout plus</string>
     <string name="water_boil_verdict_idle">Démarrez dès que ça bout</string>
     <string name="water_boil_verdict_running">Maintenez une ébullition vive</string>
     <string name="water_purification_step_1">Filtrer l'eau</string>

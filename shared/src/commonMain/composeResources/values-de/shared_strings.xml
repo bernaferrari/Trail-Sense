@@ -1456,6 +1456,7 @@
     <string name="water_boil_for">Kochen für</string>
     <string name="water_boil_left">Übrig</string>
     <string name="water_boil_timer">Wasserkocher-Timer</string>
+    <string name="water_boil_timer_done_title">Wasser fertig gekocht</string>
     <string name="water_boil_verdict_idle">Starten, sobald es kocht</string>
     <string name="water_boil_verdict_running">Sprudelnd kochen lassen</string>
     <string name="water_purification_step_1">Filter das Wasser</string>

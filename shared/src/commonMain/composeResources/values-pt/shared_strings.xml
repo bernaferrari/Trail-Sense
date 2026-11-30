@@ -1463,6 +1463,7 @@
     <string name="water_boil_for">Ferver durante</string>
     <string name="water_boil_left">Restante</string>
     <string name="water_boil_timer">Temporizador de fervura da água</string>
+    <string name="water_boil_timer_done_title">A água terminou de ferver</string>
     <string name="water_boil_verdict_idle">Comece assim que ferver</string>
     <string name="water_boil_verdict_running">Mantenha em fervura forte</string>
     <string name="water_purification_step_1">Filtrar a água</string>

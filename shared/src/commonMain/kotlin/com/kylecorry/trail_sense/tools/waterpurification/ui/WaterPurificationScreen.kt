@@ -55,6 +55,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,6 +72,7 @@ import com.kylecorry.trail_sense.shared.icons.trail.BaselinePlayArrow24
 import com.kylecorry.trail_sense.shared.icons.trail.BaselineStop24
 import com.kylecorry.trail_sense.shared.icons.trail.Check
 import com.kylecorry.trail_sense.shared.icons.trail.TrailIcons
+import com.kylecorry.trail_sense.shared.views.compose.LocalScreenEffects
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseChoice
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseConnectedChoice
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupCard
@@ -80,8 +82,11 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShapeBadge
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
 import com.kylecorry.trail_sense.shared.views.compose.rememberTrailSenseBack
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseSection
+import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WATER_PURIFICATION_END_TIME_KEY
 import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterPurificationTimer
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.time.Duration
 import kotlin.math.PI
 import kotlin.math.sin
@@ -92,7 +97,21 @@ import com.kylecorry.trail_sense.shared.sensors.SensorService
 import com.kylecorry.trail_sense.tools.waterpurification.domain.WaterService
 import kotlinx.coroutines.withTimeoutOrNull
 
-const val WATER_PURIFICATION_END_TIME_KEY = "water_purification_start_time"
+
+/** Starts or stops the countdown; null means the host threw rather than returning a rejection. */
+private suspend fun submitWaterBoilTimer(
+    timer: WaterPurificationTimer,
+    isRunning: Boolean,
+    duration: Duration
+): Boolean? {
+    return try {
+        if (isRunning) timer.stop() else timer.start(duration.inWholeSeconds)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
+    }
+}
 
 /**
  * The boil timer: a pot of water is the hero. A thick wavy ring and the water inside it drain together as the
@@ -108,7 +127,13 @@ internal fun WaterPurificationScreen(
     var selectedTime by remember { mutableStateOf(TimeSelection.Auto) }
     var duration by remember { mutableStateOf<Duration?>(null) }
     var remaining by remember { mutableStateOf<Duration?>(null) }
+    var submitting by remember { mutableStateOf(false) }
     val isRunning = remaining != null
+    val effects = LocalScreenEffects.current
+    val scope = rememberCoroutineScope()
+    val timer = remember { getAppService<WaterPurificationTimer>() }
+    val startFailure = appString(Res.string.water_boil_timer_start_failed)
+    val stopFailure = appString(Res.string.water_boil_timer_stop_failed)
 
     LaunchedEffect(selectedTime) {
         duration = null
@@ -120,12 +145,6 @@ internal fun WaterPurificationScreen(
             remaining = getRemainingTime(cache)
             delay(250)
         }
-    }
-
-    fun stop() {
-        cache.remove(WATER_PURIFICATION_END_TIME_KEY)
-        getAppService<WaterPurificationTimer>().stop()
-        remaining = null
     }
 
     val displayed = remaining ?: duration
@@ -196,7 +215,7 @@ internal fun WaterPurificationScreen(
             // The one action on the screen is primary; cancelling is a quiet tonal secondary.
             com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton(
                 text = if (isRunning) systemString(SystemString.Cancel) else appString(Res.string.start),
-                enabled = displayed != null,
+                enabled = displayed != null && !submitting,
                 icon = if (isRunning) TrailIcons.BaselineStop24 else TrailIcons.BaselinePlayArrow24,
                 style = if (isRunning) {
                     com.kylecorry.trail_sense.shared.views.compose.TrailSenseButtonStyle.Tonal
@@ -204,15 +223,16 @@ internal fun WaterPurificationScreen(
                     com.kylecorry.trail_sense.shared.views.compose.TrailSenseButtonStyle.Filled
                 },
                 onClick = {
-                    if (isRunning) {
-                        stop()
-                    } else {
-                        val selectedDuration = duration ?: 3.minutes
-                        cache.putInstant(
-                            WATER_PURIFICATION_END_TIME_KEY,
-                            kotlin.time.Clock.System.now().plus(selectedDuration)
-                        )
-                        getAppService<WaterPurificationTimer>().start(selectedDuration.inWholeSeconds)
+                    val selectedDuration = duration ?: 3.minutes
+                    submitting = true
+                    scope.launch {
+                        val accepted = submitWaterBoilTimer(timer, isRunning, selectedDuration)
+                        if (accepted == true) {
+                            remaining = getRemainingTime(cache)
+                        } else {
+                            effects.showMessage(if (isRunning) stopFailure else startFailure)
+                        }
+                        submitting = false
                     }
                 },
                 modifier = Modifier.fillMaxWidth()

@@ -1345,6 +1345,7 @@
     <string name="water_boil_for">Kok</string>
     <string name="water_boil_left">Igjen</string>
     <string name="water_boil_timer">Timer for vannkoking</string>
+    <string name="water_boil_timer_done_title">Ferdig med vannkoking</string>
     <string name="water_boil_verdict_idle">Start når det koker</string>
     <string name="water_boil_verdict_running">Hold et kraftig oppkok</string>
     <string name="water_purification_step_1">Filtrer vannet</string>

@@ -193,6 +193,7 @@ import com.kylecorry.trail_sense.tools.tools.ui.PinnedToolManager
 import com.kylecorry.trail_sense.tools.tools.ui.ToolSearchFocusable
 import com.kylecorry.trail_sense.tools.tools.ui.ToolsHomeContent
 import com.kylecorry.trail_sense.tools.triangulate.ui.TriangulateToolScreen
+import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterPurificationTimer
 import com.kylecorry.trail_sense.tools.waterpurification.ui.WaterPurificationToolScreen
 import com.kylecorry.trail_sense.tools.weather.infrastructure.persistence.IWeatherRepo
 import com.kylecorry.trail_sense.tools.weather.ui.WeatherSettingsScreen
@@ -444,7 +445,7 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
         Route.SensorSettings -> SensorSettingsToolScreen(showCompass = device.hasCompass)
         Route.NavigationSettings -> NavigationSettingsScreen(emptyList()) {}
         Route.WeatherSettings -> WeatherSettingsScreen(emptyList(), null, null)
-        Route.AstronomySettings -> AstronomySettingsScreen(emptyList(), showNativeAlarmOptions = false)
+        Route.AstronomySettings -> AstronomySettingsScreen(emptyList())
         Route.PathsSettings -> PathsSettingsScreen(null)
         Route.BeaconSettings -> BeaconSettingsToolScreen()
         Route.PedometerSettings -> PedometerSettingsScreen(SharedPedometerStatus, null, null)
@@ -454,7 +455,11 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
         Route.BubbleLevelSettings -> BubbleLevelSettingsToolScreen(userPrefs.bubbleLevel, formatter)
         Route.RulerSettings -> RulerSettingsToolScreen()
         Route.TurnBackSettings -> TurnBackSettingsToolScreen()
-        Route.WaterBoilSettings -> WaterBoilSettingsToolScreen()
+        Route.WaterBoilSettings -> if (getAppService<WaterPurificationTimer>().supportsAlarmMode) {
+            WaterBoilSettingsToolScreen()
+        } else {
+            WaterPurificationToolScreen()
+        }
         Route.ThermometerSettings -> ThermometerSettingsToolScreen()
         Route.CellSignalSettings -> CellSignalSettingsToolScreen()
         Route.CameraSettings -> CameraSettingsToolScreen()
@@ -1058,7 +1063,7 @@ private fun SharedSettingsHubScreen(modifier: Modifier = Modifier) {
         if (catalog.isToolAvailable(ToolIds.BUBBLE_LEVEL)) appString(Res.string.tool_bubble_level_title) to Route.BubbleLevelSettings else null,
         appString(Res.string.tool_ruler_title) to Route.RulerSettings,
         if (catalog.isToolAvailable(ToolIds.TURN_BACK)) appString(Res.string.tool_turn_back) to Route.TurnBackSettings else null,
-        appString(Res.string.water_boil_timer) to Route.WaterBoilSettings,
+        if (getAppService<WaterPurificationTimer>().supportsAlarmMode) appString(Res.string.water_boil_timer) to Route.WaterBoilSettings else null,
         appString(Res.string.tool_thermometer_title) to Route.ThermometerSettings,
         appString(Res.string.field_guide) to Route.FieldGuideSettings,
         appString(Res.string.diagnostics) to Route.Diagnostics,

@@ -2,6 +2,8 @@ package com.kylecorry.trail_sense.ios
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.window.ComposeUIViewController
 import com.kylecorry.andromeda.device.DeviceSensors
 import com.kylecorry.andromeda.device.LocationReading
@@ -20,12 +22,14 @@ import com.kylecorry.trail_sense.main.registerSharedApp
 import com.kylecorry.trail_sense.settings.backup.FilePortableBackup
 import com.kylecorry.trail_sense.shared.DistanceUtils.toRelativeDistance
 import com.kylecorry.trail_sense.shared.FormatService
+import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.Units
 import com.kylecorry.trail_sense.shared.generated.resources.Res
 import com.kylecorry.trail_sense.shared.generated.resources.backtrack
 import com.kylecorry.trail_sense.shared.generated.resources.my_location
 import com.kylecorry.trail_sense.shared.generated.resources.sunrise
 import com.kylecorry.trail_sense.shared.generated.resources.sunset
+import com.kylecorry.trail_sense.shared.generated.resources.water_boil_timer_done_title
 import com.kylecorry.trail_sense.shared.images.ComposeBundledImages
 import com.kylecorry.trail_sense.shared.images.IosAppImages
 import com.kylecorry.trail_sense.shared.sensors.currentDeviceFix
@@ -33,7 +37,9 @@ import com.kylecorry.trail_sense.shared.sensors.gps.GPSLocationSource
 import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.text.IosPlatformFormats
 import com.kylecorry.trail_sense.shared.text.loadIosAppStrings
+import com.kylecorry.trail_sense.tools.astronomy.AstronomyBroadcasts
 import com.kylecorry.trail_sense.tools.astronomy.ui.ScheduledSunAlerts
+import com.kylecorry.trail_sense.tools.turn_back.infrastructure.TurnBackPreferences
 import com.kylecorry.trail_sense.tools.beacons.domain.Beacon
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.persistence.IBeaconService
 import com.kylecorry.trail_sense.tools.navigation.ui.LocalLinearCompassAvailable
@@ -43,6 +49,7 @@ import com.kylecorry.trail_sense.tools.offline_maps.infrastructure.openNativeMap
 import com.kylecorry.trail_sense.tools.paths.PathsToolServices
 import com.kylecorry.trail_sense.tools.paths.domain.BacktrackRecorder
 import com.kylecorry.trail_sense.tools.paths.infrastructure.LocationBacktrackService
+import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterBoilCountdown
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCatalog
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolService
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -78,7 +85,7 @@ private suspend fun restartBacktrackAndEndOrphanedActivity(
 
 class IosHikingHost(
     private val databasePath: String,
-    private val turnBackScheduler: IosTurnBackScheduler?,
+    private val reminderScheduler: IosReminderScheduler,
     private val backtrackActivity: IosBacktrackActivity
 ) {
     private val initialization = Mutex()
@@ -89,7 +96,7 @@ class IosHikingHost(
     private suspend fun initialize(): AppStrings = withContext(Dispatchers.Main) {
         initialization.withLock {
             strings ?: withContext(Dispatchers.Default) { loadIosAppStrings() }.also {
-                registerIosApp(databasePath, turnBackScheduler, backtrackActivity, it)
+                registerIosApp(databasePath, reminderScheduler, backtrackActivity, it)
                 strings = it
             }
         }
@@ -157,6 +164,19 @@ class IosHikingHost(
     fun makeViewController(): UIViewController = ComposeUIViewController {
         AppStringStartup(load = ::initialize) { loaded ->
             CompositionLocalProvider(LocalLinearCompassAvailable provides false) {
+                val foregroundScope = rememberCoroutineScope()
+                LifecycleResumeEffect(Unit) {
+                    val rearm = foregroundScope.launch {
+                        val catalog = getAppService<ToolCatalog>()
+                        listOf(
+                            AstronomyBroadcasts.SERVICE_SUNRISE_ALERTS,
+                            AstronomyBroadcasts.SERVICE_SUNSET_ALERTS
+                        ).forEach { id ->
+                            catalog.getService(id)?.takeIf { it.isEnabled() }?.restart()
+                        }
+                    }
+                    onPauseOrDispose { rearm.cancel() }
+                }
                 SharedApp(loaded, bindNavigation = { navigator ->
                     LaunchedEffect(navigator) {
                         iosRoutes.collect(navigator::navigate)
@@ -167,10 +187,57 @@ class IosHikingHost(
     }
 }
 
+
+private fun iosSunAlerts(
+    preferences: UserPreferences,
+    reminderScheduler: IosReminderScheduler,
+    strings: AppStrings
+): List<ScheduledSunAlerts> {
+    return listOf(true, false).map { sunrise ->
+        ScheduledSunAlerts(
+            name = strings.get(if (sunrise) Res.string.sunrise else Res.string.sunset),
+            isSunrise = sunrise,
+            preferences = preferences.astronomy,
+            location = {
+                if (preferences.gps.locationSource == GPSLocationSource.Manual) {
+                    preferences.gps.locationOverride
+                } else {
+                    locateDevice()?.coordinate
+                }
+            },
+            replaceAlerts = { id, title, times, useAlarm ->
+                reminderScheduler.replace(id, times.map { IosReminder(it, title) }, useAlarm)
+            }
+        )
+    }
+}
+
+private fun iosWaterTimer(
+    preferences: Preferences,
+    userPreferences: UserPreferences,
+    reminderScheduler: IosReminderScheduler,
+    strings: AppStrings
+): WaterBoilCountdown {
+    return WaterBoilCountdown(
+        preferences,
+        supportsAlarmMode = true,
+        schedule = { end, _ ->
+            reminderScheduler.replace(
+                "water-boil",
+                listOf(IosReminder(end, strings.get(Res.string.water_boil_timer_done_title))),
+                userPreferences.waterBoilTimer.useAlarm
+            )
+        },
+        cancel = {
+            reminderScheduler.replace("water-boil", emptyList(), useAlarm = false)
+        }
+    )
+}
+
 @OptIn(ExperimentalForeignApi::class)
 private fun registerIosApp(
     databasePath: String,
-    turnBackScheduler: IosTurnBackScheduler?,
+    reminderScheduler: IosReminderScheduler,
     backtrackActivity: IosBacktrackActivity,
     strings: AppStrings
 ) {
@@ -191,24 +258,15 @@ private fun registerIosApp(
         canReadSteps = ::canReadIosSteps,
         mapFiles = SharedMapFiles(diskOfflineMapStorage(files), ::openNativeMapPdf),
         portableBackup = FilePortableBackup(database, files),
-        createSunAlerts = { preferences, _ ->
-            listOf(true, false).map { sunrise ->
-                ScheduledSunAlerts(
-                    name = strings.get(if (sunrise) Res.string.sunrise else Res.string.sunset),
-                    isSunrise = sunrise,
-                    preferences = preferences.astronomy,
-                    location = {
-                        if (preferences.gps.locationSource == GPSLocationSource.Manual) {
-                            preferences.gps.locationOverride
-                        } else {
-                            locateDevice()?.coordinate
-                        }
-                    },
-                    replaceNotifications = ::replaceSunNotifications
-                ).also { service -> scope.launch { service.restart() } }
-            }
+        createSunAlerts = { preferences, _ -> iosSunAlerts(preferences, reminderScheduler, strings) },
+        turnBackAlarm = IosTurnBackAlarm(
+            reminderScheduler,
+            strings,
+            useAlarm = { TurnBackPreferences(Preferences()).useAlarm }
+        ),
+        createWaterTimer = { preferences, userPreferences ->
+            iosWaterTimer(preferences, userPreferences, reminderScheduler, strings)
         },
-        turnBackAlarm = turnBackScheduler?.let { IosTurnBackAlarm(it, Preferences(), strings) },
         createBacktrack = { preferences, paths, logger ->
             LocationBacktrackService(
                 strings.get(Res.string.backtrack), preferences.paths, BacktrackRecorder(paths), paths::endBacktrackPath,

@@ -1339,6 +1339,7 @@
     <string name="subtract">Subtract</string>
     <string name="sun">Sun</string>
     <string name="sun_actual">Actual</string>
+    <string name="sun_alert_disable_failed">Could not cancel this alert. Try again.</string>
     <string name="sun_alert_schedule_failed">Could not schedule this alert. Check your location and notification permissions.</string>
     <string name="sun_astronomical">Astronomical</string>
     <string name="sun_civil">Civil</string>
@@ -1466,6 +1467,7 @@
     <string name="turn_back_alert_failed">Could not schedule the alarms. Check that Trail Sense can schedule alarms in Settings.</string>
     <string name="turn_back_alert_set">Turn back alert set</string>
     <string name="turn_back_cancel">Cancel turn back alert</string>
+    <string name="turn_back_cancel_failed">Could not cancel the Turn Back alerts. Try again.</string>
     <string name="turn_back_empty_description">Pick when you need to be back and you'll be told when to turn around</string>
     <string name="turn_back_notification_title">It's time to turn back</string>
     <string name="turn_off">Turn off</string>
@@ -1540,6 +1542,9 @@
     <string name="water_boil_for">Boil for</string>
     <string name="water_boil_left">Left</string>
     <string name="water_boil_timer">Water Boil Timer</string>
+    <string name="water_boil_timer_done_title">Water done boiling</string>
+    <string name="water_boil_timer_start_failed">Could not start the timer. Check alarm or notification permission and try again.</string>
+    <string name="water_boil_timer_stop_failed">Could not cancel the timer. Try again.</string>
     <string name="water_boil_verdict_idle">Start once it's boiling</string>
     <string name="water_boil_verdict_running">Keep it at a rolling boil</string>
     <string name="water_purification_step_1">Filter the water</string>

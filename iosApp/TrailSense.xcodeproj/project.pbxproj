@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		05DBB6259B68CC2D47528021 /* ReminderSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72CDDE49C8C508223FE9A33 /* ReminderSchedulerTests.swift */; };
 		16EA4047AD29FB8C8A9863CC /* TrailSenseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB9FF8CEC103B6DAE0581846 /* TrailSenseApp.swift */; };
 		3526943761F4DF249B3E713F /* BacktrackWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1F8ABE495DD20FBB0DCFC745 /* BacktrackWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		411F1047EE95A4F47BE18718 /* BacktrackControlIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7337BDF6077096809A88B320 /* BacktrackControlIntents.swift */; };
@@ -75,6 +76,7 @@
 		D7FB82D076AE0AE3D0738A43 /* TurnBackScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnBackScheduler.swift; sourceTree = "<group>"; };
 		DB9FF8CEC103B6DAE0581846 /* TrailSenseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailSenseApp.swift; sourceTree = "<group>"; };
 		E3AFCBDBD746AA597F236FEB /* BacktrackLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BacktrackLiveActivity.swift; sourceTree = "<group>"; };
+		F72CDDE49C8C508223FE9A33 /* ReminderSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSchedulerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -82,6 +84,7 @@
 			isa = PBXGroup;
 			children = (
 				48CEAFF63CCBCFCE711FB671 /* HostCapabilitiesTests.swift */,
+				F72CDDE49C8C508223FE9A33 /* ReminderSchedulerTests.swift */,
 			);
 			path = TrailSenseTests;
 			sourceTree = "<group>";
@@ -295,6 +298,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9939190DAABCF6D1741B2F44 /* HostCapabilitiesTests.swift in Sources */,
+				05DBB6259B68CC2D47528021 /* ReminderSchedulerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

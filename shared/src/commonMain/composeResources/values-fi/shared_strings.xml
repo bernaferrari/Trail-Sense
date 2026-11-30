@@ -1501,6 +1501,7 @@
     <string name="water_boil_for">Keitä</string>
     <string name="water_boil_left">Jäljellä</string>
     <string name="water_boil_timer">Veden kiehumisajastin</string>
+    <string name="water_boil_timer_done_title">Vesi on kiehunut</string>
     <string name="water_boil_verdict_idle">Aloita, kun vesi kiehuu</string>
     <string name="water_boil_verdict_running">Pidä voimakkaassa kiehunnassa</string>
     <string name="water_purification_step_1">Suodata vesi</string>

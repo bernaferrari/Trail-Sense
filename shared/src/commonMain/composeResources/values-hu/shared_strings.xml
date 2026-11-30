@@ -1393,6 +1393,7 @@
     <string name="water_boil_for">Forralás</string>
     <string name="water_boil_left">Hátralévő</string>
     <string name="water_boil_timer">Vízforralás Időzítő</string>
+    <string name="water_boil_timer_done_title">A vízforralás kész</string>
     <string name="water_boil_verdict_idle">Kezdje, amikor felforr</string>
     <string name="water_boil_verdict_running">Tartsa erős forrásban</string>
     <string name="water_purification_step_1">Szűrd le a vizet</string>

@@ -1487,6 +1487,7 @@
     <string name="water_boil_for">Koka</string>
     <string name="water_boil_left">Kvar</string>
     <string name="water_boil_timer">Timer för vattenkokning</string>
+    <string name="water_boil_timer_done_title">Vattnet har kokat klart</string>
     <string name="water_boil_verdict_idle">Starta när det kokar</string>
     <string name="water_boil_verdict_running">Håll en kraftig kokning</string>
     <string name="water_purification_step_1">Filtrera vattnet</string>

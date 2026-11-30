@@ -1517,6 +1517,7 @@
     <string name="water_boil_for">Hervir durante</string>
     <string name="water_boil_left">Restante</string>
     <string name="water_boil_timer">Temporizador de Hervir Agua</string>
+    <string name="water_boil_timer_done_title">El agua ha terminado de hervir</string>
     <string name="water_boil_verdict_idle">Empieza cuando esté hirviendo</string>
     <string name="water_boil_verdict_running">Mantén un hervor fuerte</string>
     <string name="water_purification_step_1">Filtrar el agua</string>

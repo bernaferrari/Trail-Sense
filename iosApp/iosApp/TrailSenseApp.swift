@@ -6,14 +6,13 @@ enum TrailSenseHost {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         return IosHikingHost(
             databasePath: documents.appendingPathComponent("notes.sqlite").path,
-            turnBackScheduler: makeTurnBackScheduler(),
+            reminderScheduler: makeReminderScheduler(),
             backtrackActivity: BacktrackLiveActivity()
         )
     }()
 
-    private static func makeTurnBackScheduler() -> IosTurnBackScheduler? {
-        if #available(iOS 26, *) { return TurnBackScheduler() }
-        return nil
+    private static func makeReminderScheduler() -> IosReminderScheduler {
+        TurnBackScheduler()
     }
 }
 

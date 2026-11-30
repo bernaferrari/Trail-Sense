@@ -28,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +56,7 @@ import com.kylecorry.trail_sense.shared.time.toLocalTime
 import com.kylecorry.trail_sense.shared.time.withTime
 import com.kylecorry.trail_sense.shared.views.TurnBackEmptyIllustration
 import com.kylecorry.trail_sense.shared.views.compose.LocalScreenEffects
+import com.kylecorry.trail_sense.shared.views.compose.ScreenEffects
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseButtonStyle
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseEmptyState
@@ -71,6 +73,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -86,6 +89,22 @@ object TurnBackKeys {
     const val PREF_TURN_BACK_RETURN_TIME = "pref_turn_back_return_time"
 }
 
+internal data class TurnBackAlertRequest(
+    val turnBackTime: Instant,
+    val returnTime: Instant,
+    val revision: Long
+)
+
+internal fun isCurrentTurnBackRequest(
+    preferences: Preferences,
+    request: TurnBackAlertRequest,
+    revision: Long
+): Boolean {
+    return revision == request.revision &&
+        preferences.getInstant(TurnBackKeys.PREF_TURN_BACK_TIME)?.toEpochMilliseconds() == request.turnBackTime.toEpochMilliseconds() &&
+        preferences.getInstant(TurnBackKeys.PREF_TURN_BACK_RETURN_TIME)?.toEpochMilliseconds() == request.returnTime.toEpochMilliseconds()
+}
+
 @Composable
 fun TurnBackToolScreen(alarm: TurnBackAlarm) {
     val host = AppHost.current()
@@ -99,18 +118,10 @@ fun TurnBackToolScreen(alarm: TurnBackAlarm) {
     }
     val formatter = remember { FormatService.getInstance() }
     val userPrefs = remember { getAppService<UserPreferences>() }
+    val scope = rememberCoroutineScope()
+    val cancelFailure = appString(Res.string.turn_back_cancel_failed)
 
-    LaunchedEffect(viewModel) {
-        viewModel.alertSet.collect {
-            val scheduled = alarm.start()
-            if (!scheduled) viewModel.cancelTurnBack()
-            effects.showMessage(
-                getAppService<AppStrings>().get(
-                    if (scheduled) Res.string.turn_back_alert_set else Res.string.turn_back_alert_failed
-                )
-            )
-        }
-    }
+    TurnBackAlarmScheduleEffect(viewModel, alarm, effects)
 
     TurnBackScreen(
         formatter = formatter,
@@ -139,10 +150,37 @@ fun TurnBackToolScreen(alarm: TurnBackAlarm) {
         },
         loadSunset = viewModel::getNextSunset,
         onCancel = {
-            viewModel.cancelTurnBack()
-            alarm.stop()
+            val ticket = viewModel.invalidateTurnBack()
+            scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                val stopped = alarm.stop()
+                if (!viewModel.isCurrentRevision(ticket)) return@launch
+                if (stopped) {
+                    viewModel.cancelTurnBack()
+                } else {
+                    effects.showMessage(cancelFailure)
+                }
+            }
         }
     )
+}
+
+@Composable
+private fun TurnBackAlarmScheduleEffect(
+    viewModel: TurnBackViewModel,
+    alarm: TurnBackAlarm,
+    effects: ScreenEffects
+) {
+    val scheduledMessage = appString(Res.string.turn_back_alert_set)
+    val failedMessage = appString(Res.string.turn_back_alert_failed)
+    LaunchedEffect(viewModel) {
+        viewModel.alertSet.collect { request ->
+            if (!viewModel.isCurrentRequest(request)) return@collect
+            val scheduled = alarm.start(request.turnBackTime, request.returnTime)
+            if (!viewModel.isCurrentRequest(request)) return@collect
+            if (!scheduled) viewModel.cancelTurnBack()
+            effects.showMessage(if (scheduled) scheduledMessage else failedMessage)
+        }
+    }
 }
 
 /**
@@ -158,10 +196,11 @@ class TurnBackViewModel(
 
     private val astronomy = AstronomyService()
 
-    private val _alertSet = Channel<Unit>(Channel.BUFFERED)
+    private val _alertSet = Channel<TurnBackAlertRequest>(Channel.BUFFERED)
+    private var revision = 0L
 
     /** One event each time a return time is set. */
-    val alertSet: Flow<Unit> = _alertSet.receiveAsFlow()
+    internal val alertSet: Flow<TurnBackAlertRequest> = _alertSet.receiveAsFlow()
 
     fun turnBackTime(): Instant? = preferences.getInstant(TurnBackKeys.PREF_TURN_BACK_TIME)
 
@@ -197,12 +236,22 @@ class TurnBackViewModel(
     private fun setReturnTime(time: Instant) {
         val instant = time
         val now = Clock.System.now()
-        preferences.putInstant(TurnBackKeys.PREF_TURN_BACK_TIME, turnBackTimeFor(now, instant))
+        val turnBack = turnBackTimeFor(now, instant)
+        preferences.putInstant(TurnBackKeys.PREF_TURN_BACK_TIME, turnBack)
         preferences.putInstant(TurnBackKeys.PREF_TURN_BACK_RETURN_TIME, instant)
-        _alertSet.trySend(Unit)
+        val request = TurnBackAlertRequest(turnBack, instant, ++revision)
+        _alertSet.trySend(request)
     }
 
+    internal fun isCurrentRequest(request: TurnBackAlertRequest): Boolean =
+        isCurrentTurnBackRequest(preferences, request, revision)
+
+    internal fun invalidateTurnBack(): Long = ++revision
+
+    internal fun isCurrentRevision(ticket: Long): Boolean = revision == ticket
+
     fun cancelTurnBack() {
+        invalidateTurnBack()
         preferences.remove(TurnBackKeys.PREF_TURN_BACK_TIME)
         preferences.remove(TurnBackKeys.PREF_TURN_BACK_RETURN_TIME)
     }

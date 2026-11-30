@@ -20,6 +20,7 @@ import com.kylecorry.trail_sense.shared.views.compose.ScreenEffects
 import com.kylecorry.trail_sense.tools.turn_back.infrastructure.receivers.TurnBackAlarmReceiver
 import com.kylecorry.trail_sense.tools.turn_back.ui.TurnBackAlarm
 import kotlin.coroutines.resume
+import kotlin.time.Instant
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 /** The turn back alarm on Android: an exact alarm receiver, plus background location for the sunset lookup. */
@@ -29,7 +30,7 @@ fun rememberTurnBackAlarm(): TurnBackAlarm {
     val effects = LocalScreenEffects.current
     return remember(context, effects) {
         object : TurnBackAlarm {
-            override suspend fun start(): Boolean {
+            override suspend fun start(turnBackTime: Instant, returnTime: Instant): Boolean {
                 // Exact alarms first; the alarm starts whether or not they were granted, as it always has.
                 effects.requestPermission(AppPermission.ExactAlarms)
                 TurnBackAlarmReceiver.start(context)
@@ -37,8 +38,9 @@ fun rememberTurnBackAlarm(): TurnBackAlarm {
                 return true
             }
 
-            override fun stop() {
+            override suspend fun stop(): Boolean {
                 TurnBackAlarmReceiver.stop(context)
+                return true
             }
         }
     }

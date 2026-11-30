@@ -1423,6 +1423,7 @@
     <string name="water_boil_for">Kaynat</string>
     <string name="water_boil_left">Kalan</string>
     <string name="water_boil_timer">Su Kaynama Zamanlayıcısı</string>
+    <string name="water_boil_timer_done_title">Su kaynadı</string>
     <string name="water_boil_verdict_idle">Kaynayınca başlatın</string>
     <string name="water_boil_verdict_running">Fokur fokur kaynamaya devam ettirin</string>
     <string name="water_purification_step_1">Suyu filtrele</string>

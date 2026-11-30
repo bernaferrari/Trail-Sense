@@ -1419,6 +1419,7 @@
     <string name="water_boil_for">கொதிக்க வைக்கவும்</string>
     <string name="water_boil_left">மீதம்</string>
     <string name="water_boil_timer">நீர் கொதிக்கும் நேரங்குறிகருவி</string>
+    <string name="water_boil_timer_done_title">நீர் கொதிக்கும்</string>
     <string name="water_boil_verdict_idle">கொதித்ததும் தொடங்கவும்</string>
     <string name="water_boil_verdict_running">நன்றாகக் கொதிக்க விடவும்</string>
     <string name="water_purification_step_1">தண்ணீரை வடிகட்டவும்</string>

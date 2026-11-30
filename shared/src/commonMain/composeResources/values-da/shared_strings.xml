@@ -1139,6 +1139,7 @@
     <string name="water_boil_for">Kog</string>
     <string name="water_boil_left">Tilbage</string>
     <string name="water_boil_timer">Timer til Kogning af Vand</string>
+    <string name="water_boil_timer_done_title">Vandet er kogt</string>
     <string name="water_boil_verdict_idle">Start, når det koger</string>
     <string name="water_boil_verdict_running">Hold et kraftigt kog</string>
     <string name="water_purification_step_1">Filtrer vandet</string>

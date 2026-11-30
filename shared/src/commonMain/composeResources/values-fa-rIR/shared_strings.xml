@@ -1042,6 +1042,7 @@
     <string name="water_boil_for">جوشاندن</string>
     <string name="water_boil_left">باقی‌مانده</string>
     <string name="water_boil_timer">تایمر جوش آب</string>
+    <string name="water_boil_timer_done_title">آب به جوش آمد</string>
     <string name="water_boil_verdict_idle">وقتی جوش آمد شروع کنید</string>
     <string name="water_boil_verdict_running">بگذارید به‌شدت بجوشد</string>
     <string name="water_purification_step_1">آب را فیلتر کنید</string>

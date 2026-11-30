@@ -421,6 +421,8 @@
     <string name="water_boil_timer_channel_description">Water is boiling</string>
     <string name="water_boil_timer_title">Water boiling</string>
     <string name="water_boil_timer_done_title">Water done boiling</string>
+    <string name="water_boil_timer_start_failed">Could not start the timer. Check alarm or notification permission and try again.</string>
+    <string name="water_boil_timer_stop_failed">Could not cancel the timer. Try again.</string>
     <string name="water_boil_timer_done_content">Your water is now potable</string>
     <plurals name="water_boil_timer_content">
         <item quantity="one">%d second until potable</item>
@@ -1412,7 +1414,9 @@
     <string name="return_before_dark">Return before dark</string>
     <string name="turn_back_alert_set">Turn back alert set</string>
     <string name="sun_alert_schedule_failed">Could not schedule this alert. Check your location and notification permissions.</string>
+    <string name="sun_alert_disable_failed">Could not cancel this alert. Try again.</string>
     <string name="turn_back_alert_failed">Could not schedule the alarms. Check that Trail Sense can schedule alarms in Settings.</string>
+    <string name="turn_back_cancel_failed">Could not cancel the Turn Back alerts. Try again.</string>
     <!--    As in a process running in the background-->
     <string name="background">Background</string>
     <string name="local_messaging">Local Messaging</string>

@@ -1467,6 +1467,7 @@
     <string name="water_boil_for">Rebus</string>
     <string name="water_boil_left">Sisa</string>
     <string name="water_boil_timer">Pengatur waktu Air Mendidih</string>
+    <string name="water_boil_timer_done_title">Air sudah mendidih</string>
     <string name="water_boil_verdict_idle">Mulai setelah mendidih</string>
     <string name="water_boil_verdict_running">Jaga tetap mendidih kuat</string>
     <string name="water_purification_step_1">Menyaring air</string>

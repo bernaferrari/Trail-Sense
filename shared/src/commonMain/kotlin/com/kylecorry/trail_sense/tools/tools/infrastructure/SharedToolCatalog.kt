@@ -37,7 +37,8 @@ class SharedToolCatalogImpl(
     private val hasCamera: Boolean = false,
     private val platformServices: List<ToolService> = emptyList(),
     private val hasTurnBack: Boolean = false,
-    private val hasOfflineMaps: Boolean = false
+    private val hasOfflineMaps: Boolean = false,
+    private val hasWaterAlarm: Boolean = false
 ) : ToolCatalog {
 
     private val tools: List<SharedTool> by lazy {
@@ -49,7 +50,8 @@ class SharedToolCatalogImpl(
             hasScreenLight = hasScreenLight,
             hasCamera = hasCamera,
             hasTurnBack = hasTurnBack,
-            hasOfflineMaps = hasOfflineMaps
+            hasOfflineMaps = hasOfflineMaps,
+            hasWaterAlarm = hasWaterAlarm
         )
     }
 
@@ -89,7 +91,8 @@ fun sharedTools(
     hasScreenLight: Boolean = false,
     hasCamera: Boolean = false,
     hasTurnBack: Boolean = false,
-    hasOfflineMaps: Boolean = false
+    hasOfflineMaps: Boolean = false,
+    hasWaterAlarm: Boolean = false
 ): List<SharedTool> = listOfNotNull(
     // Navigation & Location
     if (hasOfflineMaps) SharedTool(
@@ -166,7 +169,7 @@ fun sharedTools(
     SharedTool(
         ToolIds.WATER_BOIL_TIMER, strings.get(Res.string.water_boil_timer), TrailIcons.ToolBoil,
         Route.WaterPurification, ToolCategory.Time, guideId = RawTexts.guide_tool_water_boil_timer,
-        settingsRoute = Route.WaterBoilSettings
+        settingsRoute = if (hasWaterAlarm) Route.WaterBoilSettings else null
     ),
     SharedTool(
         ToolIds.PEDOMETER, strings.get(Res.string.pedometer), TrailIcons.Steps,

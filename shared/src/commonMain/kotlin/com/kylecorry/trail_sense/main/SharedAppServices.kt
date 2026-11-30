@@ -108,7 +108,8 @@ internal fun registerSharedApp(
     portableBackup: PortableBackup? = null,
     turnBackAlarm: TurnBackAlarm? = null,
     createSunAlerts: ((UserPreferences, ISensorSubsystem) -> List<ToolService>)? = null,
-    createBacktrack: ((UserPreferences, IPathService, Logger) -> ToolService)? = null
+    createBacktrack: ((UserPreferences, IPathService, Logger) -> ToolService)? = null,
+    createWaterTimer: ((Preferences, UserPreferences) -> WaterPurificationTimer)? = null
 ) {
     val rawTexts = ComposeRawTextReader()
     val preferences = Preferences()
@@ -215,12 +216,13 @@ internal fun registerSharedApp(
     )
     DependencyRegistry.addSingleton<TonePlayerFactory>(SharedTonePlayerFactory())
     DependencyRegistry.addSingleton<WhiteNoisePlayer>(SharedWhiteNoisePlayer(preferences))
-    DependencyRegistry.addSingleton<WaterPurificationTimer>(SharedWaterPurificationTimer(preferences))
+    val waterTimer = createWaterTimer?.invoke(preferences, userPreferences) ?: SharedWaterPurificationTimer(preferences)
+    DependencyRegistry.addSingleton<WaterPurificationTimer>(waterTimer)
     val sunAlerts = createSunAlerts?.invoke(userPreferences, sensorSubsystem).orEmpty()
     DependencyRegistry.addSingleton(AstronomyAlertEnabler { id, effects, _ ->
         sunAlerts.firstOrNull { it.id == id }?.let { service ->
             service.enable()
-            if (!service.isEnabled()) effects?.showMessage(strings.get(Res.string.sun_alert_schedule_failed))
+            if (!service.isRunning()) effects?.showMessage(strings.get(Res.string.sun_alert_schedule_failed))
         }
     })
     val backtrack = createBacktrack?.invoke(userPreferences, pathService, logger)
@@ -272,7 +274,8 @@ internal fun registerSharedApp(
             hasCamera = hasCamera,
             platformServices = sunAlerts + listOfNotNull(backtrack),
             hasTurnBack = turnBackAlarm != null,
-            hasOfflineMaps = mapFiles != null
+            hasOfflineMaps = mapFiles != null,
+            hasWaterAlarm = waterTimer.supportsAlarmMode
         )
     )
 }

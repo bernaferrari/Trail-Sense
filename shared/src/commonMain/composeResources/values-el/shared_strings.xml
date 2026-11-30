@@ -1191,6 +1191,7 @@
     <string name="water_boil_for">Βράσιμο</string>
     <string name="water_boil_left">Απομένουν</string>
     <string name="water_boil_timer">Χρονόμετρο Βρασμού Νερού</string>
+    <string name="water_boil_timer_done_title">Το νερό έβρασε</string>
     <string name="water_boil_verdict_idle">Ξεκινήστε μόλις βράσει</string>
     <string name="water_boil_verdict_running">Κρατήστε το σε δυνατό βρασμό</string>
     <string name="water_purification_step_1">Διυλίστε το νερό</string>

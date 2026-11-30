@@ -1409,6 +1409,7 @@
     <string name="water_boil_for">Кипятить</string>
     <string name="water_boil_left">Осталось</string>
     <string name="water_boil_timer">Таймер кипячения воды</string>
+    <string name="water_boil_timer_done_title">Вода доведена до кипения</string>
     <string name="water_boil_verdict_idle">Начните, когда закипит</string>
     <string name="water_boil_verdict_running">Поддерживайте сильное кипение</string>
     <string name="water_purification_step_1">Отфильтруйте воду</string>

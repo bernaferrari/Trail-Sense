@@ -37,8 +37,9 @@ import com.kylecorry.trail_sense.tools.pedometer.PedometerBroadcasts
 import com.kylecorry.trail_sense.tools.pedometer.domain.IStepTrackerService
 import com.kylecorry.trail_sense.tools.pedometer.domain.StrideLengthPaceCalculator
 import com.kylecorry.trail_sense.tools.pedometer.infrastructure.subsystem.IPedometerSubsystem
+import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WATER_PURIFICATION_END_TIME_KEY
+import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterBoilCountdown
 import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterPurificationTimer
-import com.kylecorry.trail_sense.tools.waterpurification.ui.WATER_PURIFICATION_END_TIME_KEY
 import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.SleepSound
 import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.WhiteNoisePlayer
 import com.kylecorry.trail_sense.tools.whitenoise.infrastructure.streams.BrownNoiseAudioStream
@@ -490,26 +491,32 @@ class SharedWhiteNoisePlayer(private val cache: Preferences) : WhiteNoisePlayer 
     }
 }
 
+
 /** Multiplatform [WaterPurificationTimer] backed by [CoroutineTimer] and [Preferences]. */
 class SharedWaterPurificationTimer(
-    private val prefs: Preferences
+    private val prefs: Preferences,
+    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 ) : WaterPurificationTimer {
-
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private var job: Job? = null
     private val timer = CoroutineTimer(scope = scope) {
         prefs.remove(WATER_PURIFICATION_END_TIME_KEY)
     }
+    private val countdown = WaterBoilCountdown(
+        cache = prefs,
+        supportsAlarmMode = false,
+        schedule = { _, seconds ->
+            timer.stop()
+            timer.once(seconds.seconds)
+            true
+        },
+        cancel = {
+            timer.stop()
+            true
+        }
+    )
 
-    override fun start(seconds: Long) {
-        job?.cancel()
-        val delayDuration = seconds.coerceAtLeast(0L).seconds
-        timer.once(delayDuration)
-    }
+    override val supportsAlarmMode = false
 
-    override fun stop() {
-        job?.cancel()
-        timer.stop()
-        prefs.remove(WATER_PURIFICATION_END_TIME_KEY)
-    }
+    override suspend fun start(seconds: Long): Boolean = countdown.start(seconds)
+
+    override suspend fun stop(): Boolean = countdown.stop()
 }

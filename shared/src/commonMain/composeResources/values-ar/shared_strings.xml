@@ -978,6 +978,7 @@
     <string name="water_boil_for">الغلي</string>
     <string name="water_boil_left">المتبقي</string>
     <string name="water_boil_timer">مؤقت غليان الماء</string>
+    <string name="water_boil_timer_done_title">انتهى غليان الماء</string>
     <string name="water_boil_verdict_idle">ابدأ عند الغليان</string>
     <string name="water_boil_verdict_running">حافظ على غليان قوي</string>
     <string name="water_purification_step_1">تصفية الماء</string>

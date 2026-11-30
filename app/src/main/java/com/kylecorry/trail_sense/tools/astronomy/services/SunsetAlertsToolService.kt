@@ -14,6 +14,7 @@ class SunsetAlertsToolService(private val context: Context) : ToolService {
 
     private val prefs = UserPreferences(context)
 
+    override val supportsAlarmMode = true
     override val id: String = AstronomyToolRegistration.SERVICE_SUNSET_ALERTS
 
     override val name: String = context.getString(R.string.sunset_alerts)

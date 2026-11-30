@@ -697,6 +697,7 @@
     <string name="water_boil_for">煮沸</string>
     <string name="water_boil_left">残り</string>
     <string name="water_boil_timer">湯沸かしタイマー</string>
+    <string name="water_boil_timer_done_title">お湯が沸きました</string>
     <string name="water_boil_verdict_idle">沸騰したら開始</string>
     <string name="water_boil_verdict_running">ぐらぐらと沸騰させ続けてください</string>
     <string name="water_purification_step_1">水をろ過します</string>

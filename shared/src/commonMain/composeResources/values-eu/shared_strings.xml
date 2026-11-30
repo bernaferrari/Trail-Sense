@@ -806,6 +806,7 @@
     <string name="water_boil_for">Irakin</string>
     <string name="water_boil_left">Geratzen da</string>
     <string name="water_boil_timer">Ura Irakiteko Tenporizadorea</string>
+    <string name="water_boil_timer_done_title">Urak irakiten amaitu du</string>
     <string name="water_boil_verdict_idle">Hasi irakiten hasten denean</string>
     <string name="water_boil_verdict_running">Mantendu irakite bizian</string>
     <string name="water_purification_step_1">Ura iragazi</string>

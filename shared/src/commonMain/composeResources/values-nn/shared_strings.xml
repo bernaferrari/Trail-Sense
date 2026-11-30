@@ -844,6 +844,7 @@
     <string name="volume">Rommål</string>
     <string name="water_boil_for">Kok</string>
     <string name="water_boil_left">Att</string>
+    <string name="water_boil_timer_done_title">Vatnet er ferdigkoka</string>
     <string name="water_boil_verdict_idle">Start når det kokar</string>
     <string name="water_boil_verdict_running">Hald eit kraftig oppkok</string>
     <string name="water_purification_step_1">Filtrer vatnet</string>

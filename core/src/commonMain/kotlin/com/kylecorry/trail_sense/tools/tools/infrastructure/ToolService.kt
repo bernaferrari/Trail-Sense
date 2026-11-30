@@ -7,6 +7,9 @@ interface ToolService {
     /** Whether this host implements the service, independent of permission or power restrictions. */
     val isSupported: Boolean get() = true
 
+    /** Whether this service can deliver through the host alarm backend as well as notifications. */
+    val supportsAlarmMode: Boolean get() = false
+
     /**
      * The unique ID of the service
      */

@@ -12,12 +12,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import com.kylecorry.trail_sense.shared.text.LocalAppStrings
 import com.kylecorry.trail_sense.tools.astronomy.AstronomyBroadcasts
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kylecorry.andromeda.preferences.Preferences
@@ -32,7 +28,6 @@ import com.kylecorry.trail_sense.settings.ui.rememberSettingsOptions
 import com.kylecorry.trail_sense.shared.FormatService
 import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.navigation.rememberSystemBack
-import com.kylecorry.trail_sense.shared.preferences.onChange
 import com.kylecorry.trail_sense.shared.views.compose.LocalScreenEffects
 import com.kylecorry.trail_sense.shared.views.compose.TrailSensePage
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseSection
@@ -44,13 +39,21 @@ import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolService
 import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.launch
 
+
+private fun sunAlertFailureSummary(
+    enabled: Boolean,
+    attemptFinished: Boolean,
+    running: Boolean,
+    failure: String
+): String? = if (enabled && attemptFinished && !running) failure else null
+
 /** The astronomy settings page; [quickActionOptions] are the platform's quick actions. */
 @Composable
-fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>, showNativeAlarmOptions: Boolean = true) {
+fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>) {
     val strings = LocalAppStrings.current
     val effects = LocalScreenEffects.current
+    val disableFailure = appString(Res.string.sun_alert_disable_failed)
     val scope = rememberCoroutineScope()
-    val lifecycleOwner = LocalLifecycleOwner.current
     val backDispatcher = rememberSystemBack()
     val alerts = remember { getAppService<AstronomyAlertEnabler>() }
     val viewModel = viewModel {
@@ -73,18 +76,13 @@ fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>, showNative
         )
     }
 
-    // A changed alert time restarts its alerts while the page is started, as before.
-    LaunchedEffect(lifecycleOwner, viewModel) {
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            viewModel.cache.onChange.collect { viewModel.onPreferenceChanged(it) }
-        }
-    }
-
     // The alerts can be turned on or off elsewhere (the quick action); the switches follow while the page is resumed.
     ToolBroadcastEffect(AstronomyBroadcasts.SUNSET_ALERTS_ENABLED) { viewModel.reloadAlerts() }
     ToolBroadcastEffect(AstronomyBroadcasts.SUNSET_ALERTS_DISABLED) { viewModel.reloadAlerts() }
     ToolBroadcastEffect(AstronomyBroadcasts.SUNRISE_ALERTS_ENABLED) { viewModel.reloadAlerts() }
     ToolBroadcastEffect(AstronomyBroadcasts.SUNRISE_ALERTS_DISABLED) { viewModel.reloadAlerts() }
+    ToolBroadcastEffect(AstronomyBroadcasts.SUNSET_ALERTS_STATE_CHANGED) { viewModel.reloadAlerts() }
+    ToolBroadcastEffect(AstronomyBroadcasts.SUNRISE_ALERTS_STATE_CHANGED) { viewModel.reloadAlerts() }
 
     val formatter = remember { FormatService.getInstance() }
     val sunTimeOptions = rememberSettingsOptions(Res.array.sun_times_entries, Res.array.sun_times_values)
@@ -100,6 +98,11 @@ fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>, showNative
 
     val generalTitle = appString(Res.string.general)
     val alertServicesAvailable = viewModel.alertServicesAvailable
+    val sunsetNativeAlarmAvailable = viewModel.sunsetSupportsNativeAlarmMode
+    val sunriseNativeAlarmAvailable = viewModel.sunriseSupportsNativeAlarmMode
+    val eventAlertsAvailable = remember {
+        getAppService<ToolCatalog>().getService(AstronomyBroadcasts.SERVICE_ASTRONOMY_ALERTS)?.isSupported == true
+    }
     val sunsetTitle = appString(Res.string.sunset)
     val sunriseTitle = appString(Res.string.sunrise)
     val eventsTitle = appString(Res.string.alerts)
@@ -188,9 +191,10 @@ fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>, showNative
             row { position ->
                 SettingsSwitchRow(
                     label = appString(Res.string.sunset_alerts),
+                    summary = sunAlertFailureSummary(viewModel.sunsetAlerts, viewModel.sunsetAttemptFinished, viewModel.sunsetRunning, appString(Res.string.sun_alert_schedule_failed)),
                     checked = viewModel.sunsetAlerts,
                     onCheckedChange = {
-                        viewModel.changeSunsetAlerts(it)
+                        viewModel.changeSunsetAlerts(it) { effects.showMessage(disableFailure) }
                         if (it) {
                             // Turning alerts on may ask for the alarm or notification permission.
                             scope.launch { alerts.enable(AstronomyBroadcasts.SERVICE_SUNSET_ALERTS, effects, scope) }
@@ -215,7 +219,7 @@ fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>, showNative
                         position = position
                     )
                 }
-                if (showNativeAlarmOptions) row { position ->
+                if (sunsetNativeAlarmAvailable) row { position ->
                     SettingsSwitchRow(
                         label = appString(Res.string.use_alarm_for_sunset_alert),
                         summary = appString(Res.string.alarm_description),
@@ -231,9 +235,10 @@ fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>, showNative
             row { position ->
                 SettingsSwitchRow(
                     label = appString(Res.string.sunrise_alerts),
+                    summary = sunAlertFailureSummary(viewModel.sunriseAlerts, viewModel.sunriseAttemptFinished, viewModel.sunriseRunning, appString(Res.string.sun_alert_schedule_failed)),
                     checked = viewModel.sunriseAlerts,
                     onCheckedChange = {
-                        viewModel.changeSunriseAlerts(it)
+                        viewModel.changeSunriseAlerts(it) { effects.showMessage(disableFailure) }
                         if (it) {
                             scope.launch { alerts.enable(AstronomyBroadcasts.SERVICE_SUNRISE_ALERTS, effects, scope) }
                         }
@@ -257,7 +262,7 @@ fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>, showNative
                         position = position
                     )
                 }
-                if (showNativeAlarmOptions) row { position ->
+                if (sunriseNativeAlarmAvailable) row { position ->
                     SettingsSwitchRow(
                         label = appString(Res.string.use_alarm_for_sunrise_alert),
                         summary = appString(Res.string.alarm_description),
@@ -269,7 +274,7 @@ fun AstronomySettingsScreen(quickActionOptions: List<SettingsOption>, showNative
             }
         }
 
-        if (alertServicesAvailable) trailSenseSection("events", title = eventsTitle) {
+        if (eventAlertsAvailable) trailSenseSection("events", title = eventsTitle) {
             row { position ->
                 SettingsSwitchRow(
                     label = appString(Res.string.pref_meteor_showers_title),
@@ -346,6 +351,14 @@ internal class AstronomySettingsViewModel(
         private set
     var sunriseAlerts by mutableStateOf(prefs.sendSunriseAlerts)
         private set
+    var sunsetRunning by mutableStateOf(sunsetService.isRunning())
+        private set
+    var sunriseRunning by mutableStateOf(sunriseService.isRunning())
+        private set
+    var sunsetAttemptFinished by mutableStateOf((sunsetService as? ScheduledSunAlerts)?.hasFinishedAttempt != false)
+        private set
+    var sunriseAttemptFinished by mutableStateOf((sunriseService as? ScheduledSunAlerts)?.hasFinishedAttempt != false)
+        private set
     var sunriseAlertTime by mutableStateOf(cache.getString(keys.sunriseAlertTime) ?: "0")
         private set
     var useAlarmForSunrise by mutableStateOf(cache.getBoolean(keys.useAlarmForSunrise) ?: false)
@@ -360,6 +373,8 @@ internal class AstronomySettingsViewModel(
     fun changeSunTimeMode(value: String) {
         sunTimeMode = value
         cache.putString(keys.sunTimeMode, value)
+        restart(sunsetService)
+        restart(sunriseService)
     }
 
     fun changeCenterSunAndMoon(value: Boolean) {
@@ -390,12 +405,21 @@ internal class AstronomySettingsViewModel(
     val alertServicesAvailable: Boolean
         get() = sunsetService.isSupported || sunriseService.isSupported
 
-    /** Saves the switch; turning alerts off disables the service here, turning them on is the screen's to do. */
-    fun changeSunsetAlerts(enabled: Boolean) {
-        sunsetAlerts = enabled
-        prefs.sendSunsetAlerts = enabled
-        if (!enabled) {
-            viewModelScope.launch { sunsetService.disable() }
+    val sunsetSupportsNativeAlarmMode: Boolean
+        get() = sunsetService.supportsAlarmMode
+
+    val sunriseSupportsNativeAlarmMode: Boolean
+        get() = sunriseService.supportsAlarmMode
+
+    /** Starts or stops the sunset service; preferences change only after the service acknowledges the transition. */
+    fun changeSunsetAlerts(enabled: Boolean, onDisableFailed: () -> Unit = {}) {
+        if (enabled) {
+            sunsetAlerts = true
+        } else {
+            viewModelScope.launch {
+                sunsetService.disable()
+                if (sunsetService.isEnabled()) onDisableFailed()
+            }
         }
     }
 
@@ -408,14 +432,18 @@ internal class AstronomySettingsViewModel(
     fun changeUseAlarmForSunset(value: Boolean) {
         useAlarmForSunset = value
         cache.putBoolean(keys.useAlarmForSunset, value)
+        restart(sunsetService)
     }
 
-    /** Saves the switch; turning alerts off disables the service here, turning them on is the screen's to do. */
-    fun changeSunriseAlerts(enabled: Boolean) {
-        sunriseAlerts = enabled
-        prefs.sendSunriseAlerts = enabled
-        if (!enabled) {
-            viewModelScope.launch { sunriseService.disable() }
+    /** Starts or stops the sunrise service; preferences change only after the service acknowledges the transition. */
+    fun changeSunriseAlerts(enabled: Boolean, onDisableFailed: () -> Unit = {}) {
+        if (enabled) {
+            sunriseAlerts = true
+        } else {
+            viewModelScope.launch {
+                sunriseService.disable()
+                if (sunriseService.isEnabled()) onDisableFailed()
+            }
         }
     }
 
@@ -428,6 +456,7 @@ internal class AstronomySettingsViewModel(
     fun changeUseAlarmForSunrise(value: Boolean) {
         useAlarmForSunrise = value
         cache.putBoolean(keys.useAlarmForSunrise, value)
+        restart(sunriseService)
     }
 
     fun changeMeteorAlerts(value: Boolean) {
@@ -449,14 +478,10 @@ internal class AstronomySettingsViewModel(
     fun reloadAlerts() {
         sunsetAlerts = prefs.sendSunsetAlerts
         sunriseAlerts = prefs.sendSunriseAlerts
-    }
-
-    fun onPreferenceChanged(key: String) {
-        if (key == keys.sunsetAlertTime) {
-            restart(sunsetService)
-        } else if (key == keys.sunriseAlertTime) {
-            restart(sunriseService)
-        }
+        sunsetRunning = sunsetService.isRunning()
+        sunriseRunning = sunriseService.isRunning()
+        sunsetAttemptFinished = (sunsetService as? ScheduledSunAlerts)?.hasFinishedAttempt != false
+        sunriseAttemptFinished = (sunriseService as? ScheduledSunAlerts)?.hasFinishedAttempt != false
     }
 
     private fun restart(service: ToolService) {

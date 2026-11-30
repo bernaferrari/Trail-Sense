@@ -1513,6 +1513,7 @@
     <string name="water_boil_for">Gotuj</string>
     <string name="water_boil_left">Pozostało</string>
     <string name="water_boil_timer">Minutnik przegotowywania wody</string>
+    <string name="water_boil_timer_done_title">Ukończono przegotowywanie wody</string>
     <string name="water_boil_verdict_idle">Zacznij, gdy zawrze</string>
     <string name="water_boil_verdict_running">Utrzymuj silne wrzenie</string>
     <string name="water_purification_step_1">Przefiltruj wodę</string>
