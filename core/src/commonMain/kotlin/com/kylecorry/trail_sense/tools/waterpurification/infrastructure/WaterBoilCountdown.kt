@@ -10,6 +10,12 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
 const val WATER_PURIFICATION_END_TIME_KEY = "water_purification_start_time"
+const val WATER_PURIFICATION_DURATION_SECONDS_KEY = "water_purification_duration_seconds"
+
+fun clearWaterBoilCountdown(cache: Preferences) {
+    cache.remove(WATER_PURIFICATION_DURATION_SECONDS_KEY)
+    cache.remove(WATER_PURIFICATION_END_TIME_KEY)
+}
 
 class WaterBoilCountdown(
     private val cache: Preferences,
@@ -25,15 +31,19 @@ class WaterBoilCountdown(
         val end = now() + seconds.seconds
         withContext(NonCancellable) {
             val accepted = schedule(end, seconds)
-            if (accepted) cache.putInstant(WATER_PURIFICATION_END_TIME_KEY, end)
-            else cache.remove(WATER_PURIFICATION_END_TIME_KEY)
+            if (accepted) {
+                cache.putLong(WATER_PURIFICATION_DURATION_SECONDS_KEY, seconds)
+                cache.putInstant(WATER_PURIFICATION_END_TIME_KEY, end)
+            } else {
+                clearWaterBoilCountdown(cache)
+            }
             accepted
         }
     }
 
     override suspend fun stop(): Boolean = changes.withLock {
         withContext(NonCancellable) {
-            cancel().also { if (it) cache.remove(WATER_PURIFICATION_END_TIME_KEY) }
+            cancel().also { if (it) clearWaterBoilCountdown(cache) }
         }
     }
 }

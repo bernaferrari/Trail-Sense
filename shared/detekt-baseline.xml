@@ -84,7 +84,6 @@
     <ID>CyclomaticComplexMethod:TurnBackScreen.kt:@Composable private fun TurnBackScreen</ID>
     <ID>CyclomaticComplexMethod:UnitPickers.kt:UnitPickers$@Composable fun DistancePromptContent</ID>
     <ID>CyclomaticComplexMethod:VolumeConverterPage.kt:VolumeConverterPage$override fun getUnitName: String</ID>
-    <ID>CyclomaticComplexMethod:WaterPurificationScreen.kt:@Composable private fun BoilPot</ID>
     <ID>CyclomaticComplexMethod:WeatherSettingsContent.kt:@Composable fun WeatherSettingsScreen</ID>
     <ID>CyclomaticComplexMethod:WeatherToolScreen.kt:@Composable fun WeatherToolScreen</ID>
     <ID>CyclomaticComplexMethod:WeatherToolScreen.kt:@Composable private fun WeatherHost</ID>
@@ -320,7 +319,6 @@
     <ID>LongMethod:UnitPickers.kt:UnitPickers$@Composable fun DistancePromptContent</ID>
     <ID>LongMethod:UnitSettingsScreen.kt:@Composable fun UnitSettingsToolScreen</ID>
     <ID>LongMethod:WaterPurificationScreen.kt:@Composable internal fun WaterPurificationScreen</ID>
-    <ID>LongMethod:WaterPurificationScreen.kt:@Composable private fun BoilPot</ID>
     <ID>LongMethod:WeatherSettingsContent.kt:@Composable fun WeatherSettingsScreen</ID>
     <ID>LongMethod:WeatherToolScreen.kt:@Composable fun WeatherToolScreen</ID>
     <ID>LongMethod:WeatherToolScreen.kt:@Composable private fun WeatherHeroCard</ID>
@@ -441,7 +439,6 @@
     <ID>UnusedParameter:SurvivalGuideListScreen.kt:index: Int</ID>
     <ID>UnusedParameter:ThemeAppearanceControls.kt:onCompassWallpaperColorsChanged: (Boolean) -&gt; Unit</ID>
     <ID>UnusedParameter:TrailSenseDialogs.kt:Pickers$okText: CharSequence? = DialogLabels.Ok</ID>
-    <ID>UnusedParameter:WaterPurificationScreen.kt:index: Int = 0</ID>
     <ID>WildcardImport:BacktrackLocation.ios.kt:import platform.CoreLocation.*</ID>
     <ID>WildcardImport:MainViewController.kt:import platform.AVFoundation.*</ID>
     <ID>WildcardImport:PortableBackupScreen.kt:import androidx.compose.runtime.*</ID>

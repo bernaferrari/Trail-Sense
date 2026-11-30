@@ -36,7 +36,7 @@ import com.kylecorry.trail_sense.tools.pedometer.PedometerBroadcasts
 import com.kylecorry.trail_sense.tools.pedometer.domain.IStepTrackerService
 import com.kylecorry.trail_sense.tools.pedometer.domain.StrideLengthPaceCalculator
 import com.kylecorry.trail_sense.tools.pedometer.infrastructure.subsystem.IPedometerSubsystem
-import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WATER_PURIFICATION_END_TIME_KEY
+import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.clearWaterBoilCountdown
 import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterBoilCountdown
 import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterPurificationTimer
 import kotlinx.atomicfu.locks.SynchronizedObject
@@ -421,7 +421,7 @@ class SharedWaterPurificationTimer(
     scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 ) : WaterPurificationTimer {
     private val timer = CoroutineTimer(scope = scope) {
-        prefs.remove(WATER_PURIFICATION_END_TIME_KEY)
+        clearWaterBoilCountdown(prefs)
     }
     private val countdown = WaterBoilCountdown(
         cache = prefs,

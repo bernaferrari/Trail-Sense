@@ -27,10 +27,12 @@ class WaterBoilCountdownTest {
 
         assertTrue(timer.start(60))
         assertEquals(now + 60.seconds, cache.getInstant(WATER_PURIFICATION_END_TIME_KEY))
+        assertEquals(60, cache.getLong(WATER_PURIFICATION_DURATION_SECONDS_KEY))
 
         scheduled = false
         assertFalse(timer.start(60))
         assertNull(cache.getInstant(WATER_PURIFICATION_END_TIME_KEY))
+        assertNull(cache.getLong(WATER_PURIFICATION_DURATION_SECONDS_KEY))
     }
 
     @Test
@@ -43,10 +45,12 @@ class WaterBoilCountdownTest {
 
         assertFalse(timer.stop())
         assertEquals(end, cache.getInstant(WATER_PURIFICATION_END_TIME_KEY))
+        assertEquals(60, cache.getLong(WATER_PURIFICATION_DURATION_SECONDS_KEY))
 
         cancelAccepted = true
         assertTrue(timer.stop())
         assertNull(cache.getInstant(WATER_PURIFICATION_END_TIME_KEY))
+        assertNull(cache.getLong(WATER_PURIFICATION_DURATION_SECONDS_KEY))
     }
 
     @Test
