@@ -24,7 +24,9 @@ subprojects {
             targets.configureEach {
                 if (this is KotlinMultiplatformAndroidLibraryTarget) {
                     namespace = "com.kylecorry.trail_sense.feature.$featureName"
-                    compileSdk = 37
+                    compileSdk {
+                        version = release(37) { minorApiLevel = 2 }
+                    }
                     minSdk = 24
                     compilerOptions {
                         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
