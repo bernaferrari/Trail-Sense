@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -154,6 +155,7 @@ fun BeaconListToolScreen(
     onController: (BeaconListControllerHost?) -> Unit = {}
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appContext = context.applicationContext
     val appNavigator = LocalNavigator.current
     val effects = LocalScreenEffects.current
@@ -234,9 +236,9 @@ fun BeaconListToolScreen(
 
     fun getSortString(sortMethod: BeaconSortMethod): String {
         return when (sortMethod) {
-            BeaconSortMethod.MostRecent -> context.getString(R.string.most_recent)
-            BeaconSortMethod.Closest -> context.getString(R.string.closest)
-            BeaconSortMethod.Name -> context.getString(R.string.name)
+            BeaconSortMethod.MostRecent -> resources.getString(R.string.most_recent)
+            BeaconSortMethod.Closest -> resources.getString(R.string.closest)
+            BeaconSortMethod.Name -> resources.getString(R.string.name)
         }
     }
 
@@ -244,7 +246,7 @@ fun BeaconListToolScreen(
         val sortOptions = BeaconSortMethod.values()
         Pickers.item(
             context,
-            context.getString(R.string.sort),
+            resources.getString(R.string.sort),
             sortOptions.map { getSortString(it) },
             sortOptions.indexOf(viewModel.sort)
         ) { newSort ->
@@ -267,7 +269,7 @@ fun BeaconListToolScreen(
                     )
                 )
             } else {
-                effects.showMessage(context.getString(R.string.beacon_export_error))
+                effects.showMessage(resources.getString(R.string.beacon_export_error))
             }
         }
     }
@@ -277,7 +279,7 @@ fun BeaconListToolScreen(
             val gpx = viewModel.getExportGpx()
             Pickers.items(
                 context,
-                context.getString(R.string.export),
+                resources.getString(R.string.export),
                 gpx.waypoints.map { it.name ?: formatService.formatLocation(it.coordinate) },
                 List(gpx.waypoints.size) { it },
             ) {
@@ -295,7 +297,7 @@ fun BeaconListToolScreen(
             val waypoints = gpx?.waypoints ?: emptyList()
             Pickers.items(
                 context,
-                context.getString(R.string.import_btn),
+                resources.getString(R.string.import_btn),
                 waypoints.map {
                     it.name ?: formatService.formatLocation(it.coordinate)
                 },
@@ -319,10 +321,10 @@ fun BeaconListToolScreen(
     fun delete(group: BeaconGroup?) {
         Alerts.dialog(
             context,
-            context.getString(R.string.delete),
+            resources.getString(R.string.delete),
             group?.name?.let {
-                context.getString(R.string.delete_beacon_group_message, it)
-            } ?: context.getString(R.string.delete_all_beacons),
+                resources.getString(R.string.delete_beacon_group_message, it)
+            } ?: resources.getString(R.string.delete_all_beacons),
         ) { cancelled ->
             if (!cancelled) {
                 viewModel.delete(group)
@@ -332,7 +334,7 @@ fun BeaconListToolScreen(
 
     fun setGroupVisibility(group: BeaconGroup, visible: Boolean) {
         scope.launch {
-            Alerts.withLoading(context, context.getString(R.string.loading)) {
+            Alerts.withLoading(context, resources.getString(R.string.loading)) {
                 viewModel.setGroupVisibility(group, visible)
             }
         }
@@ -343,7 +345,7 @@ fun BeaconListToolScreen(
             if (NavigateToNearestCellSignal(appContext).execute()) {
                 appNavigator.navigate(Route.Navigation())
             } else {
-                effects.showMessage(context.getString(R.string.no_recorded_cell_signal_nearby))
+                effects.showMessage(resources.getString(R.string.no_recorded_cell_signal_nearby))
             }
         }
     }

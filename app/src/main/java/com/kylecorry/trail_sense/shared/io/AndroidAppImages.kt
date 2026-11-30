@@ -1,12 +1,14 @@
 package com.kylecorry.trail_sense.shared.io
 
 import android.graphics.Bitmap
+import android.util.Log
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.core.graphics.scale
 import kotlin.math.max
 import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.asImageBitmap
 import com.kylecorry.luna.concurrency.onIO
+import kotlinx.coroutines.CancellationException
 import com.kylecorry.trail_sense.shared.images.AppImages
 
 /** [AppImages] over the app's file subsystem: assets and stored files decoded to bitmaps. */
@@ -20,8 +22,10 @@ class AndroidAppImages(private val files: FileSubsystem) : AppImages {
                 files.bitmap(path)
             }
             bitmap?.asImageBitmap()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.w("AppImages", "Could not decode the image", e)
             null
         }
     }

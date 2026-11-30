@@ -1,5 +1,7 @@
 package com.kylecorry.trail_sense.shared.map_layers.tiles
 
+import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.logging.Logger
 import kotlinx.atomicfu.atomic
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
@@ -27,6 +29,9 @@ open class SharedImageTile<T>(
     private val shouldFadeIn: Boolean = true,
     val owner: String = "",
     private val errorRetryDelayMillis: Long = 10_000L,
+    private val reportFailure: (Exception) -> Unit = {
+        getAppService<Logger>().warn("MapTiles", "Could not load a map tile", it)
+    },
     loadFunction: (suspend () -> T?)?
 ) : QueuedTile {
     private val stateLock = SynchronizedObject()
@@ -64,6 +69,8 @@ open class SharedImageTile<T>(
         synchronized(stateLock) { currentState.value = TileState.Stale }
     }
 
+    // Each image source has different I/O and decoding errors; retry only the failed tile.
+    @Suppress("TooGenericExceptionCaught")
     override suspend fun load() {
         var wasIdle = false
         val load = synchronized(stateLock) {
@@ -87,8 +94,8 @@ open class SharedImageTile<T>(
         } catch (e: CancellationException) {
             synchronized(stateLock) { currentState.value = TileState.Stale }
             throw e
-        } catch (e: Throwable) {
-            e.printStackTrace()
+        } catch (e: Exception) {
+            reportFailure(e)
             images.replace(null)
         }
         if (wasIdle) loadingStartTime = nowMillis()

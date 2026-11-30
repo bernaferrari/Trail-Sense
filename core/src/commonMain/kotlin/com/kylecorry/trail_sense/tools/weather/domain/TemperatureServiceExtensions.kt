@@ -9,6 +9,7 @@ import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.logging.Logger
 import com.kylecorry.trail_sense.tools.weather.domain.forecasting.temperatures.ITemperatureService
 import kotlin.concurrent.Volatile
+import kotlinx.coroutines.CancellationException
 
 private const val TAG = "TemperaturePrediction"
 
@@ -30,6 +31,8 @@ suspend fun ITemperatureService.getTemperaturePrediction(time: Instant): Tempera
             high,
             current
         )
+    } catch (cancelled: CancellationException) {
+        throw cancelled
     } catch (e: Exception) {
         if (!isLookupFailing) {
             isLookupFailing = true

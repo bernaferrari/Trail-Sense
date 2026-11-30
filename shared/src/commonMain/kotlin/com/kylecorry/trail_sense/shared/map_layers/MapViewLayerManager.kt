@@ -12,6 +12,7 @@ import com.kylecorry.trail_sense.shared.map_layers.ui.layers.IMapView
 import com.kylecorry.trail_sense.shared.map_layers.ui.layers.IFeatureClickableLayer
 import com.kylecorry.trail_sense.shared.map_layers.ui.layers.OnGeoJsonFeatureClickListener
 import com.kylecorry.trail_sense.shared.canvas.getBounds
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -47,15 +48,19 @@ class MapViewLayerManager(private val invalidateView: () -> Unit) {
     }
 
 
+    // A failing layer must not prevent other layers from drawing or receiving input.
+    @Suppress("TooGenericExceptionCaught")
+    private inline fun <T> withLayer(layer: ILayer, action: String, fallback: T, block: () -> T): T = try {
+        block()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (failure: Exception) {
+        getAppService<Logger>().warn(TAG, "Could not $action layer ${layer.layerId}", failure)
+        fallback
+    }
+
     fun invalidate() {
-        layers.forEach {
-            try {
-                it.invalidate()
-            } catch (e: Exception) {
-                e.printStackTrace()
-                // TODO: ERROR HANDLING
-            }
-        }
+        layers.forEach { withLayer(it, "invalidate", Unit) { it.invalidate() } }
     }
 
     fun setLayers(layers: List<ILayer>) {
@@ -84,26 +89,12 @@ class MapViewLayerManager(private val invalidateView: () -> Unit) {
     }
 
     fun start() {
-        layers.forEach {
-            try {
-                it.start()
-            } catch (e: Exception) {
-                e.printStackTrace()
-                // TODO: ERROR HANDLING
-            }
-        }
+        layers.forEach { withLayer(it, "start", Unit) { it.start() } }
         invalidateView()
     }
 
     fun stop() {
-        layers.forEach {
-            try {
-                it.stop()
-            } catch (e: Exception) {
-                e.printStackTrace()
-                // TODO: ERROR HANDLING
-            }
-        }
+        layers.forEach { withLayer(it, "stop", Unit) { it.stop() } }
     }
 
 
@@ -115,13 +106,10 @@ class MapViewLayerManager(private val invalidateView: () -> Unit) {
 
     fun drawOverlay(drawer: MapDrawer, map: IMapView) {
         layers.forEach {
-            try {
+            withLayer(it, "draw an overlay for", Unit) {
                 drawer.withLayerOpacity(it.opacity) {
                     it.drawOverlay(drawer, map)
                 }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                // TODO: ERROR HANDLING
             }
         }
     }
@@ -129,13 +117,10 @@ class MapViewLayerManager(private val invalidateView: () -> Unit) {
     fun draw(drawer: MapDrawer, map: IMapView) {
         publishViewState(drawer, map)
         layers.forEach {
-            try {
+            withLayer(it, "draw", Unit) {
                 drawer.withLayerOpacity(it.opacity) {
                     it.draw(drawer, map)
                 }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                // TODO: ERROR HANDLING
             }
         }
     }
@@ -152,26 +137,13 @@ class MapViewLayerManager(private val invalidateView: () -> Unit) {
 
     private fun notifyViewChanged(state: MapViewState, layers: List<ILayer>) {
         layers.filterIsInstance<IAsyncLayer>().forEach {
-            try {
-                it.onViewChanged(state)
-            } catch (e: Exception) {
-                getAppService<Logger>().error(TAG, "Unable to update layer ${it.layerId}", e)
-            }
+            withLayer(it, "update", Unit) { it.onViewChanged(state) }
         }
     }
 
     fun onClick(drawer: MapDrawer, map: IMapView, pixel: PixelCoordinate) {
-        for (layer in layers.reversed()) {
-            try {
-
-                val handled = layer.onClick(drawer, map, pixel)
-                if (handled) {
-                    break
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                // TODO: ERROR HANDLING
-            }
+        for (layer in layers.asReversed()) {
+            if (withLayer(layer, "deliver a click to", false) { layer.onClick(drawer, map, pixel) }) break
         }
     }
 

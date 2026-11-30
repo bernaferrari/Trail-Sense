@@ -65,6 +65,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -105,6 +106,7 @@ import com.kylecorry.trail_sense.shared.dialogs.dialog
 @Composable
 fun CreateFieldGuidePageToolScreen(route: Route.CreateFieldGuidePage) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appContext = context.applicationContext
     val navigator = LocalNavigator.current
     val effects = LocalScreenEffects.current
@@ -161,7 +163,7 @@ fun CreateFieldGuidePageToolScreen(route: Route.CreateFieldGuidePage) {
             if (position in viewModel.page.images.indices) {
                 Alerts.dialog(
                     context,
-                    context.getString(R.string.delete_image_prompt)
+                    resources.getString(R.string.delete_image_prompt)
                 ) { cancelled ->
                     if (!cancelled) {
                         viewModel.deleteImage(position)

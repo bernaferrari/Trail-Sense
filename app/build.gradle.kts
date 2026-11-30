@@ -127,7 +127,9 @@ android {
 
 
     lint {
-        abortOnError = false
+        abortOnError = true
+        // Weblate locales ship incrementally; a missing translation falls back to the base resource.
+        warning += "MissingTranslation"
     }
 }
 
@@ -135,17 +137,6 @@ kotlin {
     compilerOptions {
         freeCompilerArgs.add("-Xannotation-default-target=param-property")
     }
-}
-
-detekt {
-    buildUponDefaultConfig = true
-    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
-    baseline = file("$projectDir/detekt-baseline.xml")
-    source.setFrom("src/main/java", "src/main/kotlin")
-}
-
-tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
-    jvmTarget = JavaVersion.VERSION_17.toString()
 }
 
 dependencies {
@@ -244,9 +235,6 @@ dependencies {
     // Mapsforge
     implementation(libs.mapsforge.map.android)
     implementation(libs.mapsforge.map.reader)
-
-    // Linting
-    detektPlugins(libs.orion)
 
     // Testing
     androidTestImplementation(libs.ext.junit)

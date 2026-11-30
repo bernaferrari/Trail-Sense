@@ -4,6 +4,7 @@ package com.kylecorry.trail_sense.tools.tools.ui.widgets
 
 import androidx.glance.LocalSize
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import android.graphics.Bitmap
 import android.os.Build
@@ -245,7 +246,7 @@ private fun WidgetIcon(
     Box(
         modifier = GlanceModifier
             .size(32.dp)
-            .background(background?.let { ColorProvider(it) } ?: colors.iconBackground)
+            .background(background?.let { ColorProvider(Color(it)) } ?: colors.iconBackground)
             .let {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     it.cornerRadius(16.dp)
@@ -258,7 +259,7 @@ private fun WidgetIcon(
         imageProvider?.let {
             val colorFilter = if (bitmap == null) {
                 androidx.glance.ColorFilter.tint(
-                    tint?.let { color -> ColorProvider(color) } ?: colors.icon
+                    tint?.let { color -> ColorProvider(Color(color)) } ?: colors.icon
                 )
             } else {
                 null
@@ -298,25 +299,25 @@ private data class WidgetColors(
         fun fromTheme(theme: WidgetTheme): WidgetColors {
             return when (theme) {
                 WidgetTheme.TransparentBlack -> WidgetColors(
-                    background = ColorProvider(android.graphics.Color.TRANSPARENT),
-                    primaryText = ColorProvider(android.graphics.Color.BLACK),
-                    secondaryText = ColorProvider(android.graphics.Color.BLACK),
-                    icon = ColorProvider(android.graphics.Color.BLACK),
-                    iconBackground = ColorProvider(0x22_00_00_00)
+                    background = ColorProvider(Color(android.graphics.Color.TRANSPARENT)),
+                    primaryText = ColorProvider(Color(android.graphics.Color.BLACK)),
+                    secondaryText = ColorProvider(Color(android.graphics.Color.BLACK)),
+                    icon = ColorProvider(Color(android.graphics.Color.BLACK)),
+                    iconBackground = ColorProvider(Color(0x22_00_00_00))
                 )
                 WidgetTheme.TransparentWhite -> WidgetColors(
-                    background = ColorProvider(android.graphics.Color.TRANSPARENT),
-                    primaryText = ColorProvider(android.graphics.Color.WHITE),
-                    secondaryText = ColorProvider(android.graphics.Color.WHITE),
-                    icon = ColorProvider(android.graphics.Color.WHITE),
-                    iconBackground = ColorProvider(0x33_FF_FF_FF)
+                    background = ColorProvider(Color(android.graphics.Color.TRANSPARENT)),
+                    primaryText = ColorProvider(Color(android.graphics.Color.WHITE)),
+                    secondaryText = ColorProvider(Color(android.graphics.Color.WHITE)),
+                    icon = ColorProvider(Color(android.graphics.Color.WHITE)),
+                    iconBackground = ColorProvider(Color(0x33_FF_FF_FF))
                 )
                 WidgetTheme.System -> WidgetColors(
-                    background = ColorProvider(android.graphics.Color.rgb(250, 250, 250)),
-                    primaryText = ColorProvider(android.graphics.Color.rgb(32, 33, 36)),
-                    secondaryText = ColorProvider(android.graphics.Color.rgb(95, 99, 104)),
-                    icon = ColorProvider(android.graphics.Color.rgb(95, 99, 104)),
-                    iconBackground = ColorProvider(android.graphics.Color.TRANSPARENT)
+                    background = ColorProvider(Color(android.graphics.Color.rgb(250, 250, 250))),
+                    primaryText = ColorProvider(Color(android.graphics.Color.rgb(32, 33, 36))),
+                    secondaryText = ColorProvider(Color(android.graphics.Color.rgb(95, 99, 104))),
+                    icon = ColorProvider(Color(android.graphics.Color.rgb(95, 99, 104))),
+                    iconBackground = ColorProvider(Color(android.graphics.Color.TRANSPARENT))
                 )
             }
         }

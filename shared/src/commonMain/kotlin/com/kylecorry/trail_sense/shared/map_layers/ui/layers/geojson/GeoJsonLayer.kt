@@ -5,7 +5,9 @@ import com.kylecorry.andromeda.geojson.GeoJsonFeature
 import com.kylecorry.andromeda.geojson.GeoJsonFeatureCollection
 import com.kylecorry.luna.concurrency.BackgroundTask
 import com.kylecorry.luna.time.CoroutineTimer
+import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.canvas.MapDrawer
+import com.kylecorry.trail_sense.shared.logging.Logger
 import com.kylecorry.trail_sense.shared.events.EventData
 import com.kylecorry.trail_sense.shared.events.ToolBroadcasts
 import com.kylecorry.trail_sense.shared.extensions.isClickable
@@ -87,6 +89,8 @@ open class GeoJsonLayer<T : GeoJsonSource>(
         taskRunner.addTask { viewBounds, bounds, projection ->
             isInvalid = false
             val zoomLevel = projection.zoom.roundToInt()
+            // Sources read independent files and sensors. Keep failures local to this layer.
+            @Suppress("TooGenericExceptionCaught")
             try {
                 isLoaded = false
                 if (minZoomLevel != null) {
@@ -112,8 +116,8 @@ open class GeoJsonLayer<T : GeoJsonSource>(
                 isLoaded = true
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Throwable) {
-                e.printStackTrace()
+            } catch (e: Exception) {
+                getAppService<Logger>().warn("MapLayers", "Could not update layer features", e)
                 isInvalid = true
             }
         }

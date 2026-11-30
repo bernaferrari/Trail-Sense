@@ -46,6 +46,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -131,11 +133,12 @@ private fun SettingsScreen(
     onShowAllLabelsChanged: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
-    val toolGroups = remember {
+    val resources = LocalResources.current
+    val toolGroups = remember(LocalConfiguration.current) {
         val categories = com.kylecorry.trail_sense.tools.tools.ui.sort.CategoricalToolSort(getAppService())
             .sort(Tools.getTools(context).filter { it.settingsRoute != null })
             .filter { it.tools.isNotEmpty() }
-        groupSettingsTools(categories.map { SettingsToolGroup(it.categoryName, it.tools) }, context.getString(R.string.other))
+        groupSettingsTools(categories.map { SettingsToolGroup(it.categoryName, it.tools) }, resources.getString(R.string.other))
     }
     // Live values for the quick controls, read again whenever the screen comes back from a sub-page.
     var quick by remember { mutableStateOf(readQuickSettings(context)) }

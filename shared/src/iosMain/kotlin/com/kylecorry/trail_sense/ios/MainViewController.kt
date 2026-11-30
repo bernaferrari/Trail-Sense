@@ -54,6 +54,14 @@ interface IosBacktrackActivity {
 private suspend fun locateDevice(): LocationReading? =
     currentDeviceFix(DeviceSensors().location(accuracy = SensorAccuracy.HighPrecision))
 
+private suspend fun restartBacktrackAndEndOrphanedActivity(
+    backtrack: LocationBacktrackService,
+    backtrackActivity: IosBacktrackActivity
+) {
+    backtrack.restart()
+    if (!backtrack.isRunning()) backtrackActivity.end()
+}
+
 @OptIn(ExperimentalForeignApi::class)
 private fun registerIosApp(
     databasePath: String,
@@ -113,10 +121,7 @@ private fun registerIosApp(
                     }
                 }
             ).also { backtrack ->
-                scope.launch {
-                    backtrack.restart()
-                    if (!backtrack.isRunning()) backtrackActivity.end()
-                }
+                scope.launch { restartBacktrackAndEndOrphanedActivity(backtrack, backtrackActivity) }
             }
         }
     )

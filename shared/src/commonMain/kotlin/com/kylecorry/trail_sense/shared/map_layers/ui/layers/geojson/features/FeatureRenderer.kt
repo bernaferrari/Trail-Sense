@@ -7,6 +7,8 @@ import com.kylecorry.andromeda.geojson.GeoJsonFeature
 import com.kylecorry.sol.math.geometry.Rectangle
 import com.kylecorry.sol.science.geology.CoordinateBounds
 import com.kylecorry.trail_sense.main.errors.SafeMode
+import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.logging.Logger
 import com.kylecorry.trail_sense.shared.map_layers.MapLayerBackgroundTask
 import com.kylecorry.trail_sense.shared.map_layers.MapViewState
 import com.kylecorry.trail_sense.shared.map_layers.ui.layers.IMapView
@@ -64,6 +66,8 @@ abstract class FeatureRenderer : IGeoJsonFeatureRenderer {
         requestUpdate(state)
     }
 
+    // A failed feature renderer can be retried without losing the rest of the map.
+    @Suppress("TooGenericExceptionCaught")
     private fun requestUpdate(state: MapViewState) {
         if (backgroundAction == null || SafeMode.isEnabled()) {
             return
@@ -81,8 +85,8 @@ abstract class FeatureRenderer : IGeoJsonFeatureRenderer {
                 updateListener?.invoke()
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Throwable) {
-                e.printStackTrace()
+            } catch (e: Exception) {
+                getAppService<Logger>().warn("MapLayers", "Could not render layer features", e)
                 isInvalid = true
             }
         }

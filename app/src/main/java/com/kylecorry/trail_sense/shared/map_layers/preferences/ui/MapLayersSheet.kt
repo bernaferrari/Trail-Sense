@@ -338,6 +338,7 @@ private fun MapLayersContent(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val visibleLabel = stringResource(R.string.visible)
     val activeLayers = remember(layers, selectedLayerIds) {
         layers.orEmpty()
             .filter { selectedLayerIds.contains(it.id) }
@@ -400,7 +401,7 @@ private fun MapLayersContent(
             if (isExpanded) {
                 val preferences = DefaultMapLayerDefinitions.getBasePreferences(
                     context,
-                    context.getString(R.string.visible)
+                    visibleLabel
                 ) + layer.preferences
 
                 preferences.forEach { preference ->

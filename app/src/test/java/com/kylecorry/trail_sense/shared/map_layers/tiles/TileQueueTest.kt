@@ -154,7 +154,8 @@ internal class TileQueueTest {
                 if (attempts == 1) throw IllegalStateException("Temporary load failure")
                 image
             },
-            errorRetryDelayMillis = 0
+            errorRetryDelayMillis = 0,
+            reportFailure = {}
         )
         tileQueue.setMapProjection(mockProjection)
         tileQueue.setDesiredTiles(listOf(tile))
@@ -176,6 +177,7 @@ internal class TileQueueTest {
             key = "delayed-retry-tile",
             tile = tile,
             errorRetryDelayMillis = 10_000,
+            reportFailure = {},
             loadFunction = {
                 attempts++
                 throw IllegalStateException("Temporary load failure")

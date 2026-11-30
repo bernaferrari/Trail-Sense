@@ -1,6 +1,7 @@
 package com.kylecorry.trail_sense.tools.qr.ui
 
 import android.graphics.Bitmap
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -65,8 +66,10 @@ internal class ScanQRViewModel(
         var message: String? = null
         try {
             message = QR.decode(bitmap, highAccuracy = isFromGallery)
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (e: IllegalStateException) {
+            Log.w("ScanQR", "Could not read image pixels", e)
+        } catch (e: IllegalArgumentException) {
+            Log.w("ScanQR", "Invalid image dimensions", e)
         } finally {
             bitmap.recycle()
         }

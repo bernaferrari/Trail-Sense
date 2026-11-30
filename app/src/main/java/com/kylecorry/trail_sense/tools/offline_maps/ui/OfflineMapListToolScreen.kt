@@ -42,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -130,6 +132,7 @@ fun OfflineMapListToolScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val navigator = LocalNavigator.current
     val effects = LocalScreenEffects.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -148,8 +151,8 @@ fun OfflineMapListToolScreen(
     // The file picker needs the activity's result launcher (an Activity-only API).
     val intentResultRetriever = remember(context) { requireNotNull(context.findMainActivity()) }
     val uriPicker = remember(context) { IntentUriPicker(intentResultRetriever, context) }
-    val mapImportingIndicator = remember(context) {
-        AlertLoadingIndicator(context.getString(R.string.importing_map))
+    val mapImportingIndicator = remember(LocalConfiguration.current) {
+        AlertLoadingIndicator(resources.getString(R.string.importing_map))
     }
     val exportService = remember(context, effects, lifecycleOwner) {
         PhotoMapExportService(context, intentResultRetriever, effects, lifecycleOwner)
@@ -186,7 +189,7 @@ fun OfflineMapListToolScreen(
                         ?: CreateOfflineMapError.InvalidMapFile
                     // Cancelling isn't an error, so it gets no message
                     createMapErrorMessage(error)?.let {
-                        effects.showMessage(context.getString(it))
+                        effects.showMessage(resources.getString(it))
                     }
                     return@launch
                 }
@@ -205,7 +208,7 @@ fun OfflineMapListToolScreen(
                     }
 
                     if (map.georeference.calibrationPoints.isNotEmpty()) {
-                        effects.showMessage(context.getString(R.string.map_auto_calibrated))
+                        effects.showMessage(resources.getString(R.string.map_auto_calibrated))
                     }
                 }
 
@@ -258,8 +261,8 @@ fun OfflineMapListToolScreen(
                 if (!map.isAvailable) {
                     Alerts.dialog(
                         context,
-                        context.getString(R.string.invalid_trail_map),
-                        context.getString(R.string.invalid_trail_map_message),
+                        resources.getString(R.string.invalid_trail_map),
+                        resources.getString(R.string.invalid_trail_map_message),
                         cancelText = null
                     )
                     return
@@ -294,7 +297,7 @@ fun OfflineMapListToolScreen(
                     val sortOptions = MapSortMethod.entries
                     Pickers.item(
                         context,
-                        context.getString(R.string.sort),
+                        resources.getString(R.string.sort),
                         sortOptions.map { it.label() },
                         sortOptions.indexOf(viewModel.sort)
                     ) { newSort ->

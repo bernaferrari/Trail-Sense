@@ -6,6 +6,7 @@ package com.kylecorry.trail_sense.settings.ui
 import com.kylecorry.trail_sense.shared.navigation.LocalNavigator
 
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 
 import com.kylecorry.trail_sense.shared.navigation.Route
 
@@ -60,13 +61,14 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
 @Composable
 fun AboutToolScreen() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val navigator = LocalNavigator.current
     AboutScreen(
         version = Package.getVersionName(context),
         onOpenUrl = { context.startActivity(Intents.url(it)) },
         onEmailDeveloper = {
-            val intent = Intents.email(context.getString(R.string.email), context.getString(R.string.app_name))
-            context.startActivity(Intent.createChooser(intent, context.getString(R.string.pref_email_title)))
+            val intent = Intents.email(resources.getString(R.string.email), resources.getString(R.string.app_name))
+            context.startActivity(Intent.createChooser(intent, resources.getString(R.string.pref_email_title)))
         },
         onLicenses = { navigator.navigate(Route.Licenses) }
     )

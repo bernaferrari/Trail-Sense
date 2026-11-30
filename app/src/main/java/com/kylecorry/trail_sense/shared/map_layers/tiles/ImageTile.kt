@@ -1,6 +1,8 @@
 package com.kylecorry.trail_sense.shared.map_layers.tiles
 
 import android.graphics.Bitmap
+import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.logging.Logger
 import java.util.concurrent.locks.ReentrantReadWriteLock
 import kotlin.concurrent.write
 
@@ -13,9 +15,20 @@ class ImageTile(
     shouldFadeIn: Boolean = true,
     owner: String = "",
     errorRetryDelayMillis: Long = 10_000L,
+    reportFailure: (Exception) -> Unit = {
+        getAppService<Logger>().warn("MapTiles", "Could not load a map tile", it)
+    },
     loadFunction: (suspend () -> Bitmap?)?
 ) : SharedImageTile<Bitmap>(
-    key, tile, BitmapTileImageStore(image), state, shouldFadeIn, owner, errorRetryDelayMillis, loadFunction
+    key = key,
+    tile = tile,
+    images = BitmapTileImageStore(image),
+    initialState = state,
+    shouldFadeIn = shouldFadeIn,
+    owner = owner,
+    errorRetryDelayMillis = errorRetryDelayMillis,
+    reportFailure = reportFailure,
+    loadFunction = loadFunction
 )
 
 private class BitmapTileImageStore(initial: Bitmap?) : TileImageStore<Bitmap> {

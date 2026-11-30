@@ -47,5 +47,5 @@ jobs:
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest
 
-      - name: Run lint
-        run: ./gradlew detekt
+      - name: Check Kotlin and Android lint
+        run: ./gradlew detekt :app:lintDebug

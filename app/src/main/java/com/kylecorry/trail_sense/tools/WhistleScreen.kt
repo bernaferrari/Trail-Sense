@@ -1,5 +1,6 @@
 package com.kylecorry.trail_sense.tools
 
+import android.util.Log
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -51,6 +52,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -86,6 +89,7 @@ import com.kylecorry.trail_sense.shared.views.compose.toComposePath
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseGroupShape
 import com.kylecorry.trail_sense.tools.whistle.infrastructure.Whistle
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -114,6 +118,7 @@ fun WhistleScreen(
     onAudioUnavailable: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
 
     var currentSignal by remember { mutableStateOf<String?>(null) }
 
@@ -131,16 +136,18 @@ fun WhistleScreen(
                     whistlePlayer = w
                     signalPlayer = s
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.w("Whistle", "Could not open audio output", e)
                 withContext(Dispatchers.Main) {
                     Alerts.dialog(
                         context,
-                        context.getString(
+                        resources.getString(
                             R.string.feature_unavailable,
-                            context.getString(R.string.tool_whistle_title)
+                            resources.getString(R.string.tool_whistle_title)
                         ),
-                        context.getString(R.string.audio_error_messsage),
+                        resources.getString(R.string.audio_error_messsage),
                         cancelText = null
                     ) {
                         onAudioUnavailable()
@@ -156,13 +163,13 @@ fun WhistleScreen(
         }
     }
 
-    val signals = remember(context) {
+    val signals = remember(LocalConfiguration.current) {
         listOf(
-            WhistleSignal("help", context.getString(R.string.help), Signals.help(), loop = true,
+            WhistleSignal("help", resources.getString(R.string.help), Signals.help(), loop = true,
                 icon = TrailIcons.Alert, shape = MaterialShapes.Burst),
             WhistleSignal(
                 "sos",
-                context.getString(R.string.sos),
+                resources.getString(R.string.sos),
                 Signals.sos(400.milliseconds) + listOf(Signal.off((400 * 7).milliseconds)),
                 loop = true,
                 icon = TrailIcons.ToolWhistle,
@@ -170,7 +177,7 @@ fun WhistleScreen(
             ),
             WhistleSignal(
                 "where_are_you",
-                context.getString(R.string.whistle_signal_where_are_you),
+                resources.getString(R.string.whistle_signal_where_are_you),
                 Signals.comeHere(),
                 loop = false,
                 icon = TrailIcons.HelpSimple,
@@ -178,7 +185,7 @@ fun WhistleScreen(
             ),
             WhistleSignal(
                 "acknowledged",
-                context.getString(R.string.whistle_signal_acknowledged),
+                resources.getString(R.string.whistle_signal_acknowledged),
                 Signals.acknowledged(),
                 loop = false,
                 icon = TrailIcons.Check,
@@ -186,7 +193,7 @@ fun WhistleScreen(
             ),
             WhistleSignal(
                 "come_here",
-                context.getString(R.string.whistle_signal_come_here),
+                resources.getString(R.string.whistle_signal_come_here),
                 Signals.comeHere(),
                 loop = false,
                 icon = TrailIcons.Location,

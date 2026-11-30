@@ -484,7 +484,8 @@
         <item quantity="one">%dটি সমস্যা পাওয়া গেছে</item>
         <item quantity="other">%dটি সমস্যা পাওয়া গেছে</item>
     </plurals>
-    <plurals name="diagnostics_issues_found">
+    <!-- The diagnostics badge displays the count beside this label. -->
+    <plurals xmlns:tools="http://schemas.android.com/tools" name="diagnostics_issues_found" tools:ignore="ImpliedQuantity">
         <item quantity="one">সমস্যা পাওয়া গেছে</item>
         <item quantity="other">সমস্যা পাওয়া গেছে</item>
     </plurals>

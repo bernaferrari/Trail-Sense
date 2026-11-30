@@ -205,8 +205,9 @@
     </plurals>
     <plurals name="map_group_summary">
         <item quantity="few">%d mapy</item>
+        <item quantity="many">%d mapy</item>
         <item quantity="one">%d mapa</item>
-        <item quantity="other">%d mapy</item>
+        <item quantity="other">%d map</item>
     </plurals>
     <plurals name="number_days">
         <item quantity="few">%d dny</item>
@@ -216,6 +217,7 @@
     </plurals>
     <plurals name="page_group_summary">
         <item quantity="few">%d stránky</item>
+        <item quantity="many">%d stránky</item>
         <item quantity="one">%d stránka</item>
         <item quantity="other">%d stránek</item>
     </plurals>
@@ -1635,11 +1637,14 @@
         <item>few</item>
         <item>%d mapy</item>
         <item>map_group_summary</item>
+        <item>many</item>
+        <item>%d mapy</item>
+        <item>map_group_summary</item>
         <item>one</item>
         <item>%d mapa</item>
         <item>map_group_summary</item>
         <item>other</item>
-        <item>%d mapy</item>
+        <item>%d map</item>
         <item>number_days</item>
         <item>few</item>
         <item>%d dny</item>
@@ -1654,6 +1659,9 @@
         <item>%d dní</item>
         <item>page_group_summary</item>
         <item>few</item>
+        <item>%d stránky</item>
+        <item>page_group_summary</item>
+        <item>many</item>
         <item>%d stránky</item>
         <item>page_group_summary</item>
         <item>one</item>

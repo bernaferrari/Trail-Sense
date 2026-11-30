@@ -3,6 +3,7 @@ package com.kylecorry.trail_sense.tools.augmented_reality.ui.guidance
 import kotlin.time.Instant
 
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import com.kylecorry.trail_sense.shared.icons.trail.*
 import com.kylecorry.trail_sense.shared.dialogs.TrailSenseDialog
 import androidx.compose.foundation.layout.Column
@@ -201,14 +202,13 @@ class AstronomyGuidanceTargetPicker(
         options: List<AstronomyGuidanceOption>,
         onSelected: (AstronomyGuidanceOption) -> Unit
     ) {
-        val context = androidx.compose.ui.platform.LocalContext.current
         var filteredOptions by remember(options) { mutableStateOf(options) }
         var query by remember { mutableStateOf("") }
 
         Column {
             TrailSenseInputField(
                 value = query,
-                label = context.getString(R.string.search),
+                label = stringResource(R.string.search),
                 keyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
                 onValueChange = {
                     query = it
@@ -228,7 +228,7 @@ class AstronomyGuidanceTargetPicker(
 
             if (filteredOptions.isEmpty()) {
                 Text(
-                    text = context.getString(R.string.no_results),
+                    text = stringResource(R.string.no_results),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(32.dp)

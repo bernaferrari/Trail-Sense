@@ -1,0 +1,94 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:PhotoMapEntity.kt:PhotoMapEntity$percentX1 != null &amp;&amp; percentY1 != null &amp;&amp; longitude1 != null &amp;&amp; latitude1 != null</ID>
+    <ID>ComplexCondition:PhotoMapEntity.kt:PhotoMapEntity$percentX2 != null &amp;&amp; percentY2 != null &amp;&amp; longitude2 != null &amp;&amp; latitude2 != null</ID>
+    <ID>ComplexCondition:PixelExtensions.kt:x.isNaN() || y.isNaN() || other.x.isNaN() || other.y.isNaN()</ID>
+    <ID>ComplexCondition:PixelInterpolators.kt:BilinearInterpolator$x1y1 == null || x1y2 == null || x2y1 == null || x2y2 == null || x1y1.isNaN() || x1y2.isNaN() || x2y1.isNaN() || x2y2.isNaN()</ID>
+    <ID>ComplexCondition:TideService.kt:TideService$(nextIsHigh &amp;&amp; closeToNextTide) || (nextIsLow &amp;&amp; farFromNextTide)</ID>
+    <ID>ComplexCondition:TideService.kt:TideService$(nextIsLow &amp;&amp; closeToNextTide) || (nextIsHigh &amp;&amp; farFromNextTide)</ID>
+    <ID>ConstructorParameterNaming:DEMElevation.kt:DEMElevation$private val _elevation: Float</ID>
+    <ID>CyclomaticComplexMethod:ItemCategoryColorMapper.kt:ItemCategoryColorMapper$fun map: AppColor</ID>
+    <ID>CyclomaticComplexMethod:KalmanGPSModule.kt:KalmanGPSModule$override suspend fun update: Boolean</ID>
+    <ID>CyclomaticComplexMethod:LineInterpolator.kt:LineInterpolator$fun increaseResolution</ID>
+    <ID>CyclomaticComplexMethod:PorterStemmer.kt:PorterStemmer$private fun step1b: String</ID>
+    <ID>CyclomaticComplexMethod:TideTableWaterLevelCalculator.kt:TideTableWaterLevelCalculator$private suspend fun getGapCalculator2: IWaterLevelCalculator</ID>
+    <ID>EmptyClassBlock:ProguardIgnore.kt:ProguardIgnore${ }</ID>
+    <ID>ForbiddenComment:AstronomyPreferences.kt:AstronomyPreferences$// TODO: Let the user set this</ID>
+    <ID>ForbiddenComment:CalibratedProjection.kt:CalibratedProjection$// TODO: Map projection does not work at the poles - move this into the mercator projection class</ID>
+    <ID>ForbiddenComment:CalibratedProjection.kt:CalibratedProjection$// TODO: Move this into the coordinate bounds class</ID>
+    <ID>ForbiddenComment:CalibratedProjection.kt:CalibratedProjection$// TODO: This should be moved into the mercator projection class</ID>
+    <ID>ForbiddenComment:CloudRepo.kt:CloudRepo$// TODO: Only do this if there was a change</ID>
+    <ID>ForbiddenComment:CurrentWeather.kt:WeatherObservation$// TODO: Expose sea level and barometric pressure</ID>
+    <ID>ForbiddenComment:DataUtils.kt:DataUtils$// TODO: This isn't performant enough, but is the preferred one</ID>
+    <ID>ForbiddenComment:GaussianAltimeterWrapper.kt:GaussianAltimeterWrapper$// TODO: Add this to Altimeter</ID>
+    <ID>ForbiddenComment:IWeatherSubsystem.kt:IWeatherSubsystem$// TODO: Split into two subsystems: Weather and Weather Monitor</ID>
+    <ID>ForbiddenComment:MonteCarloPressureForecaster.kt:MonteCarloPressureForecaster$// TODO: If the pressure turns around, don't forecast further out than that (can't tell what the next pressure system will bring)</ID>
+    <ID>ForbiddenComment:MonteCarloPressureForecaster.kt:MonteCarloPressureForecaster$// TODO: Return the CI or only include samples that are confident</ID>
+    <ID>ForbiddenComment:PhenologyService.kt:PhenologyService$// TODO: This isn't needed right now, but it should be an interpolated version of astronomy get daylight length (for performance)</ID>
+    <ID>ForbiddenComment:PhotoMap.kt:PhotoMap.Companion$// TODO: Make this based on meters per pixel</ID>
+    <ID>ForbiddenComment:TideTableRepo.kt:TideTableRepo$// TODO: Only delete the tides if they changed</ID>
+    <ID>ForbiddenComment:TideTableWaterLevelCalculator.kt:TideTableWaterLevelCalculator$// TODO: This should use the same gap filling logic as above</ID>
+    <ID>ForbiddenComment:ToolBroadcast.kt:ToolBroadcast$// TODO: Indicate output parameters, so it can be matched with a receiver</ID>
+    <ID>ForbiddenComment:WeatherRepo.kt:WeatherRepo$// TODO: Only do this if there was a change</ID>
+    <ID>FunctionOnlyReturningConstant:CurrentPaceSpeedometer.kt:CurrentPaceSpeedometer$private fun onPedometerUpdate: Boolean</ID>
+    <ID>LargeClass:Licenses.kt:Licenses</ID>
+    <ID>LongMethod:BallisticsCalculator.kt:BallisticsCalculator$fun calculateTrajectory: List&lt;TrajectoryPoint&gt;</ID>
+    <ID>LoopWithTooManyJumpStatements:PhenologyService.kt:PhenologyService$for</ID>
+    <ID>LoopWithTooManyJumpStatements:TimeSeriesEnsemble.kt:TimeSeriesEnsemble$for</ID>
+    <ID>MatchingDeclarationName:DebugExtensions.kt:AppBuild</ID>
+    <ID>MatchingDeclarationName:IosDatabaseMigrations.kt:NotesToSharedSchema : Migration</ID>
+    <ID>MatchingDeclarationName:WeatherSpecifications.kt:CanSendDailyForecast : Specification</ID>
+    <ID>ReturnCount:CricketsAudioStream.kt:CricketsAudioStream$private suspend fun getChirp: Double</ID>
+    <ID>ReturnCount:DistanceHookTrigger.kt:DistanceHookTrigger$fun getValue: Boolean</ID>
+    <ID>ReturnCount:GPSPipeline.kt:GPSPipeline$@Suppress("TooGenericExceptionCaught") suspend fun update: GPSUpdateResult</ID>
+    <ID>ReturnCount:KalmanFilter.kt:KalmanFilter$private fun solveGain: Matrix?</ID>
+    <ID>ReturnCount:MapRotationCalculator.kt:MapRotationCalculator$fun calculate: Float</ID>
+    <ID>ReturnCount:PathInterpolationUtils.kt:PathInterpolationUtils$fun elevationAt: Float?</ID>
+    <ID>ReturnCount:PorterStemmer.kt:PorterStemmer$private fun step1b: String</ID>
+    <ID>ReturnCount:PorterStemmer.kt:PorterStemmer$private fun step4: String</ID>
+    <ID>ReturnCount:TideTableWaterLevelCalculator.kt:TideTableWaterLevelCalculator$private suspend fun getGapCalculator2: IWaterLevelCalculator</ID>
+    <ID>ReturnCount:WeatherArrivalTimeCalculator.kt:WeatherArrivalTimeCalculator$override fun getArrivalTime: WeatherArrivalTime?</ID>
+    <ID>TooGenericExceptionCaught:TemperatureServiceExtensions.kt:e: Exception</ID>
+    <ID>TooManyFunctions:AppDatabase.kt:AppDatabase : RoomDatabase</ID>
+    <ID>TooManyFunctions:AstronomyService.kt:AstronomyService</ID>
+    <ID>TooManyFunctions:CachedTileDao.kt:CachedTileDao</ID>
+    <ID>TooManyFunctions:CommonExtensions.kt:com.kylecorry.trail_sense.shared.CommonExtensions.kt</ID>
+    <ID>TooManyFunctions:Converters.kt:Converters</ID>
+    <ID>TooManyFunctions:HikingService.kt:HikingService</ID>
+    <ID>TooManyFunctions:IMapRepo.kt:IMapRepo</ID>
+    <ID>TooManyFunctions:INavigator.kt:INavigator</ID>
+    <ID>TooManyFunctions:IPackRepo.kt:IPackRepo</ID>
+    <ID>TooManyFunctions:IPathService.kt:IPathService : ICleanable</ID>
+    <ID>TooManyFunctions:IWaypointRepo.kt:IWaypointRepo</ID>
+    <ID>TooManyFunctions:IWeatherSubsystem.kt:IWeatherSubsystem</ID>
+    <ID>TooManyFunctions:SensorService.kt:SensorService</ID>
+    <ID>TooManyFunctions:TideTableDao.kt:TideTableDao</ID>
+    <ID>TooManyFunctions:TimeExtensions.kt:com.kylecorry.trail_sense.shared.time.TimeExtensions.kt</ID>
+    <ID>TooManyFunctions:WaypointDao.kt:WaypointDao</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Actual values (measured) var Zk = Matrix.zeros(measurementSize, 1)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Control matrix var B = Matrix.zeros(stateSize, controlSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Control vector var Uk = Matrix.zeros(controlSize, 1)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Innovation covariance var Sk = Matrix.zeros(measurementSize, measurementSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Kalman gain (optimal) var K = Matrix.zeros(stateSize, measurementSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Measurement innovation var Yk = Matrix.zeros(measurementSize, 1)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Observation model var H = Matrix.zeros(measurementSize, stateSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Observation noise covariance var R = Matrix.zeros(measurementSize, measurementSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Predicted estimate covariance var Pk_km1 = Matrix.zeros(stateSize, stateSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Predicted state estimate var Xk_km1 = Matrix.zeros(stateSize, 1)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Process noise covariance var Q = Matrix.zeros(stateSize, stateSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// State transition model var F = Matrix.zeros(stateSize, stateSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Updated (current) state var Xk_k = Matrix.zeros(stateSize, 1)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$// Updated estimate covariance var Pk_k = Matrix.zeros(stateSize, stateSize)</ID>
+    <ID>VariableNaming:KalmanFilter.kt:KalmanFilter$val pk_km1DotHkt = Pk_km1.dot(H.transpose())</ID>
+    <ID>VariableNaming:RuggednessColorMap.kt:RuggednessDefaultColorMap$// https://www.researchgate.net/figure/Terrain-Ruggedness-Index-TRI-Categories-from-Riley-et-al-102_tbl1_272661635 private val CATEGORY_RESOLUTION = 1000f</ID>
+    <ID>VariableNaming:RuggednessColorMap.kt:RuggednessDefaultColorMap$private val CATEGORY_EXTREMELY_RUGGED = 4367 / CATEGORY_RESOLUTION</ID>
+    <ID>VariableNaming:RuggednessColorMap.kt:RuggednessDefaultColorMap$private val CATEGORY_HIGHLY_RUGGED = 958 / CATEGORY_RESOLUTION</ID>
+    <ID>VariableNaming:RuggednessColorMap.kt:RuggednessDefaultColorMap$private val CATEGORY_INTERMEDIATELY_RUGGED = 239 / CATEGORY_RESOLUTION</ID>
+    <ID>VariableNaming:RuggednessColorMap.kt:RuggednessDefaultColorMap$private val CATEGORY_LEVEL = 80 / CATEGORY_RESOLUTION</ID>
+    <ID>VariableNaming:RuggednessColorMap.kt:RuggednessDefaultColorMap$private val CATEGORY_MODERATELY_RUGGED = 497 / CATEGORY_RESOLUTION</ID>
+    <ID>VariableNaming:RuggednessColorMap.kt:RuggednessDefaultColorMap$private val CATEGORY_NEARLY_LEVEL = 116 / CATEGORY_RESOLUTION</ID>
+    <ID>VariableNaming:RuggednessColorMap.kt:RuggednessDefaultColorMap$private val MAX = CATEGORY_EXTREMELY_RUGGED</ID>
+  </CurrentIssues>
+</SmellBaseline>

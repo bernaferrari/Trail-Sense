@@ -72,6 +72,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -125,6 +126,7 @@ fun BatteryToolScreen(
 ) {
     val navigator = LocalNavigator.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val batteryService = remember { BatteryService() }
     val battery = remember { AndroidBattery(context) }
@@ -206,9 +208,9 @@ fun BatteryToolScreen(
         } else {
             Alerts.dialog(
                 context,
-                context.getString(R.string.pref_tiles_battery_log),
-                context.getString(R.string.pref_dialog_battery_log_summary),
-                okText = context.getString(R.string.settings),
+                resources.getString(R.string.pref_tiles_battery_log),
+                resources.getString(R.string.pref_dialog_battery_log_summary),
+                okText = resources.getString(R.string.settings),
                 onClose = {
                     if (!it) {
                         navigator.navigate(Route.PowerSettings)

@@ -994,7 +994,8 @@
     <plurals name="map_group_summary">
         <item quantity="one">%d mapa</item>
         <item quantity="few">%d mapy</item>
-        <item quantity="other">%d mapy</item>
+        <item quantity="many">%d mapy</item>
+        <item quantity="other">%d map</item>
     </plurals>
     <string name="updating">Aktualizování</string>
     <string name="center">Střed</string>
@@ -1205,6 +1206,7 @@
     <plurals name="number_steps">
         <item quantity="one">%d krok</item>
         <item quantity="few">%d kroky</item>
+        <item quantity="many">%d kroku</item>
         <item quantity="other">%d kroků</item>
     </plurals>
     <string name="widget_bottom_sheet_instructions">Dlouze stiskněte spodní navigaci nebo použijte rychlou akci z widgetu.</string>
@@ -1227,6 +1229,7 @@
     <plurals name="page_group_summary">
         <item quantity="one">%d stránka</item>
         <item quantity="few">%d stránky</item>
+        <item quantity="many">%d stránky</item>
         <item quantity="other">%d stránek</item>
     </plurals>
     <string name="path_distance_performance_disclaimer">Doporučené maximum %s</string>

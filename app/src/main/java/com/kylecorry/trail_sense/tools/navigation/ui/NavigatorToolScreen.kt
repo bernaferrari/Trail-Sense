@@ -32,6 +32,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
@@ -90,6 +91,7 @@ fun NavigatorToolScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appContext = context.applicationContext
     val appNavigator = LocalNavigator.current
     val effects = LocalScreenEffects.current
@@ -255,7 +257,7 @@ fun NavigatorToolScreen(
                     val formats = BuiltInCoordinateFormat.entries
                     Pickers.item(
                         context,
-                        context.getString(R.string.pref_coordinate_format_title),
+                        resources.getString(R.string.pref_coordinate_format_title),
                         formats.map { formatService.formatCoordinateType(it) },
                         defaultSelectedIndex = formats.indexOf(currentFormat)
                     ) {
@@ -280,7 +282,7 @@ fun NavigatorToolScreen(
                     com.kylecorry.andromeda.clipboard.Clipboard.copy(
                         context,
                         text,
-                        context.getString(R.string.copied_to_clipboard_toast)
+                        resources.getString(R.string.copied_to_clipboard_toast)
                     )
                 }
             )

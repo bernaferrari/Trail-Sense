@@ -7,6 +7,7 @@ import com.kylecorry.trail_sense.shared.generated.resources.*
 import com.kylecorry.trail_sense.shared.text.appString
 
 import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.logging.Logger
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -97,6 +98,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.graphics.shapes.Morph
 import com.kylecorry.trail_sense.shared.haptics.IHapticSubsystem
 import com.kylecorry.trail_sense.shared.sound.TonePlayerFactory
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlin.time.Clock
@@ -452,8 +454,10 @@ internal class MetalDetectorViewModel(
                         }
                     }
                     true
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    getAppService<Logger>().warn("MetalDetector", "Could not initialize audio feedback", e)
                     false
                 }
             }

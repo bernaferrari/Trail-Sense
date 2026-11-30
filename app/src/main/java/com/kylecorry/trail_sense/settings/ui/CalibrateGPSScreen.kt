@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -572,6 +573,7 @@ private fun GPSOverrideCoordinateInput(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val formatter = remember { FormatService.getInstance(context) }
     val scope = rememberCoroutineScope()
     var coordinateText by remember {
@@ -603,10 +605,10 @@ private fun GPSOverrideCoordinateInput(
                 onClick = {
                     Pickers.item(
                         context,
-                        context.getString(R.string.autofill_source),
+                        resources.getString(R.string.autofill_source),
                         listOf(
-                            context.getString(R.string.gps),
-                            context.getString(R.string.beacon)
+                            resources.getString(R.string.gps),
+                            resources.getString(R.string.beacon)
                         ),
                         0
                     ) { selection ->

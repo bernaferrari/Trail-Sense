@@ -7,6 +7,7 @@ import com.kylecorry.trail_sense.main.MainActivity
 import android.content.Context
 
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -33,6 +34,7 @@ import com.kylecorry.trail_sense.shared.dialogs.items
 @Composable
 fun ToolsSettingsToolScreen() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     // The bottom navigation belongs to the activity; it redraws when a slot changes.
     val mainActivity = LocalActivity.current as? MainActivity
     val prefs = remember { UserPreferences(context) }
@@ -76,7 +78,7 @@ fun ToolsSettingsToolScreen() {
                     label = stringResource(R.string.default_widget_theme),
                     selected = optionLabel(widgetThemeOptions, widgetTheme),
                     onClick = {
-                        pickOption(context.getString(R.string.default_widget_theme), widgetThemeOptions, widgetTheme) {
+                        pickOption(resources.getString(R.string.default_widget_theme), widgetThemeOptions, widgetTheme) {
                             widgetTheme = it
                             cache.putString(PreferenceKeys.defaultWidgetTheme, it)
                             Tools.triggerWidgetUpdate(context, null)

@@ -101,7 +101,7 @@ class ViewfinderCamera(
                     Range(state.minZoomRatio, state.maxZoomRatio)
                 )
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.w("ViewfinderCamera", "Zoom information is unavailable", e)
                 return null
             }
         }
@@ -111,7 +111,7 @@ class ViewfinderCamera(
             return try {
                 camera?.cameraInfo?.sensorRotationDegrees?.toFloat() ?: 0f
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.w("ViewfinderCamera", "Sensor rotation is unavailable", e)
                 0f
             }
         }

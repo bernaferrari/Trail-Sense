@@ -5,6 +5,7 @@ import androidx.lifecycle.lifecycleScope
 
 import com.kylecorry.trail_sense.shared.icons.trail.*
 import android.annotation.SuppressLint
+import android.util.Log
 import com.kylecorry.luna.concurrency.onDefault
 import com.kylecorry.luna.concurrency.onMain
 import com.kylecorry.andromeda.sound.SoundPlayer
@@ -27,7 +28,7 @@ class QuickActionWhistle(btn: QuickActionButtonView, host: AndroidDestinationHos
                 try {
                     whistle = Whistle()
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    Log.w("Whistle", "Could not open audio output", e)
                     // The whistle couldn't be instantiated
                     onMain {
                         button.isVisible = false

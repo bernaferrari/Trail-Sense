@@ -1,5 +1,6 @@
 package com.kylecorry.trail_sense.tools.navigation.ui
 
+import android.util.Log
 import com.kylecorry.trail_sense.shared.camera.CameraScaleType
 import com.kylecorry.trail_sense.shared.dialogs.Alerts
 import com.kylecorry.andromeda.camera.AndroidCamera
@@ -45,7 +46,7 @@ class SightingCompassView(
                 shouldStabilizePreview = false
             )
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.w("SightingCompass", "Could not start the sightline camera", e)
             Alerts.snackbar(camera.context, camera.context.getString(R.string.no_camera_access))
             stop()
             return
@@ -101,7 +102,7 @@ class SightingCompassView(
         try {
             camera.stop()
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.w("SightingCompass", "Could not stop the sightline camera", e)
         }
         fovRunner.cancel()
         zoomRunner.cancel()

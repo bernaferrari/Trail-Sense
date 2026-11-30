@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -112,6 +113,7 @@ internal fun PhotoMapCalibrationToolScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val prefs = remember { UserPreferences(context) }
     val viewModel = viewModel(key = viewModelKey) {
@@ -127,9 +129,9 @@ internal fun PhotoMapCalibrationToolScreen(
     LaunchedEffect(Unit) {
         CustomUiUtils.disclaimer(
             context,
-            context.getString(R.string.map_calibration),
-            context.getString(R.string.map_calibration_instructions),
-            context.getString(R.string.map_calibration_shown),
+            resources.getString(R.string.map_calibration),
+            resources.getString(R.string.map_calibration_instructions),
+            resources.getString(R.string.map_calibration_shown),
             cancelText = null
         )
     }
@@ -266,8 +268,8 @@ internal fun PhotoMapCalibrationToolScreen(
         onTitleClick = {
             Alerts.dialog(
                 context,
-                context.getString(R.string.map_calibration),
-                context.getString(R.string.map_calibration_instructions),
+                resources.getString(R.string.map_calibration),
+                resources.getString(R.string.map_calibration_instructions),
                 cancelText = null
             )
         },

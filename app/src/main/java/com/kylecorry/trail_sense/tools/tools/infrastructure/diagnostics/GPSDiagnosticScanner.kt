@@ -1,5 +1,6 @@
 package com.kylecorry.trail_sense.tools.tools.infrastructure.diagnostics
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -13,6 +14,7 @@ import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.navigation.Route
 import com.kylecorry.trail_sense.shared.sensors.CustomGPS
 import com.kylecorry.trail_sense.shared.sensors.SensorService
+import com.kylecorry.trail_sense.shared.logging.Logger
 import com.kylecorry.trail_sense.shared.sensors.flow
 import com.kylecorry.trail_sense.shared.sensors.gps.GPSLocationSource
 import kotlinx.coroutines.flow.Flow
@@ -86,9 +88,15 @@ class GPSDiagnosticScanner(private val gps: GpsSensor? = null) : ToolDiagnosticS
                     context.getString(R.string.unavailable),
                     resolution = context.getString(R.string.gps_unavailable_resolution),
                     action = ToolDiagnosticAction(context.getString(R.string.settings)) { actionContext, _ ->
+                        val locationSettings = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                         try {
-                            actionContext.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
-                        } catch (e: Exception) {
+                            actionContext.startActivity(locationSettings)
+                        } catch (missing: ActivityNotFoundException) {
+                            getAppService<Logger>().warn(
+                                "GPSDiagnosticScanner",
+                                "Location settings are unavailable; opening system settings",
+                                missing
+                            )
                             actionContext.startActivity(Intent(Settings.ACTION_SETTINGS))
                         }
                     }

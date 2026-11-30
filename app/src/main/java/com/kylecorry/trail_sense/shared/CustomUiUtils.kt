@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.kylecorry.andromeda.core.sensors.Quality
@@ -146,6 +147,7 @@ object CustomUiUtils {
         onElevationChange: (Distance?) -> Unit
     ) {
         val context = LocalContext.current
+        val resources = LocalResources.current
         val formatter = remember(context) { FormatService.getInstance(context) }
         val sensorService = remember(context) { getAppService<SensorService>() }
         val altimeter = remember(sensorService) { sensorService.getAltimeter() }
@@ -198,10 +200,10 @@ object CustomUiUtils {
                 onClick = {
                     Pickers.item(
                         context,
-                        context.getString(R.string.autofill_source),
+                        resources.getString(R.string.autofill_source),
                         listOf(
-                            context.getString(R.string.pref_altimeter_calibration_title),
-                            context.getString(R.string.beacon)
+                            resources.getString(R.string.pref_altimeter_calibration_title),
+                            resources.getString(R.string.beacon)
                         ),
                         0
                     ) {

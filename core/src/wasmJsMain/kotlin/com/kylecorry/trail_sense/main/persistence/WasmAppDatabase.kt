@@ -18,16 +18,22 @@ suspend fun openWasmDatabase(): AppDatabase {
         .setDriver(WebWorkerSQLiteDriver(worker))
         .setQueryCoroutineContext(Dispatchers.Default)
         .build()
+    var ready = false
     try {
         check(withTimeoutOrNull(20_000) { database.noteDao().getAll().first() } != null) {
             "Browser storage did not respond"
         }
-    } catch (failure: Throwable) {
-        database.close()
-        worker.terminate()
-        throw failure
+        ready = true
+        return database
+    } finally {
+        if (!ready) {
+            try {
+                database.close()
+            } finally {
+                worker.terminate()
+            }
+        }
     }
-    return database
 }
 
 @OptIn(ExperimentalWasmJsInterop::class)

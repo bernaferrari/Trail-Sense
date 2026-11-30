@@ -1,0 +1,463 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:CreateTideScreen.kt:CreateTideViewModel$(tides.isEmpty() &amp;&amp; estimateAlgorithm == TideEstimator.Clock) || (estimateType == EstimateType.LunitidalIntervalManualUTC &amp;&amp; interval == null) || (estimateType == EstimateType.LunitidalIntervalManualLocal &amp;&amp; (interval == null || location == null)) || (tides.isEmpty() &amp;&amp; estimateType == EstimateType.LunitidalIntervalAuto)</ID>
+    <ID>ComplexCondition:FlashlightScreen.kt:!on || kind == FlashlightModeKind.Torch || (kind == FlashlightModeKind.Strobe &amp;&amp; strobeHz &gt; 20)</ID>
+    <ID>ComplexCondition:FormatService.kt:FormatService$!(strs.size &gt; 0 &amp;&amp; seconds == 0L) &amp;&amp; seconds &gt;= 0 &amp;&amp; includeSeconds &amp;&amp; (!short || (hours == 0L &amp;&amp; minutes == 0L))</ID>
+    <ID>ComplexCondition:GeoJsonPointRenderer.kt:GeoJsonPointRenderer$shape == GEO_JSON_PROPERTY_MARKER_SHAPE_CIRCLE || (shape == null &amp;&amp; iconRes == null &amp;&amp; bitmap == null)</ID>
+    <ID>ComplexCondition:GeoPdfMap.kt:GeoPdfMap$bounds.size != 4 || coordinates.size &lt; 4 || coordinates.size % 2 != 0 || coordinates.size != positions.size || coordinates.size &gt; 32</ID>
+    <ID>ComplexCondition:LineClipper.kt:LineClipper$!(start.x &lt; bounds.left &amp;&amp; end.x &lt; bounds.left || start.x &gt; bounds.right &amp;&amp; end.x &gt; bounds.right || start.y &lt; bounds.bottom &amp;&amp; end.y &lt; bounds.bottom || start.y &gt; bounds.top &amp;&amp; end.y &gt; bounds.top)</ID>
+    <ID>ComplexCondition:OfflineRasterLayer.kt:OfflineRasterLayer$maxOf(p0.x, p1.x, p2.x, p3.x) &lt; 0f || minOf(p0.x, p1.x, p2.x, p3.x) &gt; drawer.width || maxOf(p0.y, p1.y, p2.y, p3.y) &lt; 0f || minOf(p0.y, p1.y, p2.y, p3.y) &gt; drawer.height</ID>
+    <ID>ComplexCondition:PdfMapTiles.kt:!detail.isFinite() || detail &lt;= 1.0 || previewWidth &lt;= 0 || previewHeight &lt;= 0</ID>
+    <ID>ComplexCondition:SharedGeographicImageSource.kt:SharedPixelDecoders.&lt;no name provided&gt;$!convertZero &amp;&amp; red == 0f &amp;&amp; green == 0f &amp;&amp; blue == 0f</ID>
+    <ID>ComplexCondition:TriangulateScreen.kt:TriangulateViewModel$location1 == null || location2 == null || direction1 == null || direction2 == null</ID>
+    <ID>CyclomaticComplexMethod:AccuracyFilterGPSModule.kt:AccuracyFilterGPSModule$override suspend fun update: Boolean</ID>
+    <ID>CyclomaticComplexMethod:AndroidStringFormat.kt:AndroidStringFormat$fun format: String</ID>
+    <ID>CyclomaticComplexMethod:AstronomyToolScreen.kt:@Composable fun AstronomyToolScreen</ID>
+    <ID>CyclomaticComplexMethod:BeaconDetailsScreen.kt:@Composable fun BeaconDetailsToolScreen</ID>
+    <ID>CyclomaticComplexMethod:BeaconListContent.kt:@Composable fun BeaconListScreen</ID>
+    <ID>CyclomaticComplexMethod:CalibrateBarometerScreen.kt:@Composable private fun CalibrateBarometerContent</ID>
+    <ID>CyclomaticComplexMethod:ClimateScreen.kt:private fun getVerdict: String</ID>
+    <ID>CyclomaticComplexMethod:ClinometerView.kt:@Composable private fun ClinometerContent</ID>
+    <ID>CyclomaticComplexMethod:ClockContent.kt:@Composable fun ClockScreen</ID>
+    <ID>CyclomaticComplexMethod:CreateTideScreen.kt:CreateTideViewModel$internal fun getTide: TideTable?</ID>
+    <ID>CyclomaticComplexMethod:DiagnosticsScreen.kt:@Composable private fun DiagnosticsHero</ID>
+    <ID>CyclomaticComplexMethod:DiagnosticsScreen.kt:private fun issueIcon: ImageVector</ID>
+    <ID>CyclomaticComplexMethod:FieldGuidePageScreen.kt:@Composable private fun FieldGuidePageScreen</ID>
+    <ID>CyclomaticComplexMethod:FieldGuideTagNameMapper.kt:FieldGuideTagNameMapper$fun getName: String</ID>
+    <ID>CyclomaticComplexMethod:FilePortableBackup.kt:FilePortableBackup$private fun extract: Set&lt;String&gt;</ID>
+    <ID>CyclomaticComplexMethod:FlashlightScreen.kt:@Composable fun FlashlightScreen</ID>
+    <ID>CyclomaticComplexMethod:FlashlightScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun PowerToggle</ID>
+    <ID>CyclomaticComplexMethod:FormatService.kt:FormatService$fun getDistanceUnitName: String</ID>
+    <ID>CyclomaticComplexMethod:FormatService.kt:FormatService$fun getWeightUnitName: String</ID>
+    <ID>CyclomaticComplexMethod:GeoJsonLineStringRenderer.kt:GeoJsonLineStringRenderer$private suspend fun renderFeaturesInBackground</ID>
+    <ID>CyclomaticComplexMethod:GeoJsonPointRenderer.kt:GeoJsonPointRenderer$private fun convertFeaturesToMarkers</ID>
+    <ID>CyclomaticComplexMethod:GeoPdfMap.kt:GeoPdfMap$fun georeference: PhotoMapGeoreference</ID>
+    <ID>CyclomaticComplexMethod:ItemCategoryIconMapper.kt:ItemCategoryIconMapper$fun getIcon: ImageVector</ID>
+    <ID>CyclomaticComplexMethod:ItemCategoryIconMapper.kt:ItemCategoryIconMapper$fun getIconVector: ImageVector</ID>
+    <ID>CyclomaticComplexMethod:ItemCategoryStringMapper.kt:ItemCategoryStringMapper$fun getString: String</ID>
+    <ID>CyclomaticComplexMethod:LevelScreen.kt:@Composable fun LevelScreen</ID>
+    <ID>CyclomaticComplexMethod:LightMeterScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable fun LightMeterScreen</ID>
+    <ID>CyclomaticComplexMethod:LightningScreen.kt:@Composable fun LightningScreen</ID>
+    <ID>CyclomaticComplexMethod:LightningScreen.kt:@Composable private fun StormSky</ID>
+    <ID>CyclomaticComplexMethod:LineClipper.kt:LineClipper$fun clip</ID>
+    <ID>CyclomaticComplexMethod:LinearCompass.kt:@Composable fun LinearCompass</ID>
+    <ID>CyclomaticComplexMethod:MainBottomNavigation.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun MainAdaptiveNavigation</ID>
+    <ID>CyclomaticComplexMethod:MapGestures.kt:MapGestureState$suspend fun PointerInputScope.detectDrags</ID>
+    <ID>CyclomaticComplexMethod:MapLayerBackgroundTask.kt:MapLayerBackgroundTask$fun scheduleUpdate</ID>
+    <ID>CyclomaticComplexMethod:MapsforgeReader.kt:MapsforgeReader$suspend fun read: List&lt;GeoJsonFeature&gt;</ID>
+    <ID>CyclomaticComplexMethod:MapsforgeReader.kt:MapsforgeReader.Companion$suspend fun open: MapsforgeReader</ID>
+    <ID>CyclomaticComplexMethod:MetalDetectorScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun MetalHero</ID>
+    <ID>CyclomaticComplexMethod:NavigationSheetView.kt:NavigationSheetView$@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun SheetCard</ID>
+    <ID>CyclomaticComplexMethod:PathOverviewToolScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun PathOverviewToolScreen</ID>
+    <ID>CyclomaticComplexMethod:PathsToolScreen.kt:@Composable fun PathsToolScreen</ID>
+    <ID>CyclomaticComplexMethod:PedometerScreen.kt:@Composable private fun StepTrail</ID>
+    <ID>CyclomaticComplexMethod:PedometerSettingsContent.kt:@Composable fun PedometerSettingsScreen</ID>
+    <ID>CyclomaticComplexMethod:PhotoMapsScreen.kt:@Composable fun PhotoMapsToolScreen</ID>
+    <ID>CyclomaticComplexMethod:PlacesBearingField.kt:@Composable fun PlacesBearingField</ID>
+    <ID>CyclomaticComplexMethod:RadarCompass.kt:private fun DrawScope.drawWavyDial</ID>
+    <ID>CyclomaticComplexMethod:RulerScreen.kt:@Composable fun RulerCanvas</ID>
+    <ID>CyclomaticComplexMethod:SharedCloudsScreen.kt:@Composable fun SharedCloudsScreen</ID>
+    <ID>CyclomaticComplexMethod:SharedDestinationContent.kt:@Composable fun TrailSenseDestinationHost.SharedDestinationContent</ID>
+    <ID>CyclomaticComplexMethod:SharedDestinationContent.kt:@Composable private fun SharedBeaconListScreen</ID>
+    <ID>CyclomaticComplexMethod:SharedDestinationContent.kt:@Composable private fun SharedNavigationScreen</ID>
+    <ID>CyclomaticComplexMethod:SharedGeographicImageSource.kt:SharedGeographicImageSource$suspend fun read</ID>
+    <ID>CyclomaticComplexMethod:SharedOfflineMaps.kt:@Composable internal fun SharedOfflineMap</ID>
+    <ID>CyclomaticComplexMethod:SharedOfflineMaps.kt:@Composable internal fun SharedOfflineMapList</ID>
+    <ID>CyclomaticComplexMethod:SharedPhotoMapScreen.kt:@Composable internal fun SharedPhotoMapScreen</ID>
+    <ID>CyclomaticComplexMethod:SharedPhotoMapScreen.kt:@Composable private fun PhotoMapCanvas</ID>
+    <ID>CyclomaticComplexMethod:SharedScanQRScreen.kt:@Composable fun SharedScanQRScreen</ID>
+    <ID>CyclomaticComplexMethod:SharedSensorService.kt:SharedSensorService$override fun getAltimeter: Altimeter</ID>
+    <ID>CyclomaticComplexMethod:SharedTileQueue.kt:SharedTileQueue$suspend fun load</ID>
+    <ID>CyclomaticComplexMethod:SimpleConverterPage.kt:@Composable fun &lt;T : Enum&lt;T&gt;&gt; SimpleConvertScreen</ID>
+    <ID>CyclomaticComplexMethod:SolarPanelScreen.kt:@Composable fun SolarPanelScreen</ID>
+    <ID>CyclomaticComplexMethod:StrideLengthEstimationScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable private fun StrideLengthScreen</ID>
+    <ID>CyclomaticComplexMethod:SurvivalGuideReaderScreen.kt:@Composable fun SurvivalGuideReaderScreen</ID>
+    <ID>CyclomaticComplexMethod:TemperatureEstimationScreen.kt:@Composable private fun TemperatureEstimationScreen</ID>
+    <ID>CyclomaticComplexMethod:TemperatureEstimationScreen.kt:@Composable private fun TemperatureMountain</ID>
+    <ID>CyclomaticComplexMethod:TidesScreen.kt:@Composable fun TidesToolScreen</ID>
+    <ID>CyclomaticComplexMethod:TidesScreen.kt:@Composable private fun TideChartView</ID>
+    <ID>CyclomaticComplexMethod:TidesScreen.kt:@Composable private fun TideWell</ID>
+    <ID>CyclomaticComplexMethod:TileRenderSelector.kt:fun &lt;T : SharedImageTile&lt;*&gt;&gt; selectTilesForRendering: List&lt;RenderedTile&lt;T&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:TrailSenseEmptyState.kt:@Composable fun TrailSenseEmptyState</ID>
+    <ID>CyclomaticComplexMethod:TriangulateScreen.kt:@Composable fun TriangulateToolScreen</ID>
+    <ID>CyclomaticComplexMethod:TriangulateScreen.kt:@Composable private fun SightingPlot</ID>
+    <ID>CyclomaticComplexMethod:TurnBackScreen.kt:@Composable private fun TurnBackScreen</ID>
+    <ID>CyclomaticComplexMethod:UnitPickers.kt:UnitPickers$@Composable fun DistancePromptContent</ID>
+    <ID>CyclomaticComplexMethod:VolumeConverterPage.kt:VolumeConverterPage$override fun getUnitName: String</ID>
+    <ID>CyclomaticComplexMethod:WaterPurificationScreen.kt:@Composable private fun BoilPot</ID>
+    <ID>CyclomaticComplexMethod:WeatherSettingsContent.kt:@Composable fun WeatherSettingsScreen</ID>
+    <ID>CyclomaticComplexMethod:WeatherToolScreen.kt:@Composable fun WeatherToolScreen</ID>
+    <ID>CyclomaticComplexMethod:WeatherToolScreen.kt:@Composable private fun WeatherHost</ID>
+    <ID>CyclomaticComplexMethod:WeatherToolScreen.kt:@Composable private fun WeatherPressureChart</ID>
+    <ID>CyclomaticComplexMethod:WeatherToolScreen.kt:@Composable private fun WeatherPressureSection</ID>
+    <ID>CyclomaticComplexMethod:WhiteNoiseScreen.kt:@Composable fun WhiteNoiseScreen</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:GuideArticle.kt:val (bold1, bold2, linkText, url, italic) = match.destructured</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:MatrixExtensions.kt:val (a, b, c, d, e) = solution</ID>
+    <ID>EmptyDefaultConstructor:LoadAllTideTablesCommand.kt:LoadAllTideTablesCommand</ID>
+    <ID>EmptyDefaultConstructor:NorthReferenceBadge.kt:NorthReferenceBadgeState</ID>
+    <ID>EmptyDefaultConstructor:PathNameFactory.kt:PathNameFactory</ID>
+    <ID>EmptyDefaultConstructor:ShowDisclaimerCommand.kt:ShowDisclaimerCommand</ID>
+    <ID>EmptyDefaultConstructor:ToggleTideTableVisibilityCommand.kt:ToggleTideTableVisibilityCommand</ID>
+    <ID>EmptyFunctionBlock:BeaconCompassLayer.kt:BeaconCompassLayer${ }</ID>
+    <ID>EmptyFunctionBlock:BearingCompassLayer.kt:BearingCompassLayer${ }</ID>
+    <ID>EmptyFunctionBlock:BearingToCompassLayer.kt:BearingToCompassLayer${ }</ID>
+    <ID>EmptyFunctionBlock:MarkerCompassLayer.kt:MarkerCompassLayer${ }</ID>
+    <ID>EmptyFunctionBlock:NavigationCompassLayer.kt:NavigationCompassLayer${ }</ID>
+    <ID>EmptyFunctionBlock:SharedAppServices.kt:&lt;no name provided&gt;${}</ID>
+    <ID>ExplicitItLambdaMultipleParameters:AstronomyToolScreen.kt:{ index, it -&gt; Column( modifier = Modifier .weight(1f) .testTag("astronomy_detail_data") ) { Text( text = it.value, style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1 ) it.label?.let { label -&gt; Text( text = label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1 ) } } }</ID>
+    <ID>ForbiddenComment:AltitudePointDisplayFactory.kt:AltitudePointDisplayFactory$// TODO: Make these at the beginning and end</ID>
+    <ID>ForbiddenComment:BacktrackSpeedometer.kt:BacktrackSpeedometer$// TODO: Listen for path changes for backtrack ID</ID>
+    <ID>ForbiddenComment:BeaconCompassLayer.kt:BeaconCompassLayer$// TODO: Load the icon here</ID>
+    <ID>ForbiddenComment:FormatService.kt:FormatService$// TODO: Rewrite this</ID>
+    <ID>ForbiddenComment:FormatService.kt:FormatService$// TODO: Secondary sort by size</ID>
+    <ID>ForbiddenComment:GeoJsonLayer.kt:GeoJsonLayer$// TODO: Eventually make this a geojson feature property instead of a global setting</ID>
+    <ID>ForbiddenComment:GeoJsonLineStringRenderer.kt:GeoJsonLineStringRenderer$// TODO: Adjust text size / wrapping based on name length</ID>
+    <ID>ForbiddenComment:GeoJsonPointRenderer.kt:GeoJsonPointRenderer$// TODO: Instead of map markers, render the geojson directly</ID>
+    <ID>ForbiddenComment:GeoJsonRenderer.kt:GeoJsonRenderer$// TODO: Handle clicks for other layers</ID>
+    <ID>ForbiddenComment:GeoJsonRenderer.kt:GeoJsonRenderer$// TODO: Handle selection for other renderers</ID>
+    <ID>ForbiddenComment:HumidityWeatherField.kt:HumidityWeatherField$// TODO: Build chart into this</ID>
+    <ID>ForbiddenComment:ICompassView.kt:ICompassView$// TODO: Replace mappable reference point with a compass marker</ID>
+    <ID>ForbiddenComment:LineClipper.kt:LineClipper$// TODO: If the z values are provided, this should be a 3D RDP filter</ID>
+    <ID>ForbiddenComment:LineClipper.kt:LineClipper$// TODO: Is this allocation needed? What if the bounds were flipped?</ID>
+    <ID>ForbiddenComment:MapPickers.kt:MapPickers$// TODO: Add sort</ID>
+    <ID>ForbiddenComment:MapService.kt:MapService.&lt;no name provided&gt;$// TODO: Bulk delete</ID>
+    <ID>ForbiddenComment:MapViewLayerManager.kt:MapViewLayerManager$// TODO: ERROR HANDLING</ID>
+    <ID>ForbiddenComment:MoveBeaconCommand.kt:MoveBeaconCommand$// TODO: Consolidate with move beacon group</ID>
+    <ID>ForbiddenComment:NavigatorUserErrors.kt:NavigatorUserErrors$// TODO: Each error condition should be responsible for its own display and dismissal</ID>
+    <ID>ForbiddenComment:NavigatorUserErrors.kt:NavigatorUserErrors$// TODO: Improve architecture using the strategy pattern and remove this class all together</ID>
+    <ID>ForbiddenComment:NavigatorViewModel.kt:NavigatorViewModel$// TODO: Prompt to cancel navigation?</ID>
+    <ID>ForbiddenComment:NavigatorViewModel.kt:NavigatorViewModel$// TODO: Wait for GPS location to be up to date (show a loading indicator)</ID>
+    <ID>ForbiddenComment:PathExtensions.kt:// TODO: Extract this and add solid style</ID>
+    <ID>ForbiddenComment:ScaleBarLayer.kt:ScaleBarLayer$// TODO: Allow position to be adjusted</ID>
+    <ID>ForbiddenComment:SharedTileQueue.kt:SharedTileQueue$// TODO: Allow cancellation of a job - likely means storing the actual jobs somewhere</ID>
+    <ID>ForbiddenComment:TemperatureWeatherField.kt:TemperatureWeatherField$// TODO: Build chart into this</ID>
+    <ID>FunctionNaming:MainViewController.kt:fun MainViewController: UIViewController</ID>
+    <ID>FunctionOnlyReturningConstant:StrideLengthEstimationScreen.kt:fun onStrideLengthChanged: Boolean</ID>
+    <ID>InvalidPackageDeclaration:LevelScreen.kt:package com.kylecorry.trail_sense.tools.level.ui</ID>
+    <ID>InvalidPackageDeclaration:ToolsScreen.kt:package com.kylecorry.trail_sense.tools.tools.ui</ID>
+    <ID>InvalidPackageDeclaration:TrailSenseInputs.kt:package com.kylecorry.trail_sense.shared.views.compose</ID>
+    <ID>InvalidPackageDeclaration:TrailSenseInstrument.kt:package com.kylecorry.trail_sense.shared.views.compose</ID>
+    <ID>LargeClass:FormatService.kt:FormatService</ID>
+    <ID>LongMethod:AboutScreen.kt:@Composable fun AboutScreen</ID>
+    <ID>LongMethod:AstroChart.kt:@Composable fun AstroChart</ID>
+    <ID>LongMethod:AstroChart.kt:fun DrawScope.drawAstroChart</ID>
+    <ID>LongMethod:AstronomySettingsContent.kt:@Composable fun AstronomySettingsScreen</ID>
+    <ID>LongMethod:AstronomyToolScreen.kt:@Composable fun AstronomyToolScreen</ID>
+    <ID>LongMethod:AstronomyToolScreen.kt:@Composable private fun AstronomyScreen</ID>
+    <ID>LongMethod:AstronomyToolScreen.kt:@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class) @Composable private fun AstronomyDateHeader</ID>
+    <ID>LongMethod:AugmentedRealitySettingsScreen.kt:@Composable fun AugmentedRealitySettingsToolScreen</ID>
+    <ID>LongMethod:BallisticsCalculatorPage.kt:@Composable fun BallisticsCalculatorPage</ID>
+    <ID>LongMethod:BeaconDetailsScreen.kt:@Composable fun BeaconDetailsToolScreen</ID>
+    <ID>LongMethod:BeaconDetailsScreen.kt:@Composable private fun BeaconDetailsScreen</ID>
+    <ID>LongMethod:BeaconListContent.kt:@Composable fun BeaconListScreen</ID>
+    <ID>LongMethod:BearingInput.kt:@Composable fun BearingInput</ID>
+    <ID>LongMethod:CalibrateBarometerScreen.kt:@Composable private fun CalibrateBarometerContent</ID>
+    <ID>LongMethod:CalibrationCompose.kt:@Composable fun CalibrationHero</ID>
+    <ID>LongMethod:CliffHeightScreen.kt:@Composable internal fun CliffHeightScreen</ID>
+    <ID>LongMethod:CliffHeightScreen.kt:@Composable private fun CliffWell</ID>
+    <ID>LongMethod:ClimateScreen.kt:@Composable private fun ClimateMonthColumn</ID>
+    <ID>LongMethod:ClimateScreen.kt:@Composable private fun ClimateScreen</ID>
+    <ID>LongMethod:ClimateScreen.kt:@Composable private fun CoordinateInput</ID>
+    <ID>LongMethod:ClimateScreen.kt:@Composable private fun ElevationInput</ID>
+    <ID>LongMethod:ClinometerView.kt:@Composable private fun ClinometerContent</ID>
+    <ID>LongMethod:ClockContent.kt:@Composable fun ClockScreen</ID>
+    <ID>LongMethod:ClockContent.kt:@Composable private fun AnalogClock</ID>
+    <ID>LongMethod:CloudDetailsModal.kt:@Composable private fun ColumnScope.CloudDetailsContent</ID>
+    <ID>LongMethod:CloudPhotoClassifier.kt:CloudPhotoClassifier$fun classify: List&lt;ClassificationResult&lt;CloudGenus?&gt;&gt;</ID>
+    <ID>LongMethod:CloudResultsContent.kt:@Composable fun CloudResultsScreen</ID>
+    <ID>LongMethod:CloudResultsContent.kt:@Composable private fun CloudSelectionRow</ID>
+    <ID>LongMethod:CloudScreenContent.kt:@Composable fun CloudScreen</ID>
+    <ID>LongMethod:CloudScreenContent.kt:@Composable private fun CloudReadingRow</ID>
+    <ID>LongMethod:CompassCalibrationView.kt:@Composable fun CompassCalibrationContent</ID>
+    <ID>LongMethod:ComposeQuickActionButtonView.kt:ComposeQuickActionButtonView$@OptIn(ExperimentalFoundationApi::class) @Composable fun Content</ID>
+    <ID>LongMethod:ConvertPair.kt:@Composable fun ConvertRow</ID>
+    <ID>LongMethod:CoordinateConverterPage.kt:CoordinateConverterPage$@Composable override fun Content</ID>
+    <ID>LongMethod:CrashReportDialog.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) fun showCrashReportDialog</ID>
+    <ID>LongMethod:CreateFieldGuideSightingScreen.kt:@Composable fun CreateFieldGuideSightingToolScreen</ID>
+    <ID>LongMethod:CreateFieldGuideSightingScreen.kt:@Composable private fun CoordinateInput</ID>
+    <ID>LongMethod:CreateFieldGuideSightingScreen.kt:@Composable private fun CreateFieldGuideSightingScreen</ID>
+    <ID>LongMethod:CreateFieldGuideSightingScreen.kt:@Composable private fun ElevationInput</ID>
+    <ID>LongMethod:CreateItemScreen.kt:@Composable private fun CreateItemScreen</ID>
+    <ID>LongMethod:CreateItemScreen.kt:@Composable private fun WeightInput</ID>
+    <ID>LongMethod:CreateTideScreen.kt:@Composable fun CreateTideToolScreen</ID>
+    <ID>LongMethod:CreateTideScreen.kt:@Composable private fun CreateTideScreen</ID>
+    <ID>LongMethod:CreateTideScreen.kt:@Composable private fun LunitidalIntervalInput</ID>
+    <ID>LongMethod:CreateTideScreen.kt:@Composable private fun TideEntryCard</ID>
+    <ID>LongMethod:CreateTideScreen.kt:@Composable private fun TideLocationInput</ID>
+    <ID>LongMethod:DatePickerView.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun DatePickerContent</ID>
+    <ID>LongMethod:DateTimeSliderSheet.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun DatePickerRow</ID>
+    <ID>LongMethod:DeclinationScreen.kt:@Composable fun DeclinationScreen</ID>
+    <ID>LongMethod:DeclinationScreen.kt:@Composable private fun CoordinateInput</ID>
+    <ID>LongMethod:DeclinationScreen.kt:@Composable private fun DeclinationArrow</ID>
+    <ID>LongMethod:DiagnosticsScreen.kt:@Composable fun DiagnosticsScreen</ID>
+    <ID>LongMethod:DurationInput.kt:@Composable fun DurationInput</ID>
+    <ID>LongMethod:EmptyIllustrations.kt:@Composable fun OfflineMapsEmptyIllustration</ID>
+    <ID>LongMethod:FieldGuideListScreen.kt:@Composable fun FieldGuideToolScreen</ID>
+    <ID>LongMethod:FieldGuideListScreen.kt:@Composable private fun FieldGuidePageRow</ID>
+    <ID>LongMethod:FieldGuideListScreen.kt:@Composable private fun FieldGuideScreen</ID>
+    <ID>LongMethod:FieldGuidePageScreen.kt:@Composable private fun FieldGuideImagePager</ID>
+    <ID>LongMethod:FieldGuidePageScreen.kt:@Composable private fun FieldGuidePageScreen</ID>
+    <ID>LongMethod:FieldGuideRow.kt:@Composable fun FieldGuideRow</ID>
+    <ID>LongMethod:FieldGuideSettingsScreen.kt:@Composable fun FieldGuideSettingsToolScreen</ID>
+    <ID>LongMethod:FlashlightScreen.kt:@Composable fun FlashlightScreen</ID>
+    <ID>LongMethod:FlashlightScreen.kt:@Composable private fun FlashlightControls</ID>
+    <ID>LongMethod:FlashlightScreen.kt:@Composable private fun StrobeFrequencies</ID>
+    <ID>LongMethod:FlashlightScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun PowerToggle</ID>
+    <ID>LongMethod:FlashlightSettingsScreen.kt:@Composable fun FlashlightSettingsToolScreen</ID>
+    <ID>LongMethod:GeoJsonLineStringRenderer.kt:GeoJsonLineStringRenderer$private suspend fun renderFeaturesInBackground</ID>
+    <ID>LongMethod:GeoJsonPointRenderer.kt:GeoJsonPointRenderer$private fun convertFeaturesToMarkers</ID>
+    <ID>LongMethod:GuideArticle.kt:@Composable internal fun ArticleBlocks</ID>
+    <ID>LongMethod:GuideScreen.kt:@Composable fun GuideScreen</ID>
+    <ID>LongMethod:ImproveAccuracyAlerter.kt:ImproveAccuracyAlerter$@OptIn(ExperimentalMaterial3ExpressiveApi::class) override fun alert</ID>
+    <ID>LongMethod:LevelScreen.kt:@Composable fun LevelScreen</ID>
+    <ID>LongMethod:LevelScreen.kt:@Composable private fun LevelTarget</ID>
+    <ID>LongMethod:LightMeterScreen.kt:@Composable private fun LightHero</ID>
+    <ID>LongMethod:LightMeterScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable fun LightMeterScreen</ID>
+    <ID>LongMethod:LightningScreen.kt:@Composable fun LightningScreen</ID>
+    <ID>LongMethod:LightningScreen.kt:@Composable private fun StormSky</ID>
+    <ID>LongMethod:LineClipper.kt:LineClipper$private fun addLine</ID>
+    <ID>LongMethod:LinearCompass.kt:@Composable fun LinearCompass</ID>
+    <ID>LongMethod:LocationBottomSheet.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun LocationSheetContent</ID>
+    <ID>LongMethod:MainBottomNavigation.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun MainAdaptiveNavigation</ID>
+    <ID>LongMethod:MapDistanceSheet.kt:@Composable private fun MapDistanceSheetContent</ID>
+    <ID>LongMethod:MetalDetectorScreen.kt:@Composable private fun MetalDetectorScreen</ID>
+    <ID>LongMethod:MetalDetectorScreen.kt:@Composable private fun ThresholdSlider</ID>
+    <ID>LongMethod:MetalDetectorScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun MetalHero</ID>
+    <ID>LongMethod:NavigationSettingsContent.kt:@Composable private fun NavigationSettingsContent</ID>
+    <ID>LongMethod:NavigationSheetView.kt:NavigationSheetView$@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun SheetCard</ID>
+    <ID>LongMethod:NoteEditorScreen.kt:@Composable fun NoteEditorScreen</ID>
+    <ID>LongMethod:NotesScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable private fun NoteRow</ID>
+    <ID>LongMethod:OfflineMapListContent.kt:@Composable fun OfflineMapListScreen</ID>
+    <ID>LongMethod:OnboardingScreen.kt:@Composable fun UnitSystemOnboardingScreen</ID>
+    <ID>LongMethod:PackItemListScreen.kt:@Composable fun PackItemListToolScreen</ID>
+    <ID>LongMethod:PackItemListScreen.kt:@Composable private fun PackItemScreen</ID>
+    <ID>LongMethod:PackItemListScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable private fun PackHeroCard</ID>
+    <ID>LongMethod:PackItemListScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable private fun PackItemRow</ID>
+    <ID>LongMethod:PackListScreen.kt:@Composable fun PackListToolScreen</ID>
+    <ID>LongMethod:PackListScreen.kt:@Composable private fun PackListItem</ID>
+    <ID>LongMethod:PackListScreen.kt:@Composable private fun PackListScreen</ID>
+    <ID>LongMethod:PathElevationChart.kt:@Composable fun PathElevationChart</ID>
+    <ID>LongMethod:PathOverviewContent.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun PathOverviewHost</ID>
+    <ID>LongMethod:PathOverviewToolScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun PathOverviewToolScreen</ID>
+    <ID>LongMethod:PathPointRow.kt:@Composable fun PathPointRow</ID>
+    <ID>LongMethod:PathsContent.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun PathsScreen</ID>
+    <ID>LongMethod:PathsSettingsContent.kt:@Composable fun PathsSettingsScreen</ID>
+    <ID>LongMethod:PathsToolScreen.kt:@Composable fun PathsToolScreen</ID>
+    <ID>LongMethod:PedometerSettingsContent.kt:@Composable fun PedometerSettingsScreen</ID>
+    <ID>LongMethod:PhotoMapSettingsContent.kt:@Composable fun PhotoMapSettingsScreen</ID>
+    <ID>LongMethod:PlaceBeaconToolScreen.kt:@Composable fun PlaceBeaconToolScreen</ID>
+    <ID>LongMethod:PlaceBeaconToolScreen.kt:@Composable private fun CoordinateInput</ID>
+    <ID>LongMethod:PlaceBeaconToolScreen.kt:@Composable private fun ElevationInput</ID>
+    <ID>LongMethod:PlaceBeaconToolScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable private fun PlaceBeaconScreen</ID>
+    <ID>LongMethod:PlacesBearingField.kt:@Composable fun PlacesBearingField</ID>
+    <ID>LongMethod:PlacesKit.kt:@Composable fun PlacesRow</ID>
+    <ID>LongMethod:PortableBackupScreen.kt:@Composable fun PortableBackupScreen</ID>
+    <ID>LongMethod:RadarCompass.kt:@Composable fun RadarCompass</ID>
+    <ID>LongMethod:RulerScreen.kt:@Composable fun RulerCanvas</ID>
+    <ID>LongMethod:RulerScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable fun RulerScreen</ID>
+    <ID>LongMethod:ScopeAdjustmentPage.kt:@Composable fun ScopeAdjustmentPage</ID>
+    <ID>LongMethod:ScreenFlashlightScreen.kt:@Composable fun ScreenFlashlightScreen</ID>
+    <ID>LongMethod:SharedAppServices.kt:internal fun registerSharedApp</ID>
+    <ID>LongMethod:SharedCameraCaptureOverlay.kt:@Composable fun SharedCameraCaptureOverlay</ID>
+    <ID>LongMethod:SharedCloudsScreen.kt:@Composable fun SharedCloudsScreen</ID>
+    <ID>LongMethod:SharedDestinationContent.kt:@Composable fun TrailSenseDestinationHost.SharedDestinationContent</ID>
+    <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedBeaconListScreen</ID>
+    <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedClinometerScreen</ID>
+    <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedNavigationScreen</ID>
+    <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedSettingsHubScreen</ID>
+    <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedWhistleScreen</ID>
+    <ID>LongMethod:SharedMirrorCameraScreen.kt:@Composable fun SharedMirrorCameraScreen</ID>
+    <ID>LongMethod:SharedOfflineMaps.kt:@Composable internal fun SharedOfflineMap</ID>
+    <ID>LongMethod:SharedPhotoMapScreen.kt:@Composable internal fun SharedPhotoMapScreen</ID>
+    <ID>LongMethod:SharedPhotoMapScreen.kt:@Composable private fun PhotoMapCanvas</ID>
+    <ID>LongMethod:SharedScanQRScreen.kt:@Composable fun SharedScanQRScreen</ID>
+    <ID>LongMethod:SharedSensorService.kt:SharedSensorService$override fun getAltimeter: Altimeter</ID>
+    <ID>LongMethod:SharedToolCatalog.kt:fun sharedTools: List&lt;SharedTool&gt;</ID>
+    <ID>LongMethod:SightingListScreen.kt:@Composable private fun SightingRow</ID>
+    <ID>LongMethod:SimpleConverterPage.kt:@Composable fun &lt;T : Enum&lt;T&gt;&gt; SimpleConvertScreen</ID>
+    <ID>LongMethod:SimplifyPathCommand.kt:@Composable fun SimplifyPathDialog</ID>
+    <ID>LongMethod:SolarPanelScreen.kt:@Composable fun SolarPanelScreen</ID>
+    <ID>LongMethod:SolarPanelScreen.kt:@Composable private fun PanelSideView</ID>
+    <ID>LongMethod:SolarPanelScreen.kt:@Composable private fun SolarHero</ID>
+    <ID>LongMethod:SolarPanelScreen.kt:@Composable private fun SolarPanelReadout</ID>
+    <ID>LongMethod:StrideLengthEstimationScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable private fun StrideLengthScreen</ID>
+    <ID>LongMethod:SurvivalGuideListScreen.kt:@Composable fun SurvivalGuideListScreen</ID>
+    <ID>LongMethod:SurvivalGuideListScreen.kt:@Composable fun SurvivalGuideListToolScreen</ID>
+    <ID>LongMethod:SurvivalGuideListScreen.kt:@Composable fun SurvivalGuideSummary</ID>
+    <ID>LongMethod:SurvivalGuideQuickSearch.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun SurvivalGuideQuickSearchSheet</ID>
+    <ID>LongMethod:SurvivalGuideReaderScreen.kt:@Composable fun SurvivalGuideReaderScreen</ID>
+    <ID>LongMethod:SurvivalGuideReaderScreen.kt:@Composable private fun ReaderSection</ID>
+    <ID>LongMethod:TemperatureEstimationScreen.kt:@Composable private fun TemperatureEstimationScreen</ID>
+    <ID>LongMethod:TemperatureEstimationScreen.kt:@Composable private fun TemperatureMountain</ID>
+    <ID>LongMethod:ThemeAppearanceControls.kt:@Composable fun ThemeAppearanceControls</ID>
+    <ID>LongMethod:ThermometerSettingsScreen.kt:@Composable fun ThermometerSettingsToolScreen</ID>
+    <ID>LongMethod:TideListScreen.kt:@Composable private fun TideListScreen</ID>
+    <ID>LongMethod:TideListScreen.kt:@Composable private fun TideTableRow</ID>
+    <ID>LongMethod:TidesScreen.kt:@Composable fun TidesToolScreen</ID>
+    <ID>LongMethod:TidesScreen.kt:@Composable private fun TideChartView</ID>
+    <ID>LongMethod:TidesScreen.kt:@Composable private fun TideDayHeader</ID>
+    <ID>LongMethod:TidesScreen.kt:@Composable private fun TideRow</ID>
+    <ID>LongMethod:TidesScreen.kt:@Composable private fun TideWell</ID>
+    <ID>LongMethod:TidesScreen.kt:@Composable private fun TidesScreen</ID>
+    <ID>LongMethod:TileRenderer.kt:TileRenderer$private fun renderTile</ID>
+    <ID>LongMethod:ToolsScreen.kt:@Composable fun &lt;T : ToolDescriptor&gt; ToolsScreen</ID>
+    <ID>LongMethod:TrailSenseAppearancePicker.kt:@Composable fun &lt;M&gt; TrailSenseAppearancePicker</ID>
+    <ID>LongMethod:TrailSenseAppearancePicker.kt:@Composable private fun RowScope.Segment</ID>
+    <ID>LongMethod:TrailSenseAppearancePicker.kt:@Composable private fun Swatch</ID>
+    <ID>LongMethod:TrailSenseEmptyState.kt:@Composable fun TrailSenseEmptyState</ID>
+    <ID>LongMethod:TrailSenseExpressive.kt:@Composable fun TrailSenseHeroCard</ID>
+    <ID>LongMethod:TrailSenseInputs.kt:@Composable fun TrailSenseInputField</ID>
+    <ID>LongMethod:TrailSenseListItem.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable fun TrailSenseListItem</ID>
+    <ID>LongMethod:TrailSensePage.kt:@Composable fun TrailSensePage</ID>
+    <ID>LongMethod:TrailSenseSpotlight.kt:@Composable fun TrailSenseSpotlight</ID>
+    <ID>LongMethod:TrailSenseSpotlight.kt:@Composable fun TrailSenseStatGrid</ID>
+    <ID>LongMethod:TriangulateScreen.kt:@Composable fun TriangulateToolScreen</ID>
+    <ID>LongMethod:TriangulateScreen.kt:@Composable private fun CoordinateInput</ID>
+    <ID>LongMethod:TriangulateScreen.kt:@Composable private fun SightingPlot</ID>
+    <ID>LongMethod:TriangulateScreen.kt:@Composable private fun TriangulateBearingRow</ID>
+    <ID>LongMethod:TriangulateScreen.kt:@Composable private fun TriangulateScreen</ID>
+    <ID>LongMethod:TurnBackScreen.kt:@Composable private fun TurnBackScreen</ID>
+    <ID>LongMethod:UnitPickers.kt:UnitPickers$@Composable fun DistancePromptContent</ID>
+    <ID>LongMethod:UnitSettingsScreen.kt:@Composable fun UnitSettingsToolScreen</ID>
+    <ID>LongMethod:WaterPurificationScreen.kt:@Composable internal fun WaterPurificationScreen</ID>
+    <ID>LongMethod:WaterPurificationScreen.kt:@Composable private fun BoilPot</ID>
+    <ID>LongMethod:WeatherSettingsContent.kt:@Composable fun WeatherSettingsScreen</ID>
+    <ID>LongMethod:WeatherToolScreen.kt:@Composable fun WeatherToolScreen</ID>
+    <ID>LongMethod:WeatherToolScreen.kt:@Composable private fun WeatherHeroCard</ID>
+    <ID>LongMethod:WeatherToolScreen.kt:@Composable private fun WeatherHost</ID>
+    <ID>LongMethod:WeatherToolScreen.kt:@Composable private fun WeatherPressureChart</ID>
+    <ID>LongMethod:WeatherToolScreen.kt:@Composable private fun WeatherPressureSection</ID>
+    <ID>LongMethod:WhiteNoiseScreen.kt:@Composable fun WhiteNoiseScreen</ID>
+    <ID>LongMethod:WhiteNoiseScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun PlayControl</ID>
+    <ID>LoopWithTooManyJumpStatements:BacktrackLocation.ios.kt:&lt;no name provided&gt;$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GeoJsonLineStringRenderer.kt:GeoJsonLineStringRenderer$for</ID>
+    <ID>LoopWithTooManyJumpStatements:LineClipper.kt:LineClipper$for</ID>
+    <ID>LoopWithTooManyJumpStatements:MatrixExtensions.kt:for</ID>
+    <ID>LoopWithTooManyJumpStatements:RulerScreen.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:SharedGeographicImageSource.kt:SharedCrossBoundaryPixelProvider$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SharedTideHarmonicsSource.kt:SharedTideHarmonicsSource$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SharedTileQueue.kt:SharedTileQueue$while</ID>
+    <ID>LoopWithTooManyJumpStatements:ToolKeywordLoader.kt:ToolKeywordLoader$for</ID>
+    <ID>MatchingDeclarationName:CalibrationCompose.kt:CalibrationTone</ID>
+    <ID>MatchingDeclarationName:CloudScreenContent.kt:CloudViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:ColorScaleContent.kt:ColorScaleState</ID>
+    <ID>MatchingDeclarationName:ConcurrentTileMap.desktopAndWeb.kt:ConcurrentTileMap&lt;T : Any&gt;</ID>
+    <ID>MatchingDeclarationName:DateNames.kt:DateNameWidth</ID>
+    <ID>MatchingDeclarationName:DateTimeSliderSheet.kt:DateTimeSliderSheetState</ID>
+    <ID>MatchingDeclarationName:GuideArticle.kt:ArticleBlock</ID>
+    <ID>MatchingDeclarationName:LocationBottomSheet.kt:LocationSheetState</ID>
+    <ID>MatchingDeclarationName:MainViewController.kt:IosBacktrackActivity</ID>
+    <ID>MatchingDeclarationName:MapAttributionView.kt:MapAttributionState</ID>
+    <ID>MatchingDeclarationName:MapDistanceSheet.kt:MapDistanceSheetState</ID>
+    <ID>MatchingDeclarationName:MapGestures.kt:MapGestureHandler</ID>
+    <ID>MatchingDeclarationName:MapLayerExtensions.kt:MapLayerParams</ID>
+    <ID>MatchingDeclarationName:NorthReferenceBadge.kt:NorthReferenceBadgeState</ID>
+    <ID>MatchingDeclarationName:PlatformContext.desktopAndWeb.kt:PlatformContext</ID>
+    <ID>MatchingDeclarationName:PlatformFileSharing.kt:PickedFile</ID>
+    <ID>MatchingDeclarationName:PlatformText.desktopAndWeb.kt:PlatformText</ID>
+    <ID>MatchingDeclarationName:SensorStatusContent.kt:SensorStatusItem</ID>
+    <ID>MatchingDeclarationName:SettingsHelpers.kt:SettingsOption</ID>
+    <ID>MatchingDeclarationName:SharedApp.kt:SharedAppTab</ID>
+    <ID>MatchingDeclarationName:SharedAppActions.kt:SharedAppAction</ID>
+    <ID>MatchingDeclarationName:SharedCloudsScreen.kt:CloudObservationDraft : ViewModel</ID>
+    <ID>MatchingDeclarationName:SystemStrings.kt:SystemString</ID>
+    <ID>MatchingDeclarationName:TileRenderSelector.kt:RenderedTile&lt;T&gt;</ID>
+    <ID>MatchingDeclarationName:TrailSenseButton.kt:TrailSenseButtonStyle</ID>
+    <ID>NestedBlockDepth:FilePortableBackup.kt:FilePortableBackup$private fun extract: Set&lt;String&gt;</ID>
+    <ID>ReturnCount:AccuracyFilterGPSModule.kt:AccuracyFilterGPSModule$override suspend fun update: Boolean</ID>
+    <ID>ReturnCount:BacktrackSpeedometer.kt:BacktrackSpeedometer$private fun getSpeed: Speed?</ID>
+    <ID>ReturnCount:ClinometerViewModel.kt:ClinometerViewModel$fun endHold: ClinometerHoldResult</ID>
+    <ID>ReturnCount:RulerScreen.kt:private fun formatScale: String?</ID>
+    <ID>ReturnCount:SharedCloudsScreen.kt:CloudObservationDraft$suspend fun openPhoto: Boolean</ID>
+    <ID>ReturnCount:SharedGeographicImageSource.kt:SharedCrossBoundaryPixelProvider$suspend fun getPixel: Float?</ID>
+    <ID>ReturnCount:TrailSenseChart.kt:fun trailSenseSmoothPath: Path</ID>
+    <ID>ThrowsCount:SharedOfflineMaps.kt:@Composable internal fun SharedOfflineMap</ID>
+    <ID>TooGenericExceptionCaught:BrowserMapPdf.kt:failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:CreatePathCommand.kt:CreatePathCommand$cleanupFailure: Exception</ID>
+    <ID>TooGenericExceptionCaught:CreatePathCommand.kt:CreatePathCommand$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:DigitalElevationModel.kt:DigitalElevationModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FilePortableBackup.kt:FilePortableBackup$exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:LocationBacktrackService.kt:LocationBacktrackService$exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:MetalDetectorScreen.kt:MetalDetectorViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NativeOfflineMaps.kt:failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:PortableBackupScreen.kt:exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:SharedMapFiles.kt:SharedMapFiles$exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:SharedNavigator.kt:SharedPathNavigator$e: Exception</ID>
+    <ID>TooManyFunctions:AstronomySettingsContent.kt:AstronomySettingsViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:BaseAstroListItemProducer.kt:BaseAstroListItemProducer : AstronomyListItemProducer</ID>
+    <ID>TooManyFunctions:BeaconListContent.kt:BeaconListViewModel : ViewModelBeaconListControllerHost</ID>
+    <ID>TooManyFunctions:FormatService.kt:FormatService</ID>
+    <ID>TooManyFunctions:GeoJsonExtensions.kt:com.kylecorry.trail_sense.shared.extensions.GeoJsonExtensions.kt</ID>
+    <ID>TooManyFunctions:MapCamera.kt:MapCamera</ID>
+    <ID>TooManyFunctions:MapDrawer.kt:MapDrawer</ID>
+    <ID>TooManyFunctions:MapLayerValues.kt:MapLayerValues</ID>
+    <ID>TooManyFunctions:MapViewLayerManager.kt:MapViewLayerManager</ID>
+    <ID>TooManyFunctions:NavigationSettingsContent.kt:NavigationSettingsViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:NavigatorViewModel.kt:NavigatorViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:PedometerSettingsContent.kt:PedometerSettingsViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:SettingsHelpers.kt:com.kylecorry.trail_sense.settings.ui.SettingsHelpers.kt</ID>
+    <ID>TooManyFunctions:SharedMapView.kt:SharedMapView : IMapView</ID>
+    <ID>TopLevelPropertyNaming:AddIcon.kt:internal var _FilledAdd: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:AppsIcon.kt:internal var _FilledApps: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:AppsIcon.kt:internal var _OutlinedApps: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:ArrowBackIcon.kt:internal var _FilledArrowBack: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:CloseIcon.kt:internal var _FilledClose: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:DrawIcon.kt:internal var _FilledDraw: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:ExploreIcon.kt:internal var _FilledExplore: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:ExploreIcon.kt:internal var _OutlinedExplore: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:FileOpenIcon.kt:internal var _FilledFileOpen: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:FolderIcon.kt:internal var _FilledFolder: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:GavelIcon.kt:internal var _FilledGavel: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:HikingIcon.kt:internal var _FilledHiking: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:LocationOnIcon.kt:internal var _FilledLocationOn: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:LockIcon.kt:internal var _FilledLock: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:MapIcon.kt:internal var _FilledMap: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:MapIcon.kt:internal var _OutlinedMap: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:MenuBookIcon.kt:internal var _FilledMenuBook: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:MoreVertIcon.kt:internal var _FilledMoreVert: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:MyLocationIcon.kt:internal var _FilledMyLocation: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:PartlyCloudyDayIcon.kt:internal var _FilledPartlyCloudyDay: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:PartlyCloudyDayIcon.kt:internal var _OutlinedPartlyCloudyDay: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:PhotoCameraIcon.kt:internal var _FilledPhotoCamera: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:PrivacyTipIcon.kt:internal var _FilledPrivacyTip: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:RemoveIcon.kt:internal var _FilledRemove: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:ScheduleIcon.kt:internal var _FilledSchedule: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:SearchIcon.kt:internal var _FilledSearch: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:SensorsOffIcon.kt:internal var _FilledSensorsOff: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:SettingsIcon.kt:internal var _FilledSettings: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:SpeedIcon.kt:internal var _FilledSpeed: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:Stars2Icon.kt:internal var _FilledStars2: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:Stars2Icon.kt:internal var _OutlinedStars2: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:StraightenIcon.kt:internal var _FilledStraighten: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:ThermometerIcon.kt:internal var _FilledThermometer: ImageVector? = null</ID>
+    <ID>TopLevelPropertyNaming:TrailSenseEmptyState.kt:/** Where the empty state's centre sits, as a fraction of the height it is given (slightly above the middle). */ private const val EmptyStateCentre = 0.5f</ID>
+    <ID>TopLevelPropertyNaming:WarningIcon.kt:internal var _FilledWarning: ImageVector? = null</ID>
+    <ID>UnusedParameter:BeaconListContent.kt:proximity: Float?</ID>
+    <ID>UnusedParameter:BrowserHistory.kt:previous: String?</ID>
+    <ID>UnusedParameter:BrowserHistory.kt:replace: Boolean</ID>
+    <ID>UnusedParameter:BrowserHistory.kt:stack: String</ID>
+    <ID>UnusedParameter:FormatService.kt:FormatService$short: Boolean = false</ID>
+    <ID>UnusedParameter:GeoJsonLayer.kt:GeoJsonLayer$data: EventData</ID>
+    <ID>UnusedParameter:GeoJsonPointRenderer.kt:GeoJsonPointRenderer$drawer: MapDrawer</ID>
+    <ID>UnusedParameter:PlatformFileSharing.wasmJs.kt:value: String</ID>
+    <ID>UnusedParameter:SurvivalGuideListScreen.kt:index: Int</ID>
+    <ID>UnusedParameter:ThemeAppearanceControls.kt:onCompassWallpaperColorsChanged: (Boolean) -&gt; Unit</ID>
+    <ID>UnusedParameter:TrailSenseDialogs.kt:Pickers$okText: CharSequence? = DialogLabels.Ok</ID>
+    <ID>UnusedParameter:WaterPurificationScreen.kt:index: Int = 0</ID>
+    <ID>WildcardImport:BacktrackLocation.ios.kt:import platform.CoreLocation.*</ID>
+    <ID>WildcardImport:MainViewController.kt:import platform.AVFoundation.*</ID>
+    <ID>WildcardImport:PortableBackupScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:PortableBackupScreen.kt:import com.kylecorry.trail_sense.shared.views.compose.*</ID>
+    <ID>WildcardImport:SharedMapFiles.kt:import com.kylecorry.andromeda.geojson.*</ID>
+    <ID>WildcardImport:SharedOfflineMaps.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SharedOfflineMaps.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:SharedOfflineMaps.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:SharedOfflineMaps.kt:import com.kylecorry.trail_sense.shared.views.compose.*</ID>
+    <ID>WildcardImport:SharedPhotoMapScreen.kt:import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SharedPhotoMapScreen.kt:import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:SharedPhotoMapScreen.kt:import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:SharedPhotoMapScreen.kt:import com.kylecorry.trail_sense.tools.offline_maps.domain.photo_maps.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

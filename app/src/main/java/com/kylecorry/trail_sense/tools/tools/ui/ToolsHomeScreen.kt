@@ -15,6 +15,7 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.runtime.remember
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
@@ -42,6 +43,7 @@ fun ToolsHomeScreen(
     onController: (ToolSearchFocusable?) -> Unit
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appContext = context.applicationContext
     val navigator = LocalNavigator.current
     val pinnedTools = remember { PinnedToolManager(UserPreferences(appContext)) }
@@ -63,7 +65,7 @@ fun ToolsHomeScreen(
         keywordReader = getAppService(),
         onShowLongPressHint = {
             Alerts.oneTimeSnackbar(
-                AppHost.from(context), context.getString(R.string.tool_long_press_hint_toast),
+                AppHost.from(context), resources.getString(R.string.tool_long_press_hint_toast),
                 "tools_long_press_notice_shown", short = false
             )
         },

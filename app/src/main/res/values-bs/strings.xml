@@ -1428,7 +1428,8 @@
         <item quantity="few">Pronađena %d problema</item>
         <item quantity="other">Pronađeno %d problema</item>
     </plurals>
-    <plurals name="diagnostics_issues_found">
+    <!-- The diagnostics badge displays the count beside this label. -->
+    <plurals xmlns:tools="http://schemas.android.com/tools" name="diagnostics_issues_found" tools:ignore="ImpliedQuantity">
         <item quantity="one">Pronađen je problem</item>
         <item quantity="few">Pronađeni su problemi</item>
         <item quantity="other">Pronađeni su problemi</item>

@@ -469,7 +469,8 @@
         <item quantity="one">Գտնվել է %d խնդիր</item>
         <item quantity="other">Գտնվել է %d խնդիր</item>
     </plurals>
-    <plurals name="diagnostics_issues_found">
+    <!-- The diagnostics badge displays the count beside this label. -->
+    <plurals xmlns:tools="http://schemas.android.com/tools" name="diagnostics_issues_found" tools:ignore="ImpliedQuantity">
         <item quantity="one">Գտնվել է խնդիր</item>
         <item quantity="other">Գտնվել են խնդիրներ</item>
     </plurals>

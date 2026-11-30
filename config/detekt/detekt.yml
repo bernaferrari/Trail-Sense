@@ -2,6 +2,9 @@ config:
   validation: true
 
 style:
+  WildcardImport:
+    # Generated resources and icon accessors are extension properties on a shared receiver.
+    excludeImports: ['java.util.*', 'com.kylecorry.trail_sense.shared.generated.resources.*', 'com.kylecorry.trail_sense.shared.icons.trail.*']
   MagicNumber:
     active: false
   MaxLineLength:
@@ -19,6 +22,8 @@ complexity:
     ignoreOverridden: true
 
 naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
   PackageNaming:
     active: false
   

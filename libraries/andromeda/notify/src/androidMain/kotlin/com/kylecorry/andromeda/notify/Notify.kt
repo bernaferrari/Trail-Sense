@@ -5,6 +5,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.PendingIntent
 import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.media.AudioAttributes
 import android.media.AudioManager
@@ -12,11 +13,11 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.annotation.DrawableRes
-import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationChannelGroupCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.kylecorry.andromeda.core.system.Resources
@@ -31,7 +32,7 @@ public object Notify {
         return getNotificationManagerCompat(context).activeNotifications.any { it.id == notificationId }
     }
 
-    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
+    /** Posts the notification if the user has granted notification access. */
     public fun send(
         context: Context,
         notificationId: Int,
@@ -39,31 +40,40 @@ public object Notify {
         overrideSystemGrouping: Boolean = false,
         groupSummaryNotificationId: Int = notificationId
     ) {
-        val manager = getNotificationManagerCompat(context)
+        if (!canPostNotifications(context)) return
+        try {
+            val manager = getNotificationManagerCompat(context)
 
-        if (overrideSystemGrouping && Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
-            val summary = NotificationCompat
-                .Builder(context, notification)
-                .setGroupSummary(true)
-                .setSound(null)
-                .setVibrate(null)
-                .build()
-            manager.notify(groupSummaryNotificationId, summary)
+            if (overrideSystemGrouping && Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+                val summary = NotificationCompat
+                    .Builder(context, notification)
+                    .setGroupSummary(true)
+                    .setSound(null)
+                    .setVibrate(null)
+                    .build()
+                manager.notify(groupSummaryNotificationId, summary)
+            }
+
+            manager.notify(notificationId, notification)
+        } catch (denied: SecurityException) {
+            // Permission can be revoked between the check and the binder call.
+            if (canPostNotifications(context)) throw denied
         }
-
-        manager.notify(notificationId, notification)
     }
 
     /**
      * Sends a notification if the notification is already shown, otherwise it is a no-op
      */
-    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     public fun update(context: Context, notificationId: Int, notification: Notification) {
         if (!isActive(context, notificationId)) {
             return
         }
         send(context, notificationId, notification)
     }
+
+    private fun canPostNotifications(context: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     public fun cancel(context: Context, notificationId: Int) {
         getNotificationManagerCompat(context).cancel(notificationId)

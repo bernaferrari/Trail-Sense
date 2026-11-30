@@ -382,6 +382,7 @@ class CameraState(val context: Context) {
         return PixelCoordinate(surface.x, surface.y)
     }
 
+    @androidx.annotation.OptIn(androidx.camera.core.ExperimentalGetImage::class)
     private fun onCameraUpdate(): Boolean {
         if (!hasSetInitialZoom) {
             setZoomRatio(defaultZoomRatio)

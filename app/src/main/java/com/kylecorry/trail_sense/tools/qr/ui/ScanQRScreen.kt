@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -118,6 +119,7 @@ private const val MEDIA_MAX_HEIGHT = 500
 @Composable
 fun ScanQRToolScreen() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val navigator = LocalNavigator.current
     val effects = LocalScreenEffects.current
     val scope = rememberCoroutineScope()
@@ -152,13 +154,13 @@ fun ScanQRToolScreen() {
         }
     }
 
-    LaunchedEffect(viewModel) {
+    LaunchedEffect(viewModel, resources) {
         viewModel.events.collect { event ->
             when (event) {
                 is ScanQREvent.NoteSaved -> launch {
                     val view = effects.showSnackbar(
-                        context.getString(R.string.saved_to_note),
-                        context.getString(R.string.view)
+                        resources.getString(R.string.saved_to_note),
+                        resources.getString(R.string.view)
                     )
                     if (view) {
                         navigator.navigate(Route.NoteEditor(editNoteId = event.noteId))
@@ -167,8 +169,8 @@ fun ScanQRToolScreen() {
 
                 is ScanQREvent.BeaconCreated -> launch {
                     val view = effects.showSnackbar(
-                        context.getString(R.string.beacon_created),
-                        context.getString(R.string.view)
+                        resources.getString(R.string.beacon_created),
+                        resources.getString(R.string.view)
                     )
                     if (view) {
                         navigator.navigate(Route.BeaconDetails(beaconId = event.beaconId))
@@ -177,8 +179,8 @@ fun ScanQRToolScreen() {
 
                 is ScanQREvent.ResultDeleted -> launch {
                     val undo = effects.showSnackbar(
-                        context.getString(R.string.result_deleted),
-                        context.getString(R.string.undo)
+                        resources.getString(R.string.result_deleted),
+                        resources.getString(R.string.undo)
                     )
                     if (undo) {
                         viewModel.restoreResult(event.text, event.index)
@@ -187,7 +189,7 @@ fun ScanQRToolScreen() {
 
                 ScanQREvent.NoQrCodeDetected -> Alerts.snackbar(
                     context,
-                    context.getString(R.string.no_qr_code_detected)
+                    resources.getString(R.string.no_qr_code_detected)
                 )
             }
         }
@@ -200,7 +202,7 @@ fun ScanQRToolScreen() {
         isCameraDenied = viewModel.isCameraDenied,
         onOpenAppSettings = { context.startActivity(Intents.appSettings(context)) },
         onCopy = { text ->
-            Clipboard.copy(context, text, context.getString(R.string.copied_to_clipboard_toast))
+            Clipboard.copy(context, text, resources.getString(R.string.copied_to_clipboard_toast))
         },
         onCreateNote = viewModel::createNote,
         onOpenMap = { text -> Intents.openChooser(context, Intents.url(text), text) },

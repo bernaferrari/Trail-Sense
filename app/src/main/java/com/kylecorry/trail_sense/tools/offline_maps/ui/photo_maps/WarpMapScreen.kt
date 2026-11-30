@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -65,6 +66,7 @@ internal fun WarpMapToolScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val viewModel = viewModel(key = viewModelKey) {
         WarpMapViewModel(getAppService(), FileSubsystem.getInstance(context.applicationContext), mapId)
     }
@@ -78,7 +80,7 @@ internal fun WarpMapToolScreen(
     // Saving can take a moment (the image is warped), so it shows the app's loading dialog meanwhile
     DisposableEffect(viewModel.isSaving) {
         val loading = if (viewModel.isSaving) {
-            Alerts.loading(context, context.getString(R.string.saving))
+            Alerts.loading(context, resources.getString(R.string.saving))
         } else {
             null
         }
@@ -100,8 +102,8 @@ internal fun WarpMapToolScreen(
         onInstructionsClick = {
             Alerts.dialog(
                 context,
-                context.getString(R.string.map_perspective_instructions),
-                context.getString(R.string.crop_map_instructions_long),
+                resources.getString(R.string.map_perspective_instructions),
+                resources.getString(R.string.crop_map_instructions_long),
                 cancelText = null
             )
         },

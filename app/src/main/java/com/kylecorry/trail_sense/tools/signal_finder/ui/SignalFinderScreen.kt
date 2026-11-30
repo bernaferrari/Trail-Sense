@@ -84,6 +84,8 @@ import com.kylecorry.trail_sense.main.MainActivity
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import com.kylecorry.andromeda.core.cache.DependencyRegistry
 import com.kylecorry.trail_sense.shared.text.markdown.MarkdownService
 import com.kylecorry.andromeda.signal.CellSignal
@@ -123,6 +125,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun SignalFinderToolScreen() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appContext = context.applicationContext
     val appNavigator = LocalNavigator.current
     // The location permission banner belongs to the activity.
@@ -130,8 +133,8 @@ fun SignalFinderToolScreen() {
     val viewModel = viewModel { SignalFinderViewModel(getAppService<SensorService>()) }
     val formatter = remember(appContext) { FormatService.getInstance(appContext) }
     val prefs = remember(appContext) { UserPreferences(appContext) }
-    val disclaimer = remember(context) {
-        DependencyRegistry.get<MarkdownService>().toMarkdown(context.getString(R.string.cell_tower_disclaimer))
+    val disclaimer = remember(LocalConfiguration.current) {
+        DependencyRegistry.get<MarkdownService>().toMarkdown(resources.getString(R.string.cell_tower_disclaimer))
     }
 
     LifecycleResumeEffect(viewModel) {
@@ -151,9 +154,9 @@ fun SignalFinderToolScreen() {
         banner.report(
             UserError(
                 ErrorBannerReason.LocationPermissionDenied,
-                context.getString(R.string.location_required_for_cell_signals),
+                resources.getString(R.string.location_required_for_cell_signals),
                 TrailIcons.SignalCellularOutline,
-                context.getString(R.string.settings)
+                resources.getString(R.string.settings)
             ) {
                 banner.dismiss(ErrorBannerReason.LocationPermissionDenied)
                 context.startActivity(Intents.appSettings(context))
@@ -174,7 +177,7 @@ fun SignalFinderToolScreen() {
         formatter = formatter,
         prefs = prefs,
         onNavigateToTower = { tower ->
-            Navigator.getInstance(context).navigateTo(tower.coordinate, context.getString(R.string.cell_tower))
+            Navigator.getInstance(context).navigateTo(tower.coordinate, resources.getString(R.string.cell_tower))
             appNavigator.navigate(Route.Navigation())
         },
         onCreateBeacon = { tower ->

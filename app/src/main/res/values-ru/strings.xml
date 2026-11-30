@@ -1802,7 +1802,8 @@
         <item quantity="many">Найдено %d проблем</item>
         <item quantity="other">Найдено %d проблемы</item>
     </plurals>
-    <plurals name="diagnostics_issues_found">
+    <!-- The diagnostics badge displays the count beside this label. -->
+    <plurals xmlns:tools="http://schemas.android.com/tools" name="diagnostics_issues_found" tools:ignore="ImpliedQuantity">
         <item quantity="one">Найдена проблема</item>
         <item quantity="few">Найдены проблемы</item>
         <item quantity="many">Найдены проблемы</item>

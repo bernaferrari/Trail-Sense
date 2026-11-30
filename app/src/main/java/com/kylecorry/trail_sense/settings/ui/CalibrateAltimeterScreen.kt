@@ -10,6 +10,7 @@ import com.kylecorry.andromeda.core.sensors.read
 import com.kylecorry.trail_sense.shared.preferences.onChange
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,6 +20,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -67,6 +69,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlin.time.Duration
 import com.kylecorry.trail_sense.shared.dialogs.dialog
@@ -78,6 +81,7 @@ import com.kylecorry.trail_sense.shared.dialogs.withProgress
 @Composable
 fun CalibrateAltimeterToolScreen() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appContext = context.applicationContext
     val effects = LocalScreenEffects.current
     val scope = rememberCoroutineScope()
@@ -104,10 +108,10 @@ fun CalibrateAltimeterToolScreen() {
         }
     }
 
-    LaunchedEffect(viewModel) {
+    LaunchedEffect(viewModel, resources) {
         viewModel.messages.collect {
             effects.showMessage(
-                context.getString(
+                resources.getString(
                     when (it) {
                         AltimeterMessage.Done -> R.string.done
                         AltimeterMessage.OverrideUpdated -> R.string.elevation_override_updated_toast
@@ -180,7 +184,7 @@ fun CalibrateAltimeterToolScreen() {
                             CustomUiUtils.pickElevation(
                                 context,
                                 viewModel.altitudeOverride,
-                                context.getString(R.string.pref_elevation_override_title)
+                                resources.getString(R.string.pref_elevation_override_title)
                             ) { elevation, _ ->
                                 if (elevation != null) {
                                     viewModel.changeAltitudeOverride(elevation)
@@ -205,12 +209,12 @@ fun CalibrateAltimeterToolScreen() {
                             onClick = {
                                 Pickers.number(
                                     context,
-                                    context.getString(R.string.pref_elevation_override_sea_level_dialog_title),
-                                    context.getString(R.string.pref_elevation_override_sea_level_dialog_msg),
+                                    resources.getString(R.string.pref_elevation_override_sea_level_dialog_title),
+                                    resources.getString(R.string.pref_elevation_override_sea_level_dialog_msg),
                                     viewModel.seaLevelPressureOverride,
                                     allowDecimals = true,
                                     allowNegative = false,
-                                    hint = context.getString(R.string.pressure)
+                                    hint = resources.getString(R.string.pressure)
                                 ) {
                                     if (it != null) {
                                         viewModel.setOverrideFromBarometer(it.toFloat())
@@ -263,7 +267,7 @@ fun CalibrateAltimeterToolScreen() {
                             val samples = (1..8).toList()
                             Pickers.item(
                                 context,
-                                context.getString(R.string.samples),
+                                resources.getString(R.string.samples),
                                 samples.map { it.toString() },
                                 samples.indexOf(viewModel.samples).coerceAtLeast(0)
                             ) {
@@ -352,8 +356,10 @@ private suspend fun loadDEM(context: Context, viewModel: CalibrateAltimeterViewM
                 viewModel.onDemLoaded()
             }
         }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
     } catch (e: Exception) {
-        e.printStackTrace()
+        Log.w("Altimeter", "Could not import the elevation model", e)
         onMain {
             viewModel.onDemLoadFailed()
         }

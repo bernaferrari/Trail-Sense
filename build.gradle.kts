@@ -12,3 +12,21 @@ plugins {
 tasks.named<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+val orionRules = libs.orion
+subprojects {
+    plugins.withId("dev.detekt") {
+        extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
+            buildUponDefaultConfig.set(true)
+            config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+            baseline.set(layout.projectDirectory.file("detekt-baseline.xml"))
+            source.setFrom(fileTree("src") {
+                include("main/java/**/*.kt", "main/kotlin/**/*.kt", "*Main/kotlin/**/*.kt")
+            })
+        }
+        dependencies.add("detektPlugins", orionRules)
+        tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+            jvmTarget = JavaVersion.VERSION_17.toString()
+        }
+    }
+}

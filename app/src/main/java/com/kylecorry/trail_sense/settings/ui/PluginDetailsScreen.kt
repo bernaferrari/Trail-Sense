@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -59,6 +60,7 @@ internal fun PluginDetailsScreen(
     onNavigateUp: () -> Unit
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var reloadKey by remember { mutableIntStateOf(0) }
     var details by remember { mutableStateOf<PluginDetails?>(null) }
@@ -196,7 +198,7 @@ internal fun PluginDetailsScreen(
                             scope.launch {
                                 pluginSubsystem.reloadRegistration(packageId)
                                 reloadKey += 1
-                                Alerts.snackbar(context, context.getString(R.string.done))
+                                Alerts.snackbar(context, resources.getString(R.string.done))
                             }
                         },
                         position = position
@@ -212,8 +214,8 @@ internal fun PluginDetailsScreen(
                             val currentPlugin = plugin ?: return@TrailSenseListItem
                             Alerts.dialog(
                                 context,
-                                context.getString(R.string.plugin_disconnect_title),
-                                context.getString(R.string.plugin_disconnect_message, currentPlugin.name)
+                                resources.getString(R.string.plugin_disconnect_title),
+                                resources.getString(R.string.plugin_disconnect_message, currentPlugin.name)
                             ) { cancelled ->
                                 if (!cancelled) {
                                     scope.launch {

@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -117,6 +118,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun CloudToolScreen(route: Route.Clouds) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appContext = context.applicationContext
     val navigator = LocalNavigator.current
     val effects = LocalScreenEffects.current
@@ -187,7 +189,7 @@ fun CloudToolScreen(route: Route.Clouds) {
             scope.launch {
                 val cancelled = CoroutineAlerts.dialog(
                     context,
-                    context.getString(R.string.delete),
+                    resources.getString(R.string.delete),
                     cloudDetailsService.getCloudName(reading.value.genus)
                 )
                 if (!cancelled) {
