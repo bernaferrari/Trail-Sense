@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -29,9 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.text.TextAutoSize
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
-import kotlin.math.min
 import kotlin.math.sqrt
 
 private fun DrawScope.drawBoilWater(fraction: Float, water: Color, bounds: Rect) {
@@ -68,14 +66,18 @@ private fun DrawScope.drawBoilWater(fraction: Float, water: Color, bounds: Rect)
     }
 }
 
-private fun DrawScope.drawBoilRim(fraction: Float?, accent: Color, track: Color, bounds: Rect) {
-    val rimWidth = 2.5.dp.toPx()
-    val rimRadius = bounds.width / 2f - rimWidth / 2f - 1.dp.toPx()
+private fun DrawScope.drawBoilRim(
+    fraction: Float?,
+    accent: Color,
+    track: Color,
+    bounds: Rect,
+    rimWidth: Float
+) {
+    val rimRadius = bounds.width / 2f
     val rimCenter = bounds.center
     val rimStyle = Stroke(width = rimWidth)
     drawCircle(track, rimRadius, rimCenter, style = rimStyle)
     if (fraction != null && fraction > 0f) {
-        val arcBounds = Rect(rimCenter, rimRadius)
         if (fraction >= 1f) {
             drawCircle(accent, rimRadius, rimCenter, style = rimStyle)
         } else {
@@ -84,8 +86,8 @@ private fun DrawScope.drawBoilRim(fraction: Float?, accent: Color, track: Color,
                 startAngle = -90f,
                 sweepAngle = 360f * fraction,
                 useCenter = false,
-                topLeft = Offset(arcBounds.left, arcBounds.top),
-                size = Size(arcBounds.width, arcBounds.height),
+                topLeft = bounds.topLeft,
+                size = bounds.size,
                 style = rimStyle
             )
         }
@@ -112,10 +114,7 @@ private fun DrawScope.drawBoilGraduations(accent: Color, bounds: Rect) {
     }
 }
 
-/**
- * Draws one quiet circular boil gauge. The liquid fills to the dial edge, while the narrow arc is a separate
- * remaining-time rim just inside it. A null fraction is intentionally neutral for legacy timers.
- */
+/** A null fraction leaves the dial neutral when an older timer has no recorded duration. */
 internal fun DrawScope.drawBoilGauge(
     fraction: Float?,
     face: Color,
@@ -123,20 +122,24 @@ internal fun DrawScope.drawBoilGauge(
     accent: Color,
     track: Color
 ) {
-    val diameter = min(size.width, size.height)
-    val left = (size.width - diameter) / 2f
-    val top = (size.height - diameter) / 2f
-    val bounds = Rect(left, top, left + diameter, top + diameter)
-    val clip = Path().apply { addOval(bounds) }
+    val diameter = size.minDimension
+    if (diameter <= 0f) return
+    val radius = diameter / 2f
+    val rimWidth = minOf(2.5.dp.toPx(), radius)
+    // End the liquid under the stroke so its antialiased edge cannot leave a gap or a coloured fringe.
+    val rimBounds = Rect(center, radius - rimWidth / 2f)
+    val progress = fraction?.coerceIn(0f, 1f)
 
-    drawCircle(face, diameter / 2f, bounds.center)
-    clipPath(clip) {
-        fraction?.coerceIn(0f, 1f)?.let { drawBoilWater(it, water, bounds) }
+    drawCircle(face, rimBounds.width / 2f, center)
+    if (progress != null && progress > 0f) {
+        clipPath(Path().apply { addOval(rimBounds) }) {
+            drawBoilWater(progress, water, rimBounds)
+        }
     }
-    drawBoilRim(fraction?.coerceIn(0f, 1f), accent, track, bounds)
     if (diameter >= 120.dp.toPx()) {
-        drawBoilGraduations(accent, bounds)
+        drawBoilGraduations(accent, rimBounds)
     }
+    drawBoilRim(progress, accent, track, rimBounds, rimWidth)
 }
 
 @Composable
@@ -167,7 +170,7 @@ internal fun BoilGauge(
                 drawBoilGauge(
                     fraction = fraction,
                     face = scheme.surfaceContainerLow,
-                    water = scheme.primaryContainer,
+                    water = scheme.primary.copy(alpha = 0.18f),
                     accent = scheme.primary,
                     track = scheme.outlineVariant
                 )

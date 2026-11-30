@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.unit.Density
@@ -17,7 +18,8 @@ import kotlin.test.assertTrue
 
 class BoilGaugeTest {
     private val face = Color(0xFFFF0000)
-    private val water = Color(0xFF0000FF)
+    private val water = Color.Blue.copy(alpha = 0.18f)
+    private val filled = water.compositeOver(face)
     private val accent = Color(0xFF00FF00)
     private val track = Color(0xFFFFFF00)
 
@@ -30,8 +32,10 @@ class BoilGaugeTest {
     fun fullGaugeFillsWaterToTheRim() {
         val image = render(1f)
 
-        assertColor(water, image.at(10, 80))
-        assertColor(water, image.at(80, 10))
+        assertColor(filled, image.at(10, 80))
+        assertColor(filled, image.at(80, 10))
+        assertColor(accent, image.at(0, 80))
+        assertColor(accent, image.at(159, 80))
         assertEquals(0f, image.at(2, 2).alpha)
     }
 
@@ -40,14 +44,23 @@ class BoilGaugeTest {
         val image = render(0.5f)
 
         assertColor(face, image.at(20, 60))
-        assertColor(water, image.at(20, 100))
+        assertColor(filled, image.at(20, 100))
+    }
+
+    @Test
+    fun partialGaugeKeepsSubmergedRimsOpaque() {
+        val image = render(0.6f)
+
+        assertColor(track, image.at(0, 80))
+        assertColor(accent, image.at(159, 80))
+        assertColor(filled, image.at(4, 80))
     }
 
     @Test
     fun lowGaugeOnlyHasWaterAtTheBottom() {
         val image = render(0.1f)
 
-        assertColor(water, image.at(80, 145))
+        assertColor(filled, image.at(80, 145))
         assertColor(face, image.at(80, 130))
     }
 
