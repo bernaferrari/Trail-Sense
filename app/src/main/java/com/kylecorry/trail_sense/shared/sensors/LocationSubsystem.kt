@@ -77,7 +77,7 @@ class LocationSubsystem private constructor(private val context: Context) : ILoc
         )
         prefs.onEachChange { key ->
             if (locationChangedPrefs.contains(key)) {
-                ToolBroadcasts.broadcast(SensorsToolRegistration.BROADCAST_LOCATION_CHANGED)
+                ToolBroadcasts.broadcast(ILocationSubsystem.BROADCAST_LOCATION_CHANGED)
             }
             if (elevationChangedPrefs.contains(key)) {
                 ToolBroadcasts.broadcast(SensorsToolRegistration.BROADCAST_ELEVATION_CHANGED)

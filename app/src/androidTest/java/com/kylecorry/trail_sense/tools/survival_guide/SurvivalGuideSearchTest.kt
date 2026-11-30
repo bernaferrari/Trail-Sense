@@ -1,13 +1,13 @@
 package com.kylecorry.trail_sense.tools.survival_guide
 
-import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.SurvivalGuideSearch
+import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.survivalGuideSearch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class SurvivalGuideSearchTest {
 
-    private val survivalGuideSearch = SurvivalGuideSearch()
+    private val searchService = survivalGuideSearch()
 
     @Test
     fun canSearch() {
@@ -54,7 +54,7 @@ class SurvivalGuideSearchTest {
         expectedSection: String? = null,
         expectedSubsection: String? = null
     ) = runBlocking {
-        val result = survivalGuideSearch.search(query).firstOrNull()
+        val result = searchService.search(query).firstOrNull()
         if (expectedChapter == null) {
             assertEquals(result, null)
             return@runBlocking

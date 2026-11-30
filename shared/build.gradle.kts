@@ -101,6 +101,10 @@ kotlin {
         commonMain.dependencies {
             // Domain models and calculations the shared UI and navigation build on
             api(project(":core"))
+            api(project(":feature:guides"))
+            api(project(":feature:maps"))
+            implementation(project(":feature:navigation"))
+            api(project(":feature:weather"))
             api(libs.sol)
             // Navigation 3 keys and the app's back stack
             api(libs.androidx.navigation3.runtime)

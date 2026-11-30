@@ -14,6 +14,7 @@ import com.kylecorry.trail_sense.shared.io.UriPicker
 import com.kylecorry.trail_sense.shared.io.UriPickerError
 import com.kylecorry.trail_sense.shared.io.UriService
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
+import com.kylecorry.trail_sense.shared.sensors.ILocationSubsystem
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.GPS_WAIT_FOR_TIMEOUT
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.OPTIONAL_WAIT_FOR_TIMEOUT
@@ -58,7 +59,6 @@ import com.kylecorry.trail_sense.tools.paths.domain.PathGPXConverter
 import com.kylecorry.trail_sense.tools.paths.domain.PathPoint
 import com.kylecorry.trail_sense.tools.paths.infrastructure.alerts.BacktrackAlerter
 import com.kylecorry.trail_sense.tools.paths.infrastructure.persistence.PathService
-import com.kylecorry.trail_sense.tools.sensors.SensorsToolRegistration
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolIds
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -843,7 +843,7 @@ class ToolPathsTest : ToolTestBase(ToolIds.PATHS, Coordinate(42.03, -71.97)) {
         route.navigate(points[28])
         // The navigator saves the progress when the location changes
         UserPreferences(TestUtils.context).gps.locationOverride = location
-        ToolBroadcasts.broadcast(SensorsToolRegistration.BROADCAST_LOCATION_CHANGED)
+        ToolBroadcasts.broadcast(ILocationSubsystem.BROADCAST_LOCATION_CHANGED)
         waitFor { assertNotNull(PathNavigationStore().load()?.progress) }
 
         // A new navigator is what the app has after it is restarted

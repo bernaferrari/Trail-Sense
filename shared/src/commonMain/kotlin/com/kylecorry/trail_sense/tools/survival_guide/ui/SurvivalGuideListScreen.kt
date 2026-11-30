@@ -60,6 +60,8 @@ import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.GuideDetail
 import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.GuideLoader
 import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.SurvivalGuideSearch
 import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.SurvivalGuideSearchResult
+import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.guideLoader
+import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.survivalGuideSearch
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -278,8 +280,8 @@ fun SurvivalGuideListToolScreen(route: Route.SurvivalGuideList) {
     val viewModel = viewModel {
         SurvivalGuideListViewModel(
             searchQuery = route.searchQuery,
-            loader = GuideLoader(),
-            searchService = SurvivalGuideSearch()
+            loader = guideLoader(),
+            searchService = survivalGuideSearch()
         )
     }
     LaunchedEffect(Unit) {

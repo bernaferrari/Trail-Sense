@@ -1,13 +1,14 @@
 package com.kylecorry.trail_sense.tools.survival_guide.infrastructure
 
-import com.kylecorry.trail_sense.main.getAppService
-import com.kylecorry.trail_sense.shared.text.AppStrings
 
-class SurvivalGuideSearch {
+class SurvivalGuideSearch(
+    private val loader: GuideLoader,
+    language: String,
+    overviewTitle: String
+) {
 
-    private val loader = GuideLoader()
-    private val strategy = if (getAppService<AppStrings>().language.startsWith("en")) {
-        EnglishSurvivalGuideFuzzySearch(loader)
+    private val strategy = if (language.startsWith("en")) {
+        EnglishSurvivalGuideFuzzySearch(loader, overviewTitle)
     } else {
         MultilingualSurvivalGuideFuzzySearch(loader)
     }

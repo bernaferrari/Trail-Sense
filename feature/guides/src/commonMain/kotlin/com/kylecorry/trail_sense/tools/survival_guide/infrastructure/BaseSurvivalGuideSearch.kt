@@ -13,7 +13,7 @@ abstract class BaseSurvivalGuideSearch(private val loader: GuideLoader) :
         section: GuideSection
     ): Float
 
-    private fun searchChapter(
+    internal fun searchChapter(
         query: String,
         guide: GuideDetails
     ): List<SurvivalGuideSearchResult> {
@@ -23,8 +23,8 @@ abstract class BaseSurvivalGuideSearch(private val loader: GuideLoader) :
 
         for ((index, section) in sections.withIndex()) {
             val subsectionScores =
-                section.subsections.filter { it.keywords.any() }.mapIndexed { i, subsection ->
-                    Triple(i, subsection, getSectionScore(query, subsection))
+                section.subsections.mapIndexedNotNull { i, subsection ->
+                    if (subsection.keywords.isEmpty()) null else Triple(i, subsection, getSectionScore(query, subsection))
                 }.sortedByDescending { it.third }
 
             val bestSubsections =

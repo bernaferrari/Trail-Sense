@@ -8,11 +8,11 @@ import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.AndroidMapLa
 import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.MapLayerPreference
 import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.MapLayerPreferenceType
 import com.kylecorry.trail_sense.shared.navigation.Route
+import com.kylecorry.trail_sense.shared.sensors.ILocationSubsystem
 import com.kylecorry.trail_sense.shared.text.RawTexts
 import com.kylecorry.trail_sense.tools.navigation.infrastructure.Navigator
 import com.kylecorry.trail_sense.tools.navigation.map_layers.NavigationGeoJsonSource
 import com.kylecorry.trail_sense.tools.paths.ui.PathBackgroundColor
-import com.kylecorry.trail_sense.tools.sensors.SensorsToolRegistration
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tool
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolBroadcast
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCategory
@@ -63,7 +63,7 @@ object NavigationToolRegistration : ToolRegistration {
                     ),
                     geoJsonSource = ::NavigationGeoJsonSource,
                     refreshBroadcasts = listOf(
-                        SensorsToolRegistration.BROADCAST_LOCATION_CHANGED,
+                        ILocationSubsystem.BROADCAST_LOCATION_CHANGED,
                         BROADCAST_DESTINATION_CHANGED
                     )
                 )

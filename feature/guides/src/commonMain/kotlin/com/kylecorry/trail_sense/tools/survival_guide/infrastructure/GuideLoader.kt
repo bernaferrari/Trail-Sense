@@ -2,11 +2,9 @@ package com.kylecorry.trail_sense.tools.survival_guide.infrastructure
 
 import com.kylecorry.luna.concurrency.ParallelCoroutineRunner
 import com.kylecorry.luna.concurrency.onIO
-import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.text.RawTextReader
 import com.kylecorry.trail_sense.shared.text.TextUtils
 import com.kylecorry.trail_sense.tools.survival_guide.domain.Chapter
-import com.kylecorry.trail_sense.tools.survival_guide.domain.Chapters
 
 data class GuideSection(
     val level: Int?,
@@ -20,15 +18,18 @@ data class GuideSection(
 
 data class GuideDetails(val chapter: Chapter, val sections: List<GuideSection>)
 
-class GuideLoader {
+class GuideLoader(
+    private val chapters: () -> List<Chapter>,
+    private val texts: RawTextReader
+) {
 
     suspend fun load(includeContent: Boolean = true): List<GuideDetails> = onIO {
         val runner = ParallelCoroutineRunner()
-        runner.map(Chapters.getChapters()) { load(it, includeContent) }
+        runner.map(chapters()) { load(it, includeContent) }
     }
 
     suspend fun load(chapter: Chapter, includeContent: Boolean = true): GuideDetails = onIO {
-        val text = getAppService<RawTextReader>().read(chapter.resource)
+        val text = texts.read(chapter.resource)
         val sections = TextUtils.groupSections(TextUtils.getSections(text), null)
 
         var guideSections = sections.map {

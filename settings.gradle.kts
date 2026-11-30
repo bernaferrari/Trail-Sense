@@ -33,6 +33,7 @@ dependencyResolutionManagement {
 include(":app")
 include(":shared")
 include(":core")
+include(":feature:navigation", ":feature:weather", ":feature:maps", ":feature:guides")
 rootProject.name = "trail-sense"
 
 // Build the shared libraries from this repository so every target uses the same revisions.

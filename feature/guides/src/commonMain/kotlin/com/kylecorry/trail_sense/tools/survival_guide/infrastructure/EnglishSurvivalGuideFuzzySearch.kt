@@ -1,12 +1,12 @@
 package com.kylecorry.trail_sense.tools.survival_guide.infrastructure
 
-import com.kylecorry.trail_sense.main.getAppService
-import com.kylecorry.trail_sense.shared.generated.resources.*
-import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.text.search.EnglishFuzzySearchStrategy
 import com.kylecorry.trail_sense.shared.text.search.SearchItem
 
-class EnglishSurvivalGuideFuzzySearch(loader: GuideLoader) :
+class EnglishSurvivalGuideFuzzySearch(
+    loader: GuideLoader,
+    private val overviewTitle: String
+) :
     BaseSurvivalGuideSearch(loader) {
 
     private val additionalContractions = mapOf(
@@ -312,7 +312,7 @@ class EnglishSurvivalGuideFuzzySearch(loader: GuideLoader) :
 
         val item = SearchItem(
             "${section.chapter.title} ${section.title}",
-            section.title ?: getAppService<AppStrings>().get(Res.string.overview),
+            section.title ?: overviewTitle,
             section.keywords,
             parent = SearchItem(section.chapter.title, section.chapter.title),
             scoreMultiplier = scoreMultiplier

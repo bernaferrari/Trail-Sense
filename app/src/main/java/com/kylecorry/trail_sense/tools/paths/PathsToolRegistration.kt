@@ -9,6 +9,7 @@ import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.AndroidMapLa
 import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.MapLayerPreference
 import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.MapLayerPreferenceType
 import com.kylecorry.trail_sense.shared.navigation.Route
+import com.kylecorry.trail_sense.shared.sensors.ILocationSubsystem
 import com.kylecorry.trail_sense.shared.text.RawTexts
 import com.kylecorry.trail_sense.tools.paths.actions.PauseBacktrackAction
 import com.kylecorry.trail_sense.tools.paths.actions.ResumeBacktrackAction
@@ -20,7 +21,6 @@ import com.kylecorry.trail_sense.tools.paths.services.BacktrackToolService
 import com.kylecorry.trail_sense.tools.paths.ui.PathBackgroundColor
 import com.kylecorry.trail_sense.tools.paths.widgets.AppWidgetBacktrack
 import com.kylecorry.trail_sense.tools.paths.widgets.BacktrackToolWidgetView
-import com.kylecorry.trail_sense.tools.sensors.SensorsToolRegistration
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tool
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolAction
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolBroadcast
@@ -156,7 +156,7 @@ object PathsToolRegistration : ToolRegistration {
                     ),
                     geoJsonSource = ::PathGeoJsonSource,
                     refreshBroadcasts = listOf(
-                        SensorsToolRegistration.BROADCAST_LOCATION_CHANGED,
+                        ILocationSubsystem.BROADCAST_LOCATION_CHANGED,
                         BROADCAST_PATHS_CHANGED
                     )
                 )

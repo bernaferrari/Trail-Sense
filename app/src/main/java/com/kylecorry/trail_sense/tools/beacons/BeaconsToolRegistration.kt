@@ -12,6 +12,7 @@ import com.kylecorry.trail_sense.shared.icons.trail.*
 import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.AndroidMapLayerDefinition
 import com.kylecorry.trail_sense.shared.navigation.Route
 import com.kylecorry.trail_sense.shared.navigation.toRouteLocation
+import com.kylecorry.trail_sense.shared.sensors.ILocationSubsystem
 import com.kylecorry.trail_sense.shared.text.RawTexts
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.persistence.IBeaconService
 import com.kylecorry.trail_sense.tools.beacons.map_layers.BeaconGeoJsonSource
@@ -19,7 +20,6 @@ import com.kylecorry.trail_sense.tools.beacons.quickactions.QuickActionPlaceBeac
 import com.kylecorry.trail_sense.tools.beacons.widgets.AppWidgetNearbyBeacons
 import com.kylecorry.trail_sense.tools.beacons.widgets.NearbyBeaconsToolWidgetView
 import com.kylecorry.trail_sense.tools.navigation.NavigationToolRegistration
-import com.kylecorry.trail_sense.tools.sensors.SensorsToolRegistration
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tool
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolBroadcast
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCategory
@@ -94,7 +94,7 @@ object BeaconsToolRegistration : ToolRegistration {
                     AppWidgetNearbyBeacons::class.java,
                     updateBroadcasts = listOf(
                         BROADCAST_BEACONS_CHANGED,
-                        SensorsToolRegistration.BROADCAST_LOCATION_CHANGED
+                        ILocationSubsystem.BROADCAST_LOCATION_CHANGED
                     ),
                     usesLocation = true,
                     canPlaceInApp = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S

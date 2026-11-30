@@ -15,16 +15,6 @@ internal interface OfflineMapStorage {
     suspend fun delete(path: String)
 }
 
-internal interface OfflineMapBlob {
-    val size: Long
-    suspend fun read(offset: Long, length: Int): ByteArray
-
-    suspend fun readAll(limit: Int): ByteArray {
-        require(size in 1L..limit.toLong()) { "Map file exceeds the supported size" }
-        return read(0, size.toInt())
-    }
-}
-
 /** Shared bounded file reader. The picker owns security-scoped copy on Apple platforms. */
 internal class DiskOfflineMapStorage(
     private val files: FileStorage,

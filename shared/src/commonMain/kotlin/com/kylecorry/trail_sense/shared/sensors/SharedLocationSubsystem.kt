@@ -71,7 +71,7 @@ class SharedLocationSubsystem(
         )
         preferences.onEachChange { key ->
             if (key in locationChangedPrefs) {
-                ToolBroadcasts.broadcast(BROADCAST_LOCATION_CHANGED)
+                ToolBroadcasts.broadcast(ILocationSubsystem.BROADCAST_LOCATION_CHANGED)
             }
             if (key in elevationChangedPrefs) {
                 ToolBroadcasts.broadcast(BROADCAST_ELEVATION_CHANGED)
@@ -96,7 +96,6 @@ class SharedLocationSubsystem(
 
     companion object {
         private val STALE_LOCATION_AGE = 2.minutes
-        const val BROADCAST_LOCATION_CHANGED = "sensors-broadcast-location-changed"
         const val BROADCAST_ELEVATION_CHANGED = "sensors-broadcast-elevation-changed"
     }
 }

@@ -144,6 +144,9 @@ dependencies {
     implementation(project(":shared"))
     implementation(libs.atomicfu)
     implementation(project(":core"))
+    implementation(project(":feature:weather"))
+    implementation(project(":feature:maps"))
+    implementation(project(":feature:guides"))
 
     // Kotlin
     implementation(libs.kotlinx.coroutines.android)

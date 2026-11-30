@@ -19,6 +19,7 @@ import com.kylecorry.trail_sense.shared.data.SharedPixelDecoders
 import com.kylecorry.trail_sense.shared.time.length
 import com.kylecorry.trail_sense.tools.climate.infrastructure.temperatures.ITemperatureRepo
 import com.kylecorry.trail_sense.tools.climate.infrastructure.temperatures.calculators.DailyTemperatureCalculator
+import com.kylecorry.trail_sense.tools.weather.infrastructure.subsystem.WeatherClimateSource
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.Month
 import kotlinx.datetime.number
@@ -27,7 +28,7 @@ import kotlin.math.min
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
-class SharedClimateRepo : ITemperatureRepo {
+class SharedClimateRepo : WeatherClimateSource {
 
     private val tempCache = MemoryLRUCache<PixelCoordinate, Map<Month, Range<Temperature>>>(size = 5)
     private val precipCache = MemoryLRUCache<PixelCoordinate, Map<Month, Distance>>(size = 5)
@@ -80,7 +81,7 @@ class SharedClimateRepo : ITemperatureRepo {
     private val highInterpolator = MonthlyValueInterpolator()
     private val lowInterpolator = MonthlyValueInterpolator()
 
-    suspend fun getMonthlyPrecipitation(location: Coordinate): Map<Month, Distance> = onIO {
+    override suspend fun getMonthlyPrecipitation(location: Coordinate): Map<Month, Distance> = onIO {
         val pixel = precipSources[Month.JANUARY]!!.getPixel(location)
         precipCache.getOrPut(pixel) {
             Month.entries.associateWith { month ->

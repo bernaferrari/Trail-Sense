@@ -14,7 +14,6 @@ import com.kylecorry.trail_sense.shared.dem.ElevationModel
 import com.kylecorry.trail_sense.shared.events.ToolBroadcasts
 import com.kylecorry.trail_sense.shared.preferences.onEachChange
 import com.kylecorry.trail_sense.shared.sensors.ILocationSubsystem
-import com.kylecorry.trail_sense.shared.sensors.SharedLocationSubsystem
 import com.kylecorry.trail_sense.tools.beacons.domain.Beacon
 import com.kylecorry.trail_sense.tools.beacons.domain.BeaconOwner
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.persistence.IBeaconService
@@ -361,7 +360,7 @@ private class SharedPathNavigator(
                 buildJob = startBuild()
             }
         }
-        ToolBroadcasts.subscribe(SharedLocationSubsystem.BROADCAST_LOCATION_CHANGED) {
+        ToolBroadcasts.subscribe(ILocationSubsystem.BROADCAST_LOCATION_CHANGED) {
             destinationState.value?.let { destination ->
                 tryOrLog {
                     val location = locationSubsystem.location

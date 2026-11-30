@@ -19,4 +19,8 @@ interface ILocationSubsystem {
      * Reads the location again instead of using the cached one.
      */
     suspend fun updateLocation()
+
+    companion object {
+        const val BROADCAST_LOCATION_CHANGED = "sensors-broadcast-location-changed"
+    }
 }

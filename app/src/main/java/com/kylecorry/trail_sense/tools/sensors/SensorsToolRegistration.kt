@@ -59,7 +59,7 @@ object SensorsToolRegistration : ToolRegistration {
                     ToolSummarySize.Half,
                     LocationWidgetView(),
                     AppWidgetLocation::class.java,
-                    updateBroadcasts = listOf(BROADCAST_LOCATION_CHANGED),
+                    updateBroadcasts = listOf(ILocationSubsystem.BROADCAST_LOCATION_CHANGED),
                     usesLocation = true
                 ),
                 ToolWidget(
@@ -74,7 +74,7 @@ object SensorsToolRegistration : ToolRegistration {
             ),
             broadcasts = listOf(
                 ToolBroadcast(
-                    BROADCAST_LOCATION_CHANGED,
+                    ILocationSubsystem.BROADCAST_LOCATION_CHANGED,
                     "Location changed"
                 ),
                 ToolBroadcast(
@@ -85,7 +85,6 @@ object SensorsToolRegistration : ToolRegistration {
         )
     }
 
-    const val BROADCAST_LOCATION_CHANGED = "sensors-broadcast-location-changed"
     const val BROADCAST_ELEVATION_CHANGED = "sensors-broadcast-elevation-changed"
 
     const val WIDGET_LOCATION = "sensors-widget-location"

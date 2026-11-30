@@ -19,7 +19,7 @@ import kotlin.math.tan
  * Reads Mapsforge v3–5 tiles according to the published binary format. The picker and storage never
  * materialize a whole regional map in memory. The existing Compose GeoJSON layers draw the features.
  */
-internal class MapsforgeReader private constructor(
+class MapsforgeReader private constructor(
     private val blob: OfflineMapBlob,
     val bounds: CoordinateBounds,
     private val debug: Boolean,

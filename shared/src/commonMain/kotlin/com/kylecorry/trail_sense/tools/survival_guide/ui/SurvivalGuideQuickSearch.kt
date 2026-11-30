@@ -38,6 +38,7 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSearchBar
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
 import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.SurvivalGuideSearch
 import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.SurvivalGuideSearchResult
+import com.kylecorry.trail_sense.tools.survival_guide.infrastructure.survivalGuideSearch
 import kotlinx.coroutines.delay
 
 /**
@@ -73,7 +74,7 @@ private fun SurvivalGuideQuickSearchSheet(
     onOpenList: (String) -> Unit,
     onOpenResult: (SurvivalGuideSearchResult) -> Unit
 ) {
-    val search = remember { SurvivalGuideSearch() }
+    val search = remember { survivalGuideSearch() }
     var query by remember { mutableStateOf("") }
     var summary by remember { mutableStateOf("") }
     var firstResult by remember { mutableStateOf<SurvivalGuideSearchResult?>(null) }

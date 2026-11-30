@@ -25,7 +25,6 @@ import com.kylecorry.trail_sense.shared.preferences.onEachChange
 import com.kylecorry.trail_sense.shared.sensors.ILocationSubsystem
 import com.kylecorry.trail_sense.shared.sensors.SensorService
 import com.kylecorry.trail_sense.shared.time.today
-import com.kylecorry.trail_sense.tools.climate.infrastructure.SharedClimateRepo
 import com.kylecorry.trail_sense.tools.clouds.infrastructure.persistence.CloudRepo
 import com.kylecorry.trail_sense.tools.weather.WeatherBroadcasts
 import com.kylecorry.trail_sense.tools.weather.domain.CurrentWeather
@@ -63,7 +62,7 @@ import kotlin.time.Instant
 class SharedWeatherSubsystem(
     private val weatherRepo: IWeatherRepo,
     private val cloudRepo: CloudRepo,
-    private val climate: SharedClimateRepo,
+    private val climate: WeatherClimateSource,
     private val prefs: UserPreferences,
     private val sharedPrefs: Preferences,
     private val location: ILocationSubsystem,

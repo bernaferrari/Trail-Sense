@@ -17,6 +17,7 @@ import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.MapLayerPref
 import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.MapLayerPreferenceType
 import com.kylecorry.trail_sense.shared.map_layers.preferences.repo.MapLayerType
 import com.kylecorry.trail_sense.shared.navigation.Route
+import com.kylecorry.trail_sense.shared.sensors.ILocationSubsystem
 import com.kylecorry.trail_sense.shared.text.RawTexts
 import com.kylecorry.trail_sense.tools.map.map_layers.BaseMapTileSource
 import com.kylecorry.trail_sense.tools.map.map_layers.MyElevationLayer
@@ -27,7 +28,6 @@ import com.kylecorry.trail_sense.shared.FormatService
 import com.kylecorry.trail_sense.tools.map.widgets.AppWidgetMap
 import com.kylecorry.trail_sense.tools.map.widgets.MapToolWidgetView
 import com.kylecorry.trail_sense.tools.navigation.map_layers.CompassOverlayLayer
-import com.kylecorry.trail_sense.tools.sensors.SensorsToolRegistration
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tool
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolBroadcast
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCategory
@@ -256,7 +256,7 @@ object MapToolRegistration : ToolRegistration {
                     ),
                     geoJsonSource = ::MyLocationGeoJsonSource,
                     refreshInterval = MyLocationGeoJsonSource.STALE_CHECK_INTERVAL,
-                    refreshBroadcasts = listOf(SensorsToolRegistration.BROADCAST_LOCATION_CHANGED)
+                    refreshBroadcasts = listOf(ILocationSubsystem.BROADCAST_LOCATION_CHANGED)
                 ),
                 AndroidMapLayerDefinition(
                     ScaleBarLayer.LAYER_ID,

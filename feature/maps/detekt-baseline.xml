@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:MapsforgeReader.kt:MapsforgeReader$suspend fun read: List&lt;GeoJsonFeature&gt;</ID>
+    <ID>CyclomaticComplexMethod:MapsforgeReader.kt:MapsforgeReader.Companion$suspend fun open: MapsforgeReader</ID>
+    <ID>TooManyFunctions:GeoJsonExtensions.kt:com.kylecorry.trail_sense.shared.extensions.GeoJsonExtensions.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

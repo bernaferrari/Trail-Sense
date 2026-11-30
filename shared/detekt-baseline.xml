@@ -46,8 +46,6 @@
     <ID>CyclomaticComplexMethod:MainBottomNavigation.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun MainAdaptiveNavigation</ID>
     <ID>CyclomaticComplexMethod:MapGestures.kt:MapGestureState$suspend fun PointerInputScope.detectDrags</ID>
     <ID>CyclomaticComplexMethod:MapLayerBackgroundTask.kt:MapLayerBackgroundTask$fun scheduleUpdate</ID>
-    <ID>CyclomaticComplexMethod:MapsforgeReader.kt:MapsforgeReader$suspend fun read: List&lt;GeoJsonFeature&gt;</ID>
-    <ID>CyclomaticComplexMethod:MapsforgeReader.kt:MapsforgeReader.Companion$suspend fun open: MapsforgeReader</ID>
     <ID>CyclomaticComplexMethod:MetalDetectorScreen.kt:@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun MetalHero</ID>
     <ID>CyclomaticComplexMethod:NavigationSheetView.kt:NavigationSheetView$@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class) @Composable private fun SheetCard</ID>
     <ID>CyclomaticComplexMethod:PathOverviewToolScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun PathOverviewToolScreen</ID>
@@ -61,7 +59,7 @@
     <ID>CyclomaticComplexMethod:SharedCloudsScreen.kt:@Composable fun SharedCloudsScreen</ID>
     <ID>CyclomaticComplexMethod:SharedDestinationContent.kt:@Composable fun TrailSenseDestinationHost.SharedDestinationContent</ID>
     <ID>CyclomaticComplexMethod:SharedDestinationContent.kt:@Composable private fun SharedBeaconListScreen</ID>
-    <ID>CyclomaticComplexMethod:SharedDestinationContent.kt:@Composable private fun SharedNavigationScreen</ID>
+    <ID>CyclomaticComplexMethod:SharedNavigationScreen.kt:@Composable internal fun SharedNavigationScreen</ID>
     <ID>CyclomaticComplexMethod:SharedGeographicImageSource.kt:SharedGeographicImageSource$suspend fun read</ID>
     <ID>CyclomaticComplexMethod:SharedOfflineMaps.kt:@Composable internal fun SharedOfflineMap</ID>
     <ID>CyclomaticComplexMethod:SharedOfflineMaps.kt:@Composable internal fun SharedOfflineMapList</ID>
@@ -265,7 +263,7 @@
     <ID>LongMethod:SharedDestinationContent.kt:@Composable fun TrailSenseDestinationHost.SharedDestinationContent</ID>
     <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedBeaconListScreen</ID>
     <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedClinometerScreen</ID>
-    <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedNavigationScreen</ID>
+    <ID>LongMethod:SharedNavigationScreen.kt:@Composable internal fun SharedNavigationScreen</ID>
     <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedSettingsHubScreen</ID>
     <ID>LongMethod:SharedDestinationContent.kt:@Composable private fun SharedWhistleScreen</ID>
     <ID>LongMethod:SharedMirrorCameraScreen.kt:@Composable fun SharedMirrorCameraScreen</ID>
@@ -384,12 +382,10 @@
     <ID>TooGenericExceptionCaught:NativeOfflineMaps.kt:failure: Throwable</ID>
     <ID>TooGenericExceptionCaught:PortableBackupScreen.kt:exception: Exception</ID>
     <ID>TooGenericExceptionCaught:SharedMapFiles.kt:SharedMapFiles$exception: Exception</ID>
-    <ID>TooGenericExceptionCaught:SharedNavigator.kt:SharedPathNavigator$e: Exception</ID>
     <ID>TooManyFunctions:AstronomySettingsContent.kt:AstronomySettingsViewModel : ViewModel</ID>
     <ID>TooManyFunctions:BaseAstroListItemProducer.kt:BaseAstroListItemProducer : AstronomyListItemProducer</ID>
     <ID>TooManyFunctions:BeaconListContent.kt:BeaconListViewModel : ViewModelBeaconListControllerHost</ID>
     <ID>TooManyFunctions:FormatService.kt:FormatService</ID>
-    <ID>TooManyFunctions:GeoJsonExtensions.kt:com.kylecorry.trail_sense.shared.extensions.GeoJsonExtensions.kt</ID>
     <ID>TooManyFunctions:MapCamera.kt:MapCamera</ID>
     <ID>TooManyFunctions:MapDrawer.kt:MapDrawer</ID>
     <ID>TooManyFunctions:MapLayerValues.kt:MapLayerValues</ID>

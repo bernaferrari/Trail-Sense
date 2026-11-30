@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+
 plugins {
     base
     alias(libs.plugins.android.application) apply false
@@ -11,6 +13,52 @@ plugins {
 
 tasks.named<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
+}
+
+
+subprojects {
+    if (!path.startsWith(":feature:")) return@subprojects
+    val featureName = name
+    plugins.withId("com.android.kotlin.multiplatform.library") {
+        extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension> {
+            targets.configureEach {
+                if (this is KotlinMultiplatformAndroidLibraryTarget) {
+                    namespace = "com.kylecorry.trail_sense.feature.$featureName"
+                    compileSdk = 37
+                    minSdk = 24
+                    compilerOptions {
+                        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+                    }
+                }
+            }
+            jvm {
+                testRuns["test"].executionTask.configure { useJUnitPlatform() }
+                compilerOptions {
+                    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+                }
+            }
+            iosArm64()
+            iosSimulatorArm64()
+            @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+            wasmJs {
+                browser()
+            }
+            sourceSets {
+                commonMain.dependencies {
+                    api(project(":core"))
+                }
+                commonTest.dependencies {
+                    implementation(kotlin("test"))
+                    implementation(libs.kotlinx.coroutines.test)
+                }
+                jvmTest.dependencies {
+                    implementation(kotlin("test-junit5"))
+                    runtimeOnly(libs.junit.jupiter.engine)
+                    runtimeOnly(libs.junit.platform.launcher)
+                }
+            }
+        }
+    }
 }
 
 val orionRules = libs.orion
