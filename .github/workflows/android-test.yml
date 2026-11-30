@@ -3,6 +3,17 @@ permissions:
   contents: read
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '**/tools/waterpurification/**'
+      - '**/tools/turn_back/**'
+      - '**/tools/whitenoise/**'
+      - '**/tools/magnifier/**'
+      - 'feature/**'
+      - 'scripts/*emulator*tests.sh'
+      - 'scripts/run-emulator-android-test.sh'
+      - '.github/workflows/android-test.yml'
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
@@ -40,6 +51,8 @@ jobs:
         id: testing
         uses: reactivecircus/android-emulator-runner@v2.38.0
         continue-on-error: true
+        env:
+          TRAIL_SENSE_HIKING_SMOKE: ${{ github.event_name == 'push' }}
         with:
           api-level: ${{ matrix.api-level }}
           arch: x86_64

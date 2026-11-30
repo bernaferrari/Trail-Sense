@@ -20,4 +20,11 @@ cleanup() {
 
 trap cleanup EXIT
 
-./scripts/run-emulator-integration-tests.sh "" 3600
+if [[ "${TRAIL_SENSE_HIKING_SMOKE:-false}" == true ]]; then
+  for test in waterpurification.ToolWaterBoilTimerTest turn_back.ToolTurnBackTest \
+              whitenoise.ToolWhiteNoiseTest magnifier.ToolMagnifierTest; do
+    ./scripts/emulator-integration-tests.sh "com.kylecorry.trail_sense.tools.$test" 300
+  done
+else
+  ./scripts/emulator-integration-tests.sh "" 3600
+fi
