@@ -1552,10 +1552,11 @@
     <string name="waning_gibbous">Waning gibbous</string>
     <string name="warning">Warning</string>
     <string name="water">Water</string>
+    <string name="water_boil_cool">Let the water cool before drinking.</string>
     <string name="water_boil_for">Boil for</string>
     <string name="water_boil_left">Left</string>
     <string name="water_boil_timer">Water Boil Timer</string>
-    <string name="water_boil_timer_done_title">Water done boiling</string>
+    <string name="water_boil_timer_done_title">Boil timer finished</string>
     <string name="water_boil_timer_start_failed">Could not start the timer. Check alarm or notification permission and try again.</string>
     <string name="water_boil_timer_stop_failed">Could not cancel the timer. Try again.</string>
     <string name="water_boil_verdict_idle">Start once it's boiling</string>

@@ -420,7 +420,7 @@
     <string name="water_boil_timer">Water Boil Timer</string>
     <string name="water_boil_timer_channel_description">Water is boiling</string>
     <string name="water_boil_timer_title">Water boiling</string>
-    <string name="water_boil_timer_done_title">Water done boiling</string>
+    <string name="water_boil_timer_done_title">Boil timer finished</string>
     <string name="water_boil_timer_start_failed">Could not start the timer. Check alarm or notification permission and try again.</string>
     <string name="water_boil_timer_stop_failed">Could not cancel the timer. Try again.</string>
     <string name="water_boil_timer_done_content">Your water is now potable</string>

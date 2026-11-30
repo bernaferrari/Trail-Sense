@@ -58,8 +58,8 @@ import com.kylecorry.trail_sense.shared.generated.resources.three
 import com.kylecorry.trail_sense.shared.generated.resources.two
 import com.kylecorry.trail_sense.shared.generated.resources.water_boil_for
 import com.kylecorry.trail_sense.shared.generated.resources.water_boil_left
+import com.kylecorry.trail_sense.shared.generated.resources.water_boil_cool
 import com.kylecorry.trail_sense.shared.generated.resources.water_boil_timer
-import com.kylecorry.trail_sense.shared.generated.resources.water_boil_timer_done_title
 import com.kylecorry.trail_sense.shared.generated.resources.water_boil_timer_start_failed
 import com.kylecorry.trail_sense.shared.generated.resources.water_boil_timer_stop_failed
 import com.kylecorry.trail_sense.shared.generated.resources.water_boil_verdict_idle
@@ -119,7 +119,7 @@ private fun boilDialPresentation(state: BoilDialState, duration: Duration?): Boi
             fraction = 0f,
             seconds = 0,
             label = Res.string.done,
-            verdict = Res.string.water_boil_timer_done_title
+            verdict = Res.string.water_boil_cool
         )
 
         BoilDialState.Ready -> BoilDialPresentation(

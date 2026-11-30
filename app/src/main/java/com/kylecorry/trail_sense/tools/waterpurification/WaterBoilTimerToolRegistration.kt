@@ -23,7 +23,7 @@ object WaterBoilTimerToolRegistration : ToolRegistration {
             TrailIcons.ToolBoilDone,
             Route.WaterPurification,
             ToolCategory.Time,
-            context.getString(R.string.tool_boil_summary),
+            context.getString(R.string.water_boil_summary),
             guideId = RawTexts.guide_tool_water_boil_timer,
             settingsRoute = Route.WaterBoilSettings,
             notificationChannelGroups = listOf(
