@@ -27,6 +27,7 @@ internal actual fun platformLocation(interval: Duration, accuracy: SensorAccurac
     val delegate = object : NSObject(), CLLocationManagerDelegateProtocol {
         override fun locationManager(manager: CLLocationManager, didUpdateLocations: List<*>) {
             val location = didUpdateLocations.lastOrNull() as? CLLocation ?: return
+            if (!CLLocationCoordinate2DIsValid(location.coordinate)) return
             val millis = (location.timestamp.timeIntervalSince1970 * 1000).toLong()
             val last = lastReadingMillis
             if (last != null && millis >= last && millis - last < interval.inWholeMilliseconds) return
@@ -46,6 +47,8 @@ internal actual fun platformLocation(interval: Duration, accuracy: SensorAccurac
             trySend(Reading(reading, Instant.fromEpochMilliseconds(millis)))
         }
         override fun locationManager(manager: CLLocationManager, didFailWithError: NSError) {
+            // Core Location keeps searching after this transient error.
+            if (didFailWithError.domain == kCLErrorDomain && didFailWithError.code == kCLErrorLocationUnknown) return
             close(IllegalStateException(didFailWithError.localizedDescription))
         }
     }

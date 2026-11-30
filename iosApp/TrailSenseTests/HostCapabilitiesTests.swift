@@ -15,4 +15,12 @@ final class HostCapabilitiesTests: XCTestCase {
         let modes = app.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String]
         XCTAssertTrue(modes?.contains("location") == true)
     }
+
+    func testBacktrackWidgetIsEmbedded() {
+        let url = Bundle.main.builtInPlugInsURL?.appendingPathComponent("BacktrackWidget.appex")
+        let widget = url.flatMap { Bundle(url: $0) }
+        XCTAssertEqual(widget?.bundleIdentifier, "com.kylecorry.trailsense.ios.backtrack")
+        let extensionInfo = widget?.object(forInfoDictionaryKey: "NSExtension") as? [String: Any]
+        XCTAssertEqual(extensionInfo?["NSExtensionPointIdentifier"] as? String, "com.apple.widgetkit-extension")
+    }
 }

@@ -9,6 +9,7 @@ import com.kylecorry.trail_sense.tools.paths.domain.PathPoint
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.Flow
@@ -27,7 +28,8 @@ internal class LocationBacktrackService(
     private val logger: Logger,
     private val locations: () -> Flow<PathPoint>,
     private val isLocationBlocked: () -> Boolean,
-    private val recordingChanged: (Boolean) -> Unit = {}
+    private val recordingChanged: (Boolean) -> Unit = {},
+    private val onPointRecorded: suspend (PathPoint) -> Unit = {}
 ) : ToolService {
     override val id = PathsToolServices.BACKTRACK
     override fun getFrequency() = preferences.backtrackRecordFrequency
@@ -55,7 +57,7 @@ internal class LocationBacktrackService(
 
     private fun startRecording() {
         if (!isEnabled() || isRunning() || isLocationBlocked()) return
-        recording = scope.launch {
+        val job = scope.launch(start = CoroutineStart.LAZY) {
             var lastRecorded: Instant? = null
             try {
                 locations().collect { point ->
@@ -64,6 +66,7 @@ internal class LocationBacktrackService(
                     if (previous != null && time - previous < getFrequency()) return@collect
                     if (recorder.record(point, isEnabled(), preferences.backtrackMinimumDistance)) {
                         lastRecorded = time
+                        publishPoint(point)
                     }
                 }
             } catch (exception: CancellationException) {
@@ -71,14 +74,29 @@ internal class LocationBacktrackService(
             } catch (exception: Exception) {
                 logger.error("Backtrack", "Unable to record location updates", exception)
             }
-        }.also {
-            it.invokeOnCompletion {
-                recordingChanged(false)
-                notifyChanged()
-            }
         }
-        recordingChanged(true)
-        notifyChanged()
+        recording = job
+        job.invokeOnCompletion {
+            recordingChanged(false)
+            notifyChanged()
+        }
+        if (!job.isCancelled) {
+            recordingChanged(true)
+            job.start()
+            notifyChanged()
+        }
+    }
+
+    // Failures from the optional presentation callback must not stop location recording.
+    @Suppress("TooGenericExceptionCaught")
+    private suspend fun publishPoint(point: PathPoint) {
+        try {
+            onPointRecorded(point)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            logger.warn("Backtrack", "Could not update the recording display", failure)
+        }
     }
 
     private suspend fun stopRecording() {

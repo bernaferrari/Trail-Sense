@@ -9,12 +9,14 @@
 /* Begin PBXBuildFile section */
 		16EA4047AD29FB8C8A9863CC /* TrailSenseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB9FF8CEC103B6DAE0581846 /* TrailSenseApp.swift */; };
 		3526943761F4DF249B3E713F /* BacktrackWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1F8ABE495DD20FBB0DCFC745 /* BacktrackWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		411F1047EE95A4F47BE18718 /* BacktrackControlIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7337BDF6077096809A88B320 /* BacktrackControlIntents.swift */; };
 		7452149B9185B304468BD2AC /* BacktrackLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3AFCBDBD746AA597F236FEB /* BacktrackLiveActivity.swift */; };
 		7DA34DD480B91EC347D9880A /* BacktrackAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9452D6A70C8B241707A7DC /* BacktrackAttributes.swift */; };
 		9939190DAABCF6D1741B2F44 /* HostCapabilitiesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48CEAFF63CCBCFCE711FB671 /* HostCapabilitiesTests.swift */; };
 		A515D264A9138AF5851BFE91 /* BacktrackWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 321DCA9AB88E16C63F91B15A /* BacktrackWidget.swift */; };
 		B7DC73345595AF3BBAA5BA02 /* TrailSenseShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA30231FC1E166E45179A18 /* TrailSenseShortcuts.swift */; };
 		C9045C36469EBEF0EFE9EEBE /* BacktrackAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC9452D6A70C8B241707A7DC /* BacktrackAttributes.swift */; };
+		C9FF0C0842064FB96417CCDE /* BacktrackControlIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7337BDF6077096809A88B320 /* BacktrackControlIntents.swift */; };
 		E688D4D674730F33CE9694E9 /* TurnBackScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7FB82D076AE0AE3D0738A43 /* TurnBackScheduler.swift */; };
 		EA37339757F5E04D19F46A75 /* NavigationSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E27065EF1A49386CCB86EC5 /* NavigationSmokeTests.swift */; };
 /* End PBXBuildFile section */
@@ -67,6 +69,7 @@
 		4E27065EF1A49386CCB86EC5 /* NavigationSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSmokeTests.swift; sourceTree = "<group>"; };
 		5BA30231FC1E166E45179A18 /* TrailSenseShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailSenseShortcuts.swift; sourceTree = "<group>"; };
 		68AF8EB9FFF5125C3EFBADC4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7337BDF6077096809A88B320 /* BacktrackControlIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BacktrackControlIntents.swift; sourceTree = "<group>"; };
 		AC9452D6A70C8B241707A7DC /* BacktrackAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BacktrackAttributes.swift; sourceTree = "<group>"; };
 		CDAFB483E12B2B68F9B92028 /* TrailSenseUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrailSenseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D7FB82D076AE0AE3D0738A43 /* TurnBackScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnBackScheduler.swift; sourceTree = "<group>"; };
@@ -119,6 +122,7 @@
 			isa = PBXGroup;
 			children = (
 				AC9452D6A70C8B241707A7DC /* BacktrackAttributes.swift */,
+				7337BDF6077096809A88B320 /* BacktrackControlIntents.swift */,
 			);
 			path = BacktrackActivity;
 			sourceTree = "<group>";
@@ -299,6 +303,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C9045C36469EBEF0EFE9EEBE /* BacktrackAttributes.swift in Sources */,
+				411F1047EE95A4F47BE18718 /* BacktrackControlIntents.swift in Sources */,
 				A515D264A9138AF5851BFE91 /* BacktrackWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -308,6 +313,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7DA34DD480B91EC347D9880A /* BacktrackAttributes.swift in Sources */,
+				C9FF0C0842064FB96417CCDE /* BacktrackControlIntents.swift in Sources */,
 				7452149B9185B304468BD2AC /* BacktrackLiveActivity.swift in Sources */,
 				16EA4047AD29FB8C8A9863CC /* TrailSenseApp.swift in Sources */,
 				B7DC73345595AF3BBAA5BA02 /* TrailSenseShortcuts.swift in Sources */,
@@ -367,6 +373,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.kylecorry.trailsense.ios;
 				PRODUCT_NAME = "Trail Sense";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) TRAILSENSE_APP_HOST";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -386,6 +393,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.kylecorry.trailsense.ios;
 				PRODUCT_NAME = "Trail Sense";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) TRAILSENSE_APP_HOST";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

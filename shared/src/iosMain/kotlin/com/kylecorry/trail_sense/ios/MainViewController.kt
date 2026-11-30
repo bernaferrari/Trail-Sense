@@ -1,6 +1,9 @@
 package com.kylecorry.trail_sense.ios
 
 import androidx.compose.runtime.CompositionLocalProvider
+import com.kylecorry.andromeda.device.DeviceSensors
+import com.kylecorry.andromeda.device.LocationReading
+import com.kylecorry.andromeda.device.SensorAccuracy
 import com.kylecorry.andromeda.preferences.Preferences
 import com.kylecorry.andromeda.files.appFiles
 import androidx.compose.ui.window.ComposeUIViewController
@@ -21,7 +24,12 @@ import com.kylecorry.trail_sense.shared.generated.resources.Res
 import com.kylecorry.trail_sense.shared.generated.resources.backtrack
 import com.kylecorry.trail_sense.shared.generated.resources.sunrise
 import com.kylecorry.trail_sense.shared.generated.resources.sunset
-import com.kylecorry.sol.units.Coordinate
+import com.kylecorry.sol.units.Distance
+import com.kylecorry.trail_sense.shared.DistanceUtils.toRelativeDistance
+import com.kylecorry.trail_sense.shared.FormatService
+import com.kylecorry.trail_sense.shared.Units
+import com.kylecorry.trail_sense.shared.sensors.currentDeviceFix
+import com.kylecorry.trail_sense.shared.sensors.gps.GPSLocationSource
 import com.kylecorry.trail_sense.tools.astronomy.ui.ScheduledSunAlerts
 import com.kylecorry.trail_sense.tools.navigation.ui.LocalLinearCompassAvailable
 import com.kylecorry.trail_sense.tools.paths.domain.BacktrackRecorder
@@ -39,8 +47,12 @@ import platform.UIKit.UIViewController
 
 interface IosBacktrackActivity {
     fun start()
+    fun update(distance: String, elevation: String?)
     fun end()
 }
+
+private suspend fun locateDevice(): LocationReading? =
+    currentDeviceFix(DeviceSensors().location(accuracy = SensorAccuracy.HighPrecision))
 
 @OptIn(ExperimentalForeignApi::class)
 private fun registerIosApp(
@@ -66,15 +78,18 @@ private fun registerIosApp(
         canReadSteps = ::canReadIosSteps,
         mapFiles = SharedMapFiles(diskOfflineMapStorage(files), ::openNativeMapPdf),
         portableBackup = FilePortableBackup(database, files),
-        createSunAlerts = { preferences, sensors ->
+        createSunAlerts = { preferences, _ ->
             listOf(true, false).map { sunrise ->
                 ScheduledSunAlerts(
                     name = strings.get(if (sunrise) Res.string.sunrise else Res.string.sunset),
                     isSunrise = sunrise,
                     preferences = preferences.astronomy,
                     location = {
-                        val coordinate = sensors.getLocation()
-                        coordinate.takeIf { it != Coordinate.zero || sensors.lastKnownLocationAccuracy != null }
+                        if (preferences.gps.locationSource == GPSLocationSource.Manual) {
+                            preferences.gps.locationOverride
+                        } else {
+                            locateDevice()?.coordinate
+                        }
                     },
                     replaceNotifications = ::replaceSunNotifications
                 ).also { service -> scope.launch { service.restart() } }
@@ -85,8 +100,24 @@ private fun registerIosApp(
             LocationBacktrackService(
                 strings.get(Res.string.backtrack), preferences.paths, BacktrackRecorder(paths), paths::endBacktrackPath,
                 scope, logger, ::backtrackLocations, ::isBacktrackLocationBlocked,
-                recordingChanged = { active -> if (active) backtrackActivity.start() else backtrackActivity.end() }
-            ).also { backtrack -> scope.launch { backtrack.restart() } }
+                recordingChanged = { active -> if (active) backtrackActivity.start() else backtrackActivity.end() },
+                onPointRecorded = { point ->
+                    val path = paths.getBacktrackPathId()?.let { paths.getPath(it) }
+                    if (path != null) {
+                        val format = FormatService.getInstance()
+                        val distance = path.metadata.distance.convertTo(preferences.baseDistanceUnits).toRelativeDistance()
+                        backtrackActivity.update(
+                            format.formatDistance(distance, Units.getDecimalPlaces(distance.units), false),
+                            point.elevation?.let { format.formatElevation(Distance.meters(it)) }
+                        )
+                    }
+                }
+            ).also { backtrack ->
+                scope.launch {
+                    backtrack.restart()
+                    if (!backtrack.isRunning()) backtrackActivity.end()
+                }
+            }
         }
     )
 }
@@ -105,7 +136,7 @@ fun MainViewController(
             }
         ) { strings ->
             CompositionLocalProvider(LocalLinearCompassAvailable provides false) {
-                SharedApp(strings, bindNavigation = { BindSharedAppActions(it, iosAppActions) })
+                SharedApp(strings, bindNavigation = { BindSharedAppActions(it, iosAppActions, ::locateDevice) })
             }
         }
     }

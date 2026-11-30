@@ -29,15 +29,22 @@ internal fun backtrackLocations() = callbackFlow {
     val delegate = object : NSObject(), CLLocationManagerDelegateProtocol {
         override fun locationManager(manager: CLLocationManager, didUpdateLocations: List<*>) {
             for (location in didUpdateLocations.filterIsInstance<CLLocation>()) {
-                if (location.horizontalAccuracy < 0) continue
+                if (!CLLocationCoordinate2DIsValid(location.coordinate) ||
+                    !location.horizontalAccuracy.isFinite() ||
+                    location.horizontalAccuracy < 0
+                ) continue
                 val time = Instant.fromEpochMilliseconds((location.timestamp.timeIntervalSince1970 * 1000).toLong())
-                if (time < earliestFix) continue
+                if (time < earliestFix || time > Clock.System.now() + 2.seconds) continue
                 trySend(
                     PathPoint(
                         id = 0,
                         pathId = 0,
                         coordinate = location.coordinate.useContents { Coordinate(latitude, longitude) },
-                        elevation = location.altitude.toFloat().takeIf { location.verticalAccuracy >= 0 },
+                        elevation = location.altitude.toFloat().takeIf {
+                            location.altitude.isFinite() &&
+                                location.verticalAccuracy.isFinite() &&
+                                location.verticalAccuracy >= 0
+                        },
                         time = time
                     )
                 )

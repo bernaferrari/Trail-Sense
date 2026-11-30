@@ -11,6 +11,10 @@ fun requestStartBacktrack() {
     actions.trySend(SharedAppAction.StartBacktrack)
 }
 
+fun requestStopBacktrack() {
+    actions.trySend(SharedAppAction.StopBacktrack)
+}
+
 fun openBacktrack() {
     actions.trySend(SharedAppAction.OpenBacktrack)
 }

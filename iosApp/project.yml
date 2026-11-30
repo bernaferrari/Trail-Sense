@@ -43,6 +43,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.kylecorry.trailsense.ios
         PRODUCT_NAME: Trail Sense
         SWIFT_VERSION: '5.0'
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: '$(inherited) TRAILSENSE_APP_HOST'
         FRAMEWORK_SEARCH_PATHS: '$(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)'
     preBuildScripts:
       - name: Build shared Kotlin framework
