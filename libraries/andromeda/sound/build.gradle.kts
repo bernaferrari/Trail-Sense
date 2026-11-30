@@ -10,6 +10,9 @@ kotlin {
             api(libs.gadulka)
         }
         iosMain.dependencies { implementation(libs.audioCapture) }
+        wasmJsMain.dependencies {
+            implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0")
+        }
         androidMain.dependencies {
             implementation(libs.ksensor.core)
             implementation(libs.kotlinx.coroutines.android)

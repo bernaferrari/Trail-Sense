@@ -39,7 +39,8 @@ class SharedToolCatalogImpl(
     private val platformServices: List<ToolService> = emptyList(),
     private val hasTurnBack: Boolean = false,
     private val hasOfflineMaps: Boolean = false,
-    private val hasWaterAlarm: Boolean = false
+    private val hasWaterAlarm: Boolean = false,
+    private val hasAudioOutput: Boolean = false
 ) : ToolCatalog {
 
     private val tools: List<SharedTool> by lazy {
@@ -53,7 +54,8 @@ class SharedToolCatalogImpl(
             hasRearCamera = hasRearCamera,
             hasTurnBack = hasTurnBack,
             hasOfflineMaps = hasOfflineMaps,
-            hasWaterAlarm = hasWaterAlarm
+            hasWaterAlarm = hasWaterAlarm,
+            hasAudioOutput = hasAudioOutput
         )
     }
 
@@ -84,8 +86,6 @@ class SharedToolCatalogImpl(
     }
 }
 
-/** Tools whose screens and services are available in the shared app. */
-
 private fun magnifierTool(strings: AppStrings, hasRearCamera: Boolean): SharedTool? {
     return if (hasRearCamera) SharedTool(
         ToolIds.MAGNIFIER, strings.get(Res.string.tool_magnifier_title), TrailIcons.Magnifier,
@@ -93,6 +93,21 @@ private fun magnifierTool(strings: AppStrings, hasRearCamera: Boolean): SharedTo
     ) else null
 }
 
+private fun whistleTool(strings: AppStrings, hasAudioOutput: Boolean): SharedTool? {
+    return if (hasAudioOutput) SharedTool(
+        ToolIds.WHISTLE, strings.get(Res.string.tool_whistle_title), TrailIcons.ToolWhistle,
+        Route.Whistle, ToolCategory.Signaling, guideId = RawTexts.guide_tool_whistle
+    ) else null
+}
+
+private fun whiteNoiseTool(strings: AppStrings, hasAudioOutput: Boolean): SharedTool? {
+    return if (hasAudioOutput) SharedTool(
+        ToolIds.WHITE_NOISE, strings.get(Res.string.tool_white_noise_title), TrailIcons.ToolWhiteNoise,
+        Route.WhiteNoise, ToolCategory.Other, guideId = RawTexts.guide_tool_white_noise
+    ) else null
+}
+
+/** Tools whose screens and services are available in the shared app. */
 fun sharedTools(
     strings: AppStrings,
     hasMotion: Boolean = false,
@@ -103,7 +118,8 @@ fun sharedTools(
     hasRearCamera: Boolean = false,
     hasTurnBack: Boolean = false,
     hasOfflineMaps: Boolean = false,
-    hasWaterAlarm: Boolean = false
+    hasWaterAlarm: Boolean = false,
+    hasAudioOutput: Boolean = false
 ): List<SharedTool> = listOfNotNull(
     // Navigation & Location
     if (hasOfflineMaps) SharedTool(
@@ -227,14 +243,8 @@ fun sharedTools(
         Route.ScreenFlashlight, ToolCategory.Signaling, guideId = RawTexts.guide_tool_flashlight,
         settingsRoute = Route.FlashlightSettings
     ) else null,
-    SharedTool(
-        ToolIds.WHISTLE, strings.get(Res.string.tool_whistle_title), TrailIcons.ToolWhistle,
-        Route.Whistle, ToolCategory.Signaling, guideId = RawTexts.guide_tool_whistle
-    ),
-    SharedTool(
-        ToolIds.WHITE_NOISE, strings.get(Res.string.tool_white_noise_title), TrailIcons.ToolWhiteNoise,
-        Route.WhiteNoise, ToolCategory.Other, guideId = RawTexts.guide_tool_white_noise
-    ),
+    whistleTool(strings, hasAudioOutput),
+    whiteNoiseTool(strings, hasAudioOutput),
 
     // Books & Reference
     SharedTool(

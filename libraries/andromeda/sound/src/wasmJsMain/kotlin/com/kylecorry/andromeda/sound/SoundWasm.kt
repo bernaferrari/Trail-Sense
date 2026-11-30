@@ -14,23 +14,3 @@ public actual fun microphoneFrames(sampleRate: Int, processing: MicrophoneProces
     require(sampleRate > 0)
     throw UnsupportedOperationException("Microphone capture is unavailable on this platform")
 }
-
-public actual class PcmSpeaker actual constructor(sampleRate: Int) : AutoCloseable {
-    private var closed = false
-
-    init {
-        require(sampleRate > 0)
-    }
-
-    public actual suspend fun write(samples: ShortArray) {
-        check(!closed) { "PCM output is closed" }
-    }
-
-    public actual suspend fun drain() {
-        check(!closed) { "PCM output is closed" }
-    }
-
-    actual override fun close() {
-        closed = true
-    }
-}

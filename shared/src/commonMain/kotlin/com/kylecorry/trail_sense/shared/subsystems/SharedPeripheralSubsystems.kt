@@ -21,6 +21,7 @@ import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.events.EventData
 import com.kylecorry.trail_sense.shared.events.ToolBroadcasts
 import com.kylecorry.trail_sense.shared.haptics.IHapticSubsystem
+import com.kylecorry.trail_sense.shared.logging.Logger
 import com.kylecorry.trail_sense.shared.preferences.onEachChange
 import com.kylecorry.trail_sense.shared.sensors.SensorService
 import com.kylecorry.trail_sense.shared.sound.TonePlayerFactory
@@ -41,6 +42,7 @@ import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterBoi
 import com.kylecorry.trail_sense.tools.waterpurification.infrastructure.WaterPurificationTimer
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -407,11 +409,17 @@ class SharedPedometerSubsystem(
 }
 
 /** Shared [TonePlayerFactory] backed by Andromeda's multiplatform [tonePlayer]. */
-class SharedTonePlayerFactory : TonePlayerFactory {
+class SharedTonePlayerFactory(private val logger: Logger) : TonePlayerFactory {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    override fun create(frequencyHz: Int): SoundPlayer {
-        return tonePlayer(scope, frequencyHz.toDouble())
+    override fun create(frequencyHz: Int): SoundPlayer = create(frequencyHz) { }
+
+    override fun create(frequencyHz: Int, onError: (Throwable) -> Unit): SoundPlayer {
+        val handler = CoroutineExceptionHandler { _, error ->
+            logger.warn("TonePlayer", "Unable to play tone", error)
+            onError(error)
+        }
+        return tonePlayer(CoroutineScope(scope.coroutineContext + handler), frequencyHz.toDouble())
     }
 }
 

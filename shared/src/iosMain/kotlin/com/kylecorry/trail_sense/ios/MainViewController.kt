@@ -276,6 +276,7 @@ private fun registerIosApp(
             iosWaterTimer(preferences, userPreferences, reminderScheduler, strings)
         },
         sleepAudioSession = IosSleepAudioSession(),
+        hasAudioOutput = true,
         createBacktrack = { preferences, paths, logger ->
             LocationBacktrackService(
                 strings.get(Res.string.backtrack), preferences.paths, BacktrackRecorder(paths), paths::endBacktrackPath,

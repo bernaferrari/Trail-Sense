@@ -112,7 +112,8 @@ internal fun registerSharedApp(
     createSunAlerts: ((UserPreferences, ISensorSubsystem) -> List<ToolService>)? = null,
     createBacktrack: ((UserPreferences, IPathService, Logger) -> ToolService)? = null,
     createWaterTimer: ((Preferences, UserPreferences) -> WaterPurificationTimer)? = null,
-    sleepAudioSession: SleepAudioSession? = null
+    sleepAudioSession: SleepAudioSession? = null,
+    hasAudioOutput: Boolean
 ) {
     val rawTexts = ComposeRawTextReader()
     val preferences = Preferences()
@@ -217,7 +218,9 @@ internal fun registerSharedApp(
             hasActivityPermissionCheck = canReadSteps
         )
     )
-    DependencyRegistry.addSingleton<TonePlayerFactory>(SharedTonePlayerFactory())
+    if (hasAudioOutput) {
+        DependencyRegistry.addSingleton<TonePlayerFactory>(SharedTonePlayerFactory(logger))
+    }
     DependencyRegistry.addSingleton<WhiteNoisePlayer>(SharedWhiteNoisePlayer(preferences, sleepAudioSession))
     val waterTimer = createWaterTimer?.invoke(preferences, userPreferences) ?: SharedWaterPurificationTimer(preferences)
     DependencyRegistry.addSingleton<WaterPurificationTimer>(waterTimer)
@@ -279,7 +282,8 @@ internal fun registerSharedApp(
             platformServices = sunAlerts + listOfNotNull(backtrack),
             hasTurnBack = turnBackAlarm != null,
             hasOfflineMaps = mapFiles != null,
-            hasWaterAlarm = waterTimer.supportsAlarmMode
+            hasWaterAlarm = waterTimer.supportsAlarmMode,
+            hasAudioOutput = hasAudioOutput
         )
     )
 }

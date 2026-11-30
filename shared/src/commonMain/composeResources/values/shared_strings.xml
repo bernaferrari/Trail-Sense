@@ -1597,6 +1597,7 @@
     <string name="wetland">Wetland</string>
     <string name="wgs84">WGS 84</string>
     <string name="whistle_hold">Hold to whistle</string>
+    <string name="whistle_playback_failed">Could not play the whistle. Check your audio output.</string>
     <string name="whistle_playing">Playing · tap to stop</string>
     <string name="whistle_signal_repeats">Repeats until you stop it</string>
     <string name="white_noise_hours_short">%1$d h</string>

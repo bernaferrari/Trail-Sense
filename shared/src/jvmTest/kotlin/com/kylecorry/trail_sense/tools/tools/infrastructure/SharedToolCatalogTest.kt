@@ -22,4 +22,17 @@ class SharedToolCatalogTest {
         assertFalse(ToolIds.LIGHT_METER in ids)
         assertTrue(ToolIds.NAVIGATION in ids)
     }
+
+    @Test
+    fun soundToolsRequireAnAudioOutput() = runTest {
+        val strings = ComposeAppStrings.load { it.name }
+
+        val unsupported = sharedTools(strings, hasAudioOutput = false).map { it.id }
+        val supported = sharedTools(strings, hasAudioOutput = true).map { it.id }
+
+        assertFalse(ToolIds.WHISTLE in unsupported)
+        assertFalse(ToolIds.WHITE_NOISE in unsupported)
+        assertTrue(ToolIds.WHISTLE in supported)
+        assertTrue(ToolIds.WHITE_NOISE in supported)
+    }
 }

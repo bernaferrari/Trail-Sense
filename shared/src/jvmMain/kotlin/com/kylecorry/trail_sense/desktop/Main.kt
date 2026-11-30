@@ -1,6 +1,7 @@
 package com.kylecorry.trail_sense.desktop
 
 import com.kylecorry.andromeda.files.appFiles
+import com.kylecorry.andromeda.sound.audioDevices
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import com.kylecorry.trail_sense.main.SharedApp
@@ -36,7 +37,8 @@ suspend fun main() {
         images = ComposeAssetImages(),
         formats = PortablePlatformFormats(),
         mapFiles = SharedMapFiles(diskOfflineMapStorage(files), ::openNativeMapPdf),
-        portableBackup = FilePortableBackup(database, files)
+        portableBackup = FilePortableBackup(database, files),
+        hasAudioOutput = runCatching { audioDevices().any { it.output } }.getOrDefault(false)
     )
 
     application {

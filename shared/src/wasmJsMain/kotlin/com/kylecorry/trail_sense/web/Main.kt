@@ -17,6 +17,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ComposeViewport
+import com.kylecorry.andromeda.sound.browserPcmOutputSupported
 import com.kylecorry.trail_sense.main.SharedApp
 import com.kylecorry.trail_sense.main.persistence.openWasmDatabase
 import com.kylecorry.trail_sense.main.registerSharedApp
@@ -50,7 +51,8 @@ fun main() {
                     bundledImages = ComposeBundledImages(),
                     images = ComposeAssetImages(),
                     formats = PortablePlatformFormats(),
-                    mapFiles = SharedMapFiles(BrowserOfflineMapStorage(), ::openBrowserMapPdf)
+                    mapFiles = SharedMapFiles(BrowserOfflineMapStorage(), ::openBrowserMapPdf),
+                    hasAudioOutput = browserPcmOutputSupported()
                 )
                 strings = loaded
                 root.setAttribute("aria-busy", "false")

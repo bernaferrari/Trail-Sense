@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -178,6 +179,8 @@ import com.kylecorry.trail_sense.tools.weather.ui.WeatherToolScreen
 import com.kylecorry.trail_sense.tools.whitenoise.ui.WhiteNoiseScreen
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
 private object SharedPedometerStatus : PedometerSystemStatus {
@@ -215,6 +218,10 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
             Res.string.flashlight_title.takeUnless { catalog.isToolAvailable(ToolIds.FLASHLIGHT) }
         Route.Magnifier ->
             Res.string.tool_magnifier_title.takeUnless { catalog.isToolAvailable(ToolIds.MAGNIFIER) }
+        Route.Whistle ->
+            Res.string.tool_whistle_title.takeUnless { catalog.isToolAvailable(ToolIds.WHISTLE) }
+        Route.WhiteNoise ->
+            Res.string.tool_white_noise_title.takeUnless { catalog.isToolAvailable(ToolIds.WHITE_NOISE) }
         else -> null
     }
     if (unavailableTitle != null) {
@@ -727,12 +734,39 @@ private fun SharedClinometerScreen(modifier: Modifier = Modifier) {
 @Composable
 private fun SharedWhistleScreen(modifier: Modifier = Modifier) {
     val toneFactory = remember { getAppService<TonePlayerFactory>() }
-    val player = remember(toneFactory) { toneFactory.create(2800) }
+    val effects = LocalScreenEffects.current
+    val playbackFailureMessage = appString(Res.string.whistle_playback_failed)
+    val playbackFailures = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
+    val player = remember(toneFactory) {
+        toneFactory.create(2800) { playbackFailures.tryEmit(Unit) }
+    }
     var isHolding by remember { mutableStateOf(false) }
     var isSos by remember { mutableStateOf(false) }
     val sosSignal = remember { Signals.sos(200.milliseconds) }
-    val signalPlayer = remember(player) {
-        SignalPlayer(ISignalingDevice.from({ player.on() }, { player.off() }))
+    val startTone = remember(player) {
+        {
+            try {
+                player.on()
+                true
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                playbackFailures.tryEmit(Unit)
+                false
+            }
+        }
+    }
+    val signalPlayer = remember(startTone) {
+        SignalPlayer(ISignalingDevice.from({ startTone(); Unit }, player::off))
+    }
+
+    LaunchedEffect(player) {
+        playbackFailures.collect {
+            isSos = false
+            isHolding = false
+            signalPlayer.cancel()
+            effects.showMessage(playbackFailureMessage)
+        }
     }
 
     DisposableEffect(player) {
@@ -760,11 +794,15 @@ private fun SharedWhistleScreen(modifier: Modifier = Modifier) {
                             onPress = {
                                 isSos = false
                                 signalPlayer.cancel()
-                                isHolding = true
-                                player.on()
-                                tryAwaitRelease()
-                                isHolding = false
-                                player.off()
+                                if (startTone()) {
+                                    isHolding = true
+                                    try {
+                                        tryAwaitRelease()
+                                    } finally {
+                                        isHolding = false
+                                        player.off()
+                                    }
+                                }
                             }
                         )
                     }
