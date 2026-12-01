@@ -374,6 +374,7 @@
     <string name="center">Center</string>
     <string name="change_map_projection">Change projection</string>
     <string name="change_resolution">Change resolution</string>
+    <string name="choose_tide_table">Choose a tide table</string>
     <string name="cirrocumulus">Cirrocumulus</string>
     <string name="cirrocumulus_desc">High level clouds that form a wavy sheet. The sheet is composed of small dots which almost look two dimensional.</string>
     <string name="cirrostratus">Cirrostratus</string>
@@ -1409,6 +1410,7 @@
     <string name="tide_clock">Tide clock</string>
     <string name="tide_deleted">Tide deleted</string>
     <string name="tide_diurnal">Diurnal</string>
+    <string name="tide_estimate_unavailable">No tide estimate for this location</string>
     <string name="tide_estimation_description_lunitidal_interval_auto">Uses the moon's position to estimate tides. Requires at least one known tide.</string>
     <string name="tide_estimation_description_lunitidal_interval_local">Uses the moon's position to estimate tides. Requires the local lunitidal interval and the location.</string>
     <string name="tide_estimation_description_lunitidal_interval_utc">Uses the moon's position to estimate tides. Requires the UTC lunitidal interval.</string>

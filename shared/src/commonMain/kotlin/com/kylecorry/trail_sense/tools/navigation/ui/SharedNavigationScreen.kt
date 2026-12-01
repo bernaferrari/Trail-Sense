@@ -2,6 +2,7 @@
 
 package com.kylecorry.trail_sense.tools.navigation.ui
 
+import com.kylecorry.trail_sense.shared.sensors.gps.currentLocationOrNull
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -100,7 +101,7 @@ internal fun SharedNavigationScreen(
         mutableStateOf(sensors.compass.bearing.value.takeIf { sensors.compass.hasValidReading })
     }
     var location by remember(viewModel) {
-        mutableStateOf(sensors.gps.location.takeIf { sensors.gps.hasValidReading })
+        mutableStateOf(sensors.gps.currentLocationOrNull())
     }
     var altitude by remember(viewModel) {
         mutableStateOf(sensors.altimeter.altitude.takeIf { sensors.altimeter.hasValidReading })
@@ -113,7 +114,7 @@ internal fun SharedNavigationScreen(
             true
         }
         val gpsListener = {
-            location = sensors.gps.location.takeIf { sensors.gps.hasValidReading }
+            location = sensors.gps.currentLocationOrNull()
             true
         }
         val altListener = {

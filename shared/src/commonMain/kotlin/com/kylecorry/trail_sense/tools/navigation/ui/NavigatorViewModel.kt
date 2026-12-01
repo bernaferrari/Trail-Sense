@@ -11,6 +11,7 @@ import com.kylecorry.andromeda.core.sensors.Quality
 import com.kylecorry.andromeda.sense.clinometer.Clinometer
 import com.kylecorry.andromeda.sense.orientation.DeviceOrientation
 import com.kylecorry.luna.concurrency.CoroutineQueueRunner
+import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.sol.units.Distance
 import com.kylecorry.sol.units.Reading
 import com.kylecorry.trail_sense.shared.UserPreferences
@@ -22,6 +23,7 @@ import com.kylecorry.trail_sense.shared.navigation.Route
 import com.kylecorry.trail_sense.shared.navigation.RouteLocation
 import com.kylecorry.trail_sense.shared.navigation.toRouteLocation
 import com.kylecorry.trail_sense.shared.sensors.SensorService
+import com.kylecorry.trail_sense.shared.sensors.gps.currentLocationOrNull
 import com.kylecorry.trail_sense.tools.beacons.domain.Beacon
 import com.kylecorry.trail_sense.tools.navigation.domain.Destination
 import com.kylecorry.trail_sense.tools.navigation.domain.NavigationService
@@ -261,19 +263,20 @@ class NavigatorViewModel(
         prefs.radarCompassScale = resolutionPixels
     }
 
+    val currentLocation: Coordinate?
+        get() = sensors.gps.currentLocationOrNull()
+
     /** Where a place saved from here starts: the current location and elevation, once the GPS has a fix. */
     fun currentLocationForNewPlace(): RouteLocation? {
+        val location = currentLocation ?: return null
         val gps = sensors.gps
-        if (!gps.hasValidReading) {
-            return null
-        }
         val altimeter = sensors.altimeter
         val altitude = if (altimeter.hasValidReading) altimeter.altitude else gps.altitude
-        return gps.location.toRouteLocation(altitude)
+        return location.toRouteLocation(altitude)
     }
 
     /** A tap on the dial: aim at the heading, or ask to cancel what is being navigated to. */
-    fun toggleDestinationBearing() {
+    fun toggleDestinationBearing(onLocationUnavailable: () -> Unit) {
         viewModelScope.launch {
             val destination = currentDestination
             if (destination is Destination.Beacon) {
@@ -283,8 +286,12 @@ class NavigatorViewModel(
             }
 
             if (destination == null && hasCompass) {
-                // TODO: Wait for GPS location to be up to date (show a loading indicator)
-                navigator.navigateToBearing(sensors.compass.rawBearing, sensors.gps.location)
+                val location = currentLocation
+                if (prefs.lockBearingToLocation && location == null) {
+                    onLocationUnavailable()
+                    return@launch
+                }
+                navigator.navigateToBearing(sensors.compass.rawBearing, location)
             } else {
                 _cancelNavigationRequests.trySend(Unit)
             }

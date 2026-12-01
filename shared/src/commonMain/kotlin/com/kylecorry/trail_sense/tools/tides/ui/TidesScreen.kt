@@ -103,6 +103,7 @@ import com.kylecorry.trail_sense.shared.views.TrailSenseTheme
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseChartFrame
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseChartGutter
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseChartInset
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseEmptyState
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
 import com.kylecorry.trail_sense.shared.views.compose.TrailSensePage
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseRowGroup
@@ -244,6 +245,7 @@ fun TidesToolScreen() {
         levelFraction = viewModel.levelFraction,
         turnRemaining = viewModel.turnRemaining,
         isLoading = viewModel.isLoading,
+        estimateUnavailable = current == null && !viewModel.isLoading,
         displayDate = viewModel.displayDate,
         daily = viewModel.daily,
         tides = viewModel.getDisplayTides(),
@@ -319,7 +321,8 @@ internal class TidesViewModel(
 
     fun onDisplayDateSelected(date: LocalDate) {
         displayDate = date
-        updateDailyTide()
+        daily = null
+        if (current != null) updateDailyTide()
     }
 
     fun loadTideTable() {
@@ -334,15 +337,13 @@ internal class TidesViewModel(
         viewModelScope.launch {
             val updatedTable = loadTable()
             table = updatedTable
-            isLoading = false
 
             if (updatedTable == null) {
+                isLoading = false
                 _noTides.send(Unit)
                 return@launch
             }
 
-            updateDailyTide()
-            updateCurrentTide()
             startCurrentRefresh()
 
             // The nearby tide follows the user. A stale location is refreshed after the tide is shown from the last
@@ -353,7 +354,8 @@ internal class TidesViewModel(
                 val refreshed = loadTable()
                 if (table === updatedTable && refreshed != null) {
                     table = refreshed
-                    updateDailyTide()
+                    dailyTideJob?.cancel()
+                    daily = null
                     updateCurrentTide()
                 }
             }
@@ -374,6 +376,17 @@ internal class TidesViewModel(
         currentTideJob?.cancel()
         currentTideJob = viewModelScope.launch {
             current = currentTideCommand.execute(currentTable)
+            isLoading = false
+            if (current == null) {
+                dailyTideJob?.cancel()
+                daily = null
+                nextTide = null
+                timeUntilNextTide = null
+                turnRemaining = null
+                levelFraction = null
+                return@launch
+            }
+            if (daily == null) updateDailyTide()
             val next = getNextTide(currentTable)
             val previous = getPreviousTide(currentTable)
             val now = Clock.System.now()
@@ -458,6 +471,7 @@ private fun TidesScreen(
     levelFraction: Float?,
     turnRemaining: Float?,
     isLoading: Boolean,
+    estimateUnavailable: Boolean = false,
     displayDate: LocalDate,
     daily: DailyTideData?,
     tides: List<Tide>,
@@ -466,7 +480,6 @@ private fun TidesScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null
 ) {
-    val waiting = isLoading || (title == "--" && timeUntilNextTide == null)
     TrailSensePage(
         title = appString(Res.string.tides),
         onBack = onBack,
@@ -481,6 +494,17 @@ private fun TidesScreen(
             }
         }
     ) {
+        if (estimateUnavailable) {
+            item(key = "unavailable") {
+                TrailSenseEmptyState(
+                    icon = TrailIcons.TideTable,
+                    title = appString(Res.string.tide_estimate_unavailable),
+                    actionLabel = appString(Res.string.choose_tide_table),
+                    onAction = onOpenTideList
+                )
+            }
+            return@TrailSensePage
+        }
         item(key = "hero") {
             TideHero(
                 title = title,
@@ -491,7 +515,7 @@ private fun TidesScreen(
                 nextTideIsHigh = nextTideIsHigh,
                 levelFraction = levelFraction,
                 turnRemaining = turnRemaining,
-                waiting = waiting
+                waiting = isLoading
             )
         }
 

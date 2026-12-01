@@ -62,8 +62,8 @@ import com.kylecorry.trail_sense.shared.dialogs.withCancelableLoading
 import com.kylecorry.trail_sense.shared.extensions.lineString
 import com.kylecorry.trail_sense.shared.extensions.point
 import com.kylecorry.trail_sense.shared.generated.resources.*
+import org.jetbrains.compose.resources.StringResource
 import com.kylecorry.trail_sense.shared.icons.trail.FullscreenExit
-import com.kylecorry.trail_sense.shared.icons.trail.MenuDots
 import com.kylecorry.trail_sense.shared.icons.trail.Recenter
 import com.kylecorry.trail_sense.shared.icons.trail.TrailIcons
 import com.kylecorry.trail_sense.shared.io.SharedGpxIOService
@@ -76,7 +76,6 @@ import com.kylecorry.trail_sense.shared.navigation.Route
 import com.kylecorry.trail_sense.shared.navigation.RouteLocation
 import com.kylecorry.trail_sense.shared.navigation.TrailSenseAppNavigation
 import com.kylecorry.trail_sense.shared.sensors.SensorService
-import com.kylecorry.trail_sense.shared.sharing.ActionItem
 import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.shared.toRelativeDistance
@@ -330,67 +329,24 @@ fun PathOverviewToolScreen(
         )))
     }
 
-    fun showPathMenu() {
-        val current = viewModel.path ?: return
-        val actions = listOf(
-            PathAction.Rename,
-            PathAction.Keep,
-            PathAction.ToggleVisibility,
-            PathAction.Export,
-            PathAction.Simplify,
-            PathAction.ReplaceElevations,
-            PathAction.ViewPoints,
-            PathAction.Move
-        )
-
-        val actionItems = actions.mapNotNull { action ->
-            val name = when (action) {
-                PathAction.Rename -> strings.get(Res.string.rename)
-                PathAction.Keep -> if (current.temporary) strings.get(Res.string.keep_forever) else null
-                PathAction.ToggleVisibility -> if (current.style.visible) {
-                    strings.get(Res.string.hide)
-                } else {
-                    strings.get(Res.string.show)
-                }
-
-                PathAction.Export -> strings.get(Res.string.export)
-                PathAction.Simplify -> strings.get(Res.string.simplify)
-                PathAction.ReplaceElevations -> strings.get(Res.string.replace_elevations)
-                PathAction.ViewPoints -> strings.get(Res.string.points)
-                PathAction.Move -> strings.get(Res.string.move_to)
-                else -> null
-            }
-            name?.let {
-                ActionItem(it, TrailIcons.MenuDots) {
-                    when (action) {
-                        PathAction.Export -> ExportPathCommand(
-                            host,
-                            scope,
-                            SharedGpxIOService(),
-                            pathService
-                        ).execute(current)
-
-                        PathAction.Rename -> RenamePathCommand(scope, pathService).execute(current)
-                        PathAction.Keep -> KeepPathCommand(scope, pathService).execute(current)
-                        PathAction.ToggleVisibility -> TogglePathVisibilityCommand(scope, pathService)
-                            .execute(current)
-
-                        PathAction.Simplify -> simplifyCommand.execute(current)
-                        PathAction.ReplaceElevations -> ReplacePathElevationsCommand(scope, pathService)
-                            .execute(current)
-                        PathAction.ViewPoints -> viewPoints()
-                        PathAction.Move -> movePath()
-                        else -> {
-                            // Do nothing
-                        }
-                    }
-                }
-            }
+    val pathActions = buildList<Pair<StringResource, () -> Unit>> {
+        val current = path ?: return@buildList
+        add(Res.string.rename to { RenamePathCommand(scope, pathService).execute(current) })
+        if (current.temporary) {
+            add(Res.string.keep_forever to { KeepPathCommand(scope, pathService).execute(current) })
         }
-
-        scope.launch {
-            effects.chooseAction(current.name ?: strings.get(Res.string.path), null, actionItems)?.action?.invoke()
-        }
+        add((if (current.style.visible) Res.string.hide else Res.string.show) to {
+            TogglePathVisibilityCommand(scope, pathService).execute(current)
+        })
+        add(Res.string.export to {
+            ExportPathCommand(host, scope, SharedGpxIOService(), pathService).execute(current)
+        })
+        add(Res.string.simplify to { simplifyCommand.execute(current) })
+        add(Res.string.replace_elevations to {
+            ReplacePathElevationsCommand(scope, pathService).execute(current)
+        })
+        add(Res.string.points to ::viewPoints)
+        add(Res.string.move_to to ::movePath)
     }
 
     fun addPoint() {
@@ -459,7 +415,7 @@ fun PathOverviewToolScreen(
         model = model,
         listState = listState,
         onBack = rememberTrailSenseBack(),
-        onMenuClick = ::showPathMenu,
+        pathActions = pathActions,
         onAddPoint = ::addPoint,
         mapPreview = {
             PathMapPreview(

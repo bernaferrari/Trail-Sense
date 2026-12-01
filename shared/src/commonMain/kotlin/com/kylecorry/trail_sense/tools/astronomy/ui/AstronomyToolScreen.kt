@@ -39,7 +39,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -85,7 +84,6 @@ import com.kylecorry.trail_sense.shared.quickactions.ComposeQuickActionButtonVie
 import com.kylecorry.trail_sense.shared.sensors.SensorService
 import com.kylecorry.trail_sense.shared.sensors.gps.MockedGPS
 import com.kylecorry.trail_sense.shared.text.markdown.MarkdownService
-import com.kylecorry.trail_sense.shared.time.atEndOfDay
 import com.kylecorry.trail_sense.shared.time.atStartOfDay
 import com.kylecorry.trail_sense.shared.time.minusDays
 import com.kylecorry.trail_sense.shared.time.plusDays
@@ -128,7 +126,6 @@ import com.kylecorry.trail_sense.shared.sensors.gps.CachedLocationGPS
 import com.kylecorry.trail_sense.shared.views.LocalErrorBanner
 import kotlin.time.Clock
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -449,8 +446,8 @@ internal class AstronomyViewModel(
         private set
     var seekTime by mutableStateOf(Clock.System.now())
         private set
-    var seekProgress by mutableFloatStateOf(0f)
-        private set
+    val seekProgress: Float
+        get() = chart.fractionAt(seekTime) * MAX_SEEK_PROGRESS
     var seekPositions by mutableStateOf<AstroPositions?>(null)
         private set
 
@@ -459,8 +456,6 @@ internal class AstronomyViewModel(
         private set
 
     private var data = AstroChartData(emptyList(), emptyList())
-    private var minChartTime = Clock.System.now()
-    private var maxChartTime = Clock.System.now()
     private var gpsErrorShown = false
     private var refreshJob: Job? = null
     private var tickerJob: Job? = null
@@ -533,15 +528,11 @@ internal class AstronomyViewModel(
         }
         isSeeking = true
         seekTime = time ?: Clock.System.now()
-        seekProgress = getSeekProgress().toFloat()
+        refreshSeekDetails()
     }
 
     fun seekTo(value: Float) {
-        seekProgress = value
-        val progress = value.toInt()
-        val seconds = ((maxChartTime - minChartTime).inWholeSeconds * progress /
-            MAX_SEEK_PROGRESS.toFloat()).toLong()
-        seekTime = minChartTime + seconds.seconds
+        seekTime = chart.timeAt(value / MAX_SEEK_PROGRESS)
         refreshSeekDetails()
     }
 
@@ -552,13 +543,6 @@ internal class AstronomyViewModel(
         } else {
             chart.copy(sunPosition = null, moonPosition = null)
         }
-    }
-
-    private fun getSeekProgress(): Int {
-        val totalDuration = (maxChartTime - minChartTime).inWholeSeconds
-        val currentDuration = (seekTime - minChartTime).inWholeSeconds
-        val progress = MAX_SEEK_PROGRESS * currentDuration / totalDuration.toFloat()
-        return progress.toInt()
     }
 
     private fun getSunMoonPositions(time: Instant): AstroPositions {
@@ -627,9 +611,6 @@ internal class AstronomyViewModel(
             val time = if (date == today()) Clock.System.now() else date.atStartOfDay()
             provider.get(place, time)
         }
-
-        minChartTime = data.sun.first().time
-        maxChartTime = minChartTime.atEndOfDay()
 
         val today = date == today()
         chart = chart.copy(
@@ -1073,7 +1054,7 @@ private fun AstronomyTimeSeekerDetails(seeker: AstronomySeeker, onClose: () -> U
         ) {
             AstronomyPositionText(
                 text = seeker.sunPosition,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f).testTag("seeker_sun_position")
             )
             AstronomyPositionText(
                 text = seeker.moonPosition,

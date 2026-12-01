@@ -11,7 +11,6 @@ import com.kylecorry.luna.concurrency.onMain
 import com.kylecorry.trail_sense.shared.dialogs.CoroutinePickers
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.shared.io.FileSubsystem
-import com.kylecorry.trail_sense.tools.offline_maps.domain.IMap
 import com.kylecorry.trail_sense.shared.dialogs.text
 import com.kylecorry.trail_sense.shared.views.compose.AppHost
 import com.kylecorry.trail_sense.shared.views.compose.from
@@ -36,7 +35,8 @@ class CreateMapFromUriCommand(
             )
         } ?: return@onIO CreateMapResult.cancelled
 
-        val type = files.getMimeType(uri) ?: getMimeTypeFromExtension(uri)
+        val type = files.getMimeType(uri)?.takeUnless { it == "application/octet-stream" }
+            ?: getMimeTypeFromExtension(uri)
         val pdfPage = if (type == MIME_TYPE_PDF) {
             val pages = runCatching {
                 context.contentResolver.openFileDescriptor(uri, "r")?.use { descriptor ->

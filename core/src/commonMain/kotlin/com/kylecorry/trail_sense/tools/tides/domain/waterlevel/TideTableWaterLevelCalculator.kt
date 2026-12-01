@@ -38,6 +38,15 @@ class TideTableWaterLevelCalculator(
     var location: Coordinate? = table.location
         private set
 
+    suspend fun hasEstimate(): Boolean {
+        if (tides.isNotEmpty()) return true
+        return when (table.estimator) {
+            TideEstimator.Harmonic, TideEstimator.TideModel -> getHarmonicCalculator() != null
+            TideEstimator.LunitidalInterval -> lunitidal != null
+            TideEstimator.Clock -> false
+        }
+    }
+
     override fun calculate(time: Instant, timeZone: TimeZone): Float = platformRunBlocking {
         calculateSuspend(time, timeZone)
     }

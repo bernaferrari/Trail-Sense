@@ -2040,6 +2040,8 @@
     <string name="weather_empty_action">Start weather monitor</string>
     <string name="tides_until_high">Until high tide</string>
     <string name="tides_until_low">Until low tide</string>
+    <string name="tide_estimate_unavailable">No tide estimate for this location</string>
+    <string name="choose_tide_table">Choose a tide table</string>
     <string name="tides_source_nearby">Nearby: estimated for your location</string>
     <string name="tides_source_table">Tide table: %1$s</string>
     <string name="tides_more_options">More options</string>

@@ -14,6 +14,7 @@ import com.kylecorry.trail_sense.shared.networkQuality
 import com.kylecorry.trail_sense.shared.safeRoundPlaces
 import com.kylecorry.trail_sense.shared.sensors.CustomGPS
 import com.kylecorry.trail_sense.shared.sensors.SensorService
+import com.kylecorry.trail_sense.shared.sensors.gps.currentLocationOrNull
 import com.kylecorry.trail_sense.shared.sensors.gps.age
 import com.kylecorry.trail_sense.tools.paths.domain.IPathService
 import com.kylecorry.trail_sense.tools.paths.domain.PathPoint
@@ -77,14 +78,12 @@ class BacktrackCommand(private val context: Context) : CoroutineCommand {
 
     private suspend fun recordWaypoint(): PathPoint? {
         return onIO {
-            if (!gps.hasValidReading) {
-                return@onIO null
-            }
+            val location = gps.currentLocationOrNull(allowManual = false) ?: return@onIO null
 
             val waypoint = PathPoint(
                 0,
                 0,
-                gps.location,
+                location,
                 altimeter.altitude,
                 Clock.System.now(),
                 cellSignalSensor?.networkQuality()

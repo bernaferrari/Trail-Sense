@@ -39,7 +39,7 @@ class TidesSubsystem private constructor(harmonicsSource: TideHarmonicsSource) {
         } else {
             null
         }
-        val tide = CurrentTideCommand(tideService).execute(table)
+        val tide = CurrentTideCommand(tideService).execute(table) ?: return null
         val times = mutex.withLock {
             if (isDailyStillValid(table, resolvedLocation)) {
                 lastDailyTide!!

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -29,6 +30,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,11 +52,10 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseTileGrid
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolKeywordLoader
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolSearch
 import com.kylecorry.trail_sense.tools.tools.ui.sort.CategoricalToolSort
+import kotlinx.coroutines.launch
 
 /**
- * The Tools tab: pinned tools, then every tool by category, each category one connected grid of quiet tiles in the
- * scheme's colours. Searching swaps the grid for rows with each tool's description, which is what you scan when you
- * don't know a tool's name. Long press any tool for its actions.
+ * Pinned shortcuts lead the list. All other tools appear in their categories, and search includes both.
  */
 @Composable
 fun <T : ToolDescriptor> ToolsScreen(
@@ -75,15 +77,19 @@ fun <T : ToolDescriptor> ToolsScreen(
     val toolSearch = remember(allTools, keywords) { ToolSearch(allTools, keywords) }
     val sorter = remember(strings) { CategoricalToolSort(strings) }
     val searchFocusRequester = remember { FocusRequester() }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
-    var filter by remember { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf("") }
 
     LaunchedEffect(Unit) { onShowLongPressHint() }
 
     DisposableEffect(onSearchFocusRequestChanged, keyboard) {
         onSearchFocusRequestChanged?.invoke {
-            searchFocusRequester.requestFocus()
-            keyboard?.show()
+            scope.launch {
+                listState.scrollToItem(0)
+                if (searchFocusRequester.requestFocus()) keyboard?.show()
+            }
             true
         }
         onDispose {
@@ -91,21 +97,22 @@ fun <T : ToolDescriptor> ToolsScreen(
         }
     }
 
-    // One question: which tool do I need? Search and the grid answer it; nothing on the hub is louder than a tile.
     val isSearching = filter.isNotBlank()
     val results = remember(allTools, filter, toolSearch) {
         if (filter.isBlank()) emptyList() else toolSearch.search(filter)
     }
-    val categories = remember(allTools, sorter) { sorter.sort(allTools) }
+    val categories = remember(allTools, pinnedToolIds, sorter) {
+        sorter.sort(allTools.filterNot { it.id in pinnedToolIds })
+    }
     val pinned = remember(allTools, pinnedToolIds) {
         pinnedToolIds.mapNotNull { id -> allTools.firstOrNull { it.id == id } }
     }
 
-    // The tab's page: the family's large title that collapses as the grid scrolls, settings as its one action.
     com.kylecorry.trail_sense.shared.views.compose.TrailSensePage(
         title = appString(Res.string.tools),
         onBack = null,
         modifier = modifier,
+        state = listState,
         actions = {
             if (onSettingsClick != null) {
                 IconButton(onClick = onSettingsClick) {
@@ -150,18 +157,7 @@ fun <T : ToolDescriptor> ToolsScreen(
                     )
                 }
             } else {
-                item("results") {
-                    Column(verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xxs)) {
-                        results.forEachIndexed { index, tool ->
-                            ToolRow(
-                                tool = tool,
-                                position = TrailSenseGroupPosition.at(index, results.size),
-                                onClick = { onToolClick(tool) },
-                                onLongClick = { onToolLongClick(tool) }
-                            )
-                        }
-                    }
-                }
+                item("results") { ToolRows(results, onToolClick, onToolLongClick) }
             }
         } else {
             if (pinned.isNotEmpty()) {
@@ -169,8 +165,7 @@ fun <T : ToolDescriptor> ToolsScreen(
                     Column {
                         TrailSenseGroupHeader(appString(Res.string.pinned))
                         TrailSenseTileGrid(
-                            pinned.map { it.tile(onToolClick, onToolLongClick) },
-                            titlesForSizing = allTools.map { it.name }
+                            pinned.map { it.tile(onToolClick, onToolLongClick) }
                         )
                     }
                 }
@@ -178,10 +173,7 @@ fun <T : ToolDescriptor> ToolsScreen(
             items(categories, key = { "category_${it.categoryName}" }) { group ->
                 Column {
                     group.categoryName?.let { TrailSenseGroupHeader(it) }
-                    TrailSenseTileGrid(
-                        group.tools.map { it.tile(onToolClick, onToolLongClick) },
-                        titlesForSizing = allTools.map { it.name }
-                    )
+                    ToolRows(group.tools, onToolClick, onToolLongClick)
                 }
             }
         }
@@ -199,20 +191,23 @@ private fun <T : ToolDescriptor> T.tile(onClick: (T) -> Unit, onLongClick: (T) -
 )
 
 @Composable
-private fun ToolRow(
-    tool: ToolDescriptor,
-    position: TrailSenseGroupPosition,
-    onClick: () -> Unit,
-    onLongClick: () -> Unit
+private fun <T : ToolDescriptor> ToolRows(
+    tools: List<T>,
+    onClick: (T) -> Unit,
+    onLongClick: (T) -> Unit
 ) {
-    TrailSenseListItem(
-        title = tool.name,
-        subtitle = tool.description,
-        icon = rememberVectorPainter(tool.icon),
-        iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-        onClick = onClick,
-        onLongClick = onLongClick,
-        position = position
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xxs)) {
+        tools.forEachIndexed { index, tool ->
+            TrailSenseListItem(
+                title = tool.name,
+                subtitle = tool.description,
+                icon = rememberVectorPainter(tool.icon),
+                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                onClick = { onClick(tool) },
+                onLongClick = { onLongClick(tool) },
+                position = TrailSenseGroupPosition.at(index, tools.size)
+            )
+        }
+    }
 }
 

@@ -37,7 +37,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
 data class LocationSheetState(
-    val location: String,
+    val location: String?,
     val coordinateFormat: String,
     val accuracy: String? = null,
     val satellites: String? = null,
@@ -76,7 +76,7 @@ fun LocationSheet(
             }
         },
         onShare = onShare,
-        onCopy = onCopy?.let { copy -> { copy(state.location) } },
+        onCopy = onCopy,
         modifier = modifier
     )
 }
@@ -93,7 +93,7 @@ private fun LocationSheetContent(
     onFormatClick: () -> Unit,
     onShare: () -> Unit,
     modifier: Modifier = Modifier,
-    onCopy: (() -> Unit)? = null
+    onCopy: ((String) -> Unit)? = null
 ) {
     val scheme = MaterialTheme.colorScheme
     Column(modifier = modifier) {
@@ -103,13 +103,14 @@ private fun LocationSheetContent(
             color = scheme.onSurfaceVariant
         )
         Text(
-            text = state.location,
+            text = state.location ?: appString(Res.string.gps_unavailable),
             style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"),
             color = scheme.onSurface,
             modifier = Modifier
                 .padding(top = 4.dp)
                 .testTag("location_title")
         )
+        val location = state.location ?: return@Column
         androidx.compose.material3.AssistChip(
             onClick = onFormatClick,
             label = { Text(state.coordinateFormat) },
@@ -145,7 +146,7 @@ private fun LocationSheetContent(
             if (onCopy != null) {
                 TrailSenseButton(
                     text = systemString(SystemString.Copy),
-                    onClick = onCopy,
+                    onClick = { onCopy(location) },
                     icon = Icons.Rounded.ContentCopy,
                     style = TrailSenseButtonStyle.Tonal,
                     modifier = Modifier.weight(1f)

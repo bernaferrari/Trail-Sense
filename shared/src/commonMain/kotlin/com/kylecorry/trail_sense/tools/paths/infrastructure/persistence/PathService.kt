@@ -143,8 +143,11 @@ class PathService(
             if (backtrackId == path.id) {
                 cache.remove(BACKTRACK_PATH_KEY)
             }
+            deleteSavedPath(path)
         }
+    }
 
+    private suspend fun deleteSavedPath(path: Path) {
         DependencyRegistry.get<INavigator>().cancelPathNavigation(path.id)
         waypointRepo.deleteInPath(path.id)
         pathRepo.delete(path)
@@ -154,10 +157,11 @@ class PathService(
         deleter.delete(group)
     }
 
-    override suspend fun mergePaths(startPathId: Long, endPathId: Long): Long {
-        val start = getPath(startPathId) ?: return 0L
-        val end = getPath(endPathId) ?: return 0L
-        val backtrackId = getBacktrackPathId()
+    override suspend fun mergePaths(startPathId: Long, endPathId: Long): Long = backtrackLock.withLock {
+        val start = getPath(startPathId) ?: return@withLock 0L
+        val end = getPath(endPathId) ?: return@withLock 0L
+        // A fix recorded during the merge must append to the replacement once the snapshot is copied.
+        val backtrackId = cache.getLong(BACKTRACK_PATH_KEY)
         val wasBacktrack = start.id == backtrackId || end.id == backtrackId
         val style = start.style
         val name = start.name ?: end.name
@@ -174,14 +178,12 @@ class PathService(
         addWaypointsToPath(allPoints, newPathId)
 
         if (wasBacktrack) {
-            backtrackLock.withLock {
-                cache.putLong(BACKTRACK_PATH_KEY, newPathId)
-            }
+            cache.putLong(BACKTRACK_PATH_KEY, newPathId)
         }
 
-        deletePath(start)
-        deletePath(end)
-        return newPathId
+        deleteSavedPath(start)
+        deleteSavedPath(end)
+        newPathId
     }
 
     override suspend fun simplifyPath(path: Long, quality: PathSimplificationQuality): Int {

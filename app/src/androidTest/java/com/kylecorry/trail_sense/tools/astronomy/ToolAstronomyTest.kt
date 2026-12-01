@@ -157,10 +157,14 @@ class ToolAstronomyTest : ToolTestBase(ToolIds.ASTRONOMY, location) {
 
         click(id("sunMoonChart"), xPercent = 0.5f, yPercent = 0.5f)
         val middle = waitFor { seekTime() }
+        val sunPosition = id("seeker_sun_position")
+        val firstPosition = waitFor { sunPosition().uiObject.text.orEmpty().also { assertTrue(it.isNotBlank()) } }
 
         click(id("sunMoonChart"), xPercent = 0.9f, yPercent = 0.5f)
         waitFor {
             assertTrue(seekTime() != middle)
+            val nextPosition = sunPosition().uiObject.text.orEmpty()
+            assertTrue(nextPosition.isNotBlank() && nextPosition != firstPosition)
         }
     }
 

@@ -277,7 +277,9 @@ internal class NavigatorDisplay(
 
         // Readable at a glance: hemispheres instead of minus signs, 4 decimals (about 10 m) for decimal degrees; other
         // formats (UTM, MGRS, DMS…) as the person chose them.
-        views.navigationTitle.subtitle = if (userPrefs.coordinateFormat == BuiltInCoordinateFormat.DecimalDegrees) {
+        views.navigationTitle.subtitle = if (viewModel.currentLocation == null) {
+            context.getString(R.string.gps_unavailable)
+        } else if (userPrefs.coordinateFormat == BuiltInCoordinateFormat.DecimalDegrees) {
             val lat = "%.4f° %s".format(kotlin.math.abs(location.latitude), if (location.latitude >= 0) "N" else "S")
             val lon = "%.4f° %s".format(kotlin.math.abs(location.longitude), if (location.longitude >= 0) "E" else "W")
             "$lat  $lon"

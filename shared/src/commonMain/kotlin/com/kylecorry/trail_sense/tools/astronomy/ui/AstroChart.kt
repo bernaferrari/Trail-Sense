@@ -63,12 +63,16 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseSmoothPath
 import com.kylecorry.trail_sense.tools.astronomy.domain.AstronomyService
 import kotlin.time.Instant
-import com.kylecorry.sol.time.Time
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.DurationUnit
+import kotlin.math.roundToLong
 import com.kylecorry.trail_sense.shared.time.toLocalTime
 import kotlin.math.absoluteValue
 
 /**
- * What the sun and moon chart shows: the charted day's altitudes ([sun], [moon], from [startTime] over 24 hours),
+ * What the sun and moon chart shows: the charted day's altitudes ([sun], [moon], from [startTime] through the last reading),
  * where each body is now ([sunPosition], [moonPosition], or null when another day is charted), and whether the
  * twilight limits are drawn ([showBands]).
  */
@@ -79,7 +83,20 @@ data class AstroChartState(
     val sunPosition: Reading<Float>? = null,
     val moonPosition: Reading<Float>? = null,
     val showBands: Boolean = false
-)
+) {
+    internal val duration = sun.lastOrNull()?.let { it.time - startTime }?.takeIf { it > Duration.ZERO } ?: 24.hours
+
+    internal fun timeAt(fraction: Float): Instant =
+        startTime + duration * fraction.coerceIn(0f, 1f).toDouble()
+
+    internal fun fractionAt(time: Instant): Float =
+        ((time - startTime) / duration).toFloat().coerceIn(0f, 1f)
+
+    internal fun axisHourAt(fraction: Float): Int {
+        val minutes = (duration.toDouble(DurationUnit.MINUTES) * fraction).roundToLong()
+        return (startTime + minutes.minutes).toLocalTime().hour
+    }
+}
 
 /**
  * The sun and moon chart in the frame style: Above / Horizon / Below in the gutter, the sun as the one primary line,
@@ -101,15 +118,15 @@ fun AstroChart(
     val fallbackMoon = rememberVectorPainter(TrailIcons.Moon)
     val onClick by rememberUpdatedState(onChartClicked)
 
-    val sunPosition = state.sunPosition?.toVector(state.startTime)
-    val moonPosition = state.moonPosition?.toVector(state.startTime)
-    var selectedHour by remember(state.startTime) { mutableStateOf<Float?>(null) }
+    val sunPosition = state.sunPosition?.toVector(state)
+    val moonPosition = state.moonPosition?.toVector(state)
+    var selectedFraction by remember(state.startTime) { mutableStateOf<Float?>(null) }
 
-    fun select(hour: Float?) {
-        selectedHour = hour
-        onClick(hour?.let { state.startTime + Time.hours(it.toDouble()) })
+    fun select(fraction: Float?) {
+        selectedFraction = fraction
+        onClick(fraction?.let(state::timeAt))
     }
-    val selectedTime = selectedHour?.let { (state.startTime + Time.hours(it.toDouble())).toLocalTime() }
+    val selectedTime = selectedFraction?.let { state.timeAt(it).toLocalTime() }
 
     Column(modifier) {
         TrailSenseChartFrame(
@@ -131,8 +148,8 @@ fun AstroChart(
                         previousLabel = stringResource(Res.string.previous),
                         nextLabel = stringResource(Res.string.next)
                     ) { direction ->
-                        val next = (selectedHour ?: 12f) + direction
-                        if (next in 0f..24f) {
+                        val next = (selectedFraction ?: 0.5f) + direction * (1.hours / state.duration).toFloat()
+                        if (next in 0f..1f) {
                             select(next)
                             true
                         } else false
@@ -152,8 +169,8 @@ fun AstroChart(
                                 select(null)
                                 return@detectTapGestures
                             }
-                            val hour = (((offset.x - inset) / (width - 2 * inset)) * 24f).coerceIn(0f, 24f)
-                            select(hour)
+                            val fraction = ((offset.x - inset) / (width - 2 * inset)).coerceIn(0f, 1f)
+                            select(fraction)
                         }
                     }
             ) {
@@ -167,9 +184,9 @@ fun AstroChart(
                 .padding(start = TrailSenseChartGutter + TrailSenseChartInset - 4.dp, top = TrailSenseSpacing.sm),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            listOf(0, 6, 12, 18, 24).forEach { hour ->
+            listOf(0f, 0.25f, 0.5f, 0.75f, 1f).forEach { fraction ->
                 Text(
-                    (state.startTime + Time.hours(hour.toDouble())).toLocalTime().hour.toString(),
+                    state.axisHourAt(fraction).toString(),
                     style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                     color = scheme.onSurfaceVariant
                 )
@@ -220,10 +237,10 @@ fun DrawScope.drawAstroChart(
     moonImage: ImageBitmap?,
     fallbackMoon: Painter? = null
 ) {
-    val sunLine = state.sun.map { it.toVector(state.startTime) }
-    val moonLine = state.moon.map { it.toVector(state.startTime) }
-    val sunPosition = state.sunPosition?.toVector(state.startTime)
-    val moonPosition = state.moonPosition?.toVector(state.startTime)
+    val sunLine = state.sun.map { it.toVector(state) }
+    val moonLine = state.moon.map { it.toVector(state) }
+    val sunPosition = state.sunPosition?.toVector(state)
+    val moonPosition = state.moonPosition?.toVector(state)
     val sunColor = colors.sun
     val daylightColor = colors.daylight
     val nightColor = colors.night
@@ -405,13 +422,10 @@ private fun DrawScope.drawHorizontal(
     )
 }
 
-/** Hours since [start] and the altitude. */
-private fun Reading<Float>.toVector(start: Instant): Vector2 {
-    return Vector2((time - start).inWholeMilliseconds / 3600000f, value)
-}
+private fun Reading<Float>.toVector(state: AstroChartState) = Vector2(state.fractionAt(time), value)
 
 private fun toScreen(point: Vector2, left: Float, right: Float, top: Float, bottom: Float): Offset {
-    val x = left + (point.x.coerceIn(0f, 24f) / 24f) * (right - left)
+    val x = left + point.x * (right - left)
     val y = bottom - ((point.y.coerceIn(MIN_Y, MAX_Y) - MIN_Y) / (MAX_Y - MIN_Y)) * (bottom - top)
     return Offset(x, y)
 }

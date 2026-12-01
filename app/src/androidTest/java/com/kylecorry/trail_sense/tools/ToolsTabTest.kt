@@ -10,12 +10,14 @@ import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.longClick
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollToEnd
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
 import com.kylecorry.trail_sense.test_utils.TestUtils.back
 import com.kylecorry.trail_sense.test_utils.TestUtils.closeQuickActions
 import com.kylecorry.trail_sense.test_utils.TestUtils.context
 import com.kylecorry.trail_sense.test_utils.TestUtils.openQuickActions
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
+import com.kylecorry.trail_sense.test_utils.byResName
 import com.kylecorry.trail_sense.test_utils.views.desc
 import com.kylecorry.trail_sense.test_utils.views.id
 import com.kylecorry.trail_sense.test_utils.views.quickAction
@@ -32,7 +34,7 @@ class ToolsTabTest : ToolTestBase(0L) {
     @Test
     fun verifyBasicFunctionality() {
         canPinTools()
-        canSortTools()
+        canBrowseCategories()
         canUseQuickActions()
         canUseBottomSheetQuickActions()
         canOpenToolUserGuide()
@@ -48,8 +50,7 @@ class ToolsTabTest : ToolTestBase(0L) {
         back()
     }
 
-    private fun canSortTools() {
-        // The Compose tools tab always groups by category; choosing a sort (by name) is no longer offered there.
+    private fun canBrowseCategories() {
         hasText(string(R.string.tool_category_signaling))
         hasText(string(R.string.flashlight_title))
     }
@@ -57,8 +58,7 @@ class ToolsTabTest : ToolTestBase(0L) {
     private fun canPinTools() {
         hasText(string(R.string.pinned))
 
-        // Unpin the default pins, each from its long-press menu (the pinned tile comes first). The defaults
-        // come from the preferences so the test follows the app's choice of starting pins.
+        // The defaults come from the preferences so the test follows the app's choice of starting pins.
         val pinned = UserPreferences(context).toolPinnedIds
             .filter { getAppService<ToolCatalog>().isToolAvailable(it) }
             .mapNotNull { Tools.getTool(context, it)?.name }
@@ -74,7 +74,12 @@ class ToolsTabTest : ToolTestBase(0L) {
         click(string(R.string.pin), exact = true)
 
         hasText(string(R.string.pinned))
-        hasText(string(R.string.flashlight_title), index = 1)
+        val flashlight = string(R.string.flashlight_title)
+        hasText(flashlight, exact = true)
+        not { hasText(flashlight, exact = true, index = 1) }
+        input(searchBox, flashlight.take(4))
+        hasText(flashlight, exact = true)
+        input(searchBox, "", closeKeyboardOnCompletion = true)
 
         // Unpin flashlight
         longClick(string(R.string.flashlight_title))
@@ -107,9 +112,13 @@ class ToolsTabTest : ToolTestBase(0L) {
     }
 
     private fun canSearch() {
+        scrollToEnd()
+        not { isVisible(searchBox) }
+        click({ view(By.text(string(R.string.tools)).hasAncestor(byResName("bottom_navigation"))) })
+        isVisible({ view(By.clazz("android.widget.EditText").focused(true)) })
         input(searchBox, "Sett")
         hasText(string(R.string.settings))
-        input(searchBox, "")
+        input(searchBox, "", closeKeyboardOnCompletion = true)
         hasText(string(R.string.flashlight_title))
     }
 

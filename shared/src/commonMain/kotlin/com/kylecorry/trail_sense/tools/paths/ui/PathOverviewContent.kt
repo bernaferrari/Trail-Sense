@@ -42,6 +42,8 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialShapes
@@ -415,7 +417,7 @@ fun PathOverviewHost(
     model: PathOverviewModel,
     listState: LazyListState,
     onBack: (() -> Unit)?,
-    onMenuClick: () -> Unit,
+    pathActions: List<Pair<StringResource, () -> Unit>>,
     onAddPoint: () -> Unit,
     mapPreview: @Composable () -> Unit,
     selectedPoint: (@Composable () -> Unit)?,
@@ -451,14 +453,29 @@ fun PathOverviewHost(
         state = listState,
         modifier = modifier,
         actions = {
-            IconButton(
-                onClick = onMenuClick,
-                modifier = Modifier.testTag("path_menu_btn")
-            ) {
-                Icon(
-                    painter = rememberVectorPainter(TrailIcons.MenuDots),
-                    contentDescription = appString(Res.string.details)
-                )
+            var menuOpen by remember { mutableStateOf(false) }
+            Box {
+                IconButton(
+                    onClick = { menuOpen = true },
+                    enabled = pathActions.isNotEmpty(),
+                    modifier = Modifier.testTag("path_menu_btn")
+                ) {
+                    Icon(
+                        painter = rememberVectorPainter(TrailIcons.MenuDots),
+                        contentDescription = appString(Res.string.details)
+                    )
+                }
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    pathActions.forEach { (label, action) ->
+                        DropdownMenuItem(
+                            text = { Text(appString(label)) },
+                            onClick = {
+                                menuOpen = false
+                                action()
+                            }
+                        )
+                    }
+                }
             }
         },
         floatingActionButton = {
@@ -802,7 +819,7 @@ private fun PathOverviewHostPreview() {
             model = PathOverviewModel.empty(0),
             listState = rememberLazyListState(),
             onBack = {},
-            onMenuClick = {},
+            pathActions = emptyList(),
             onAddPoint = {},
             mapPreview = {},
             selectedPoint = null,

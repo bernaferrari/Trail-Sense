@@ -42,6 +42,8 @@ class TideService(private val harmonicsSource: TideHarmonicsSource) {
     private val cache =
         MemoryLRUCache<Pair<TideTable, Coordinate?>, TideTableWaterLevelCalculator>(100)
 
+    suspend fun hasEstimate(table: TideTable): Boolean = getTableCalculator(table).hasEstimate()
+
     suspend fun getTides(
         table: TideTable,
         date: LocalDate,

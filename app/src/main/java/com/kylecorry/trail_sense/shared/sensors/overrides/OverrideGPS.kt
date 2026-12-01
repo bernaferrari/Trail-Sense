@@ -39,7 +39,7 @@ class OverrideGPS(context: Context, updateFrequency: Long = 1000L) :
     override val satellites: Int
         get() = 0
     override val hasValidReading: Boolean
-        get() = true
+        get() = userPrefs.gps.hasLocationOverride
     override val altitude: Float
         get() = userPrefs.altitudeOverride
     override val bearing: Bearing?

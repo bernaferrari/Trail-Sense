@@ -2,6 +2,8 @@ package com.kylecorry.trail_sense.tools.tides.domain
 
 import com.kylecorry.sol.science.oceanography.Tide
 import com.kylecorry.sol.units.Coordinate
+import com.kylecorry.trail_sense.tools.tides.domain.commands.CurrentTideCommand
+import com.kylecorry.trail_sense.tools.tides.domain.waterlevel.TideEstimator
 import com.kylecorry.trail_sense.tools.tides.domain.waterlevel.TideHarmonicsSource
 import com.kylecorry.trail_sense.tools.tides.infrastructure.model.TideModelResult
 import kotlinx.coroutines.test.runTest
@@ -11,6 +13,8 @@ import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlin.time.Instant
 
 class TideServicePhaseTest {
@@ -20,6 +24,15 @@ class TideServicePhaseTest {
         override suspend fun getHarmonics(location: Coordinate): TideModelResult? = null
         override val currentLocation: Coordinate = Coordinate.zero
     })
+
+    @Test
+    fun noCurrentTideOutsideModelCoverage() = runTest {
+        val nearby = TideTable(-1, emptyList(), estimator = TideEstimator.TideModel)
+        assertNull(CurrentTideCommand(service).execute(nearby))
+
+        val manual = TideTable(1, listOf(Tide.high(time(10, 14, 0), 2f)))
+        assertTrue(service.hasEstimate(manual))
+    }
 
     @Test
     fun phaseGoesAllTheWayAroundBetweenTides() = runTest {

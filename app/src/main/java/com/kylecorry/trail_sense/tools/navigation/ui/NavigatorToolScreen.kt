@@ -145,6 +145,19 @@ fun NavigatorToolScreen(
         }
     }
 
+    fun locationUnavailable() {
+        effects.showMessage(resources.getString(R.string.shared_map_location_unavailable))
+    }
+
+    fun shareCurrentLocation(format: BuiltInCoordinateFormat) {
+        val location = viewModel.currentLocation
+        if (location == null) {
+            locationUnavailable()
+            return
+        }
+        scope.launch { shareLocation(context, effects, appNavigator, location, format) }
+    }
+
     // One-time wiring of the rendering objects to the ViewModel.
     DisposableEffect(display) {
         NavigationQuickActionBinder(
@@ -155,14 +168,12 @@ fun NavigatorToolScreen(
         ).bind()
 
         views.navigationTitle.onSubtitleLongClick = {
-            scope.launch {
-                shareLocation(context, effects, appNavigator, viewModel.sensors.gps.location)
-            }
+            shareCurrentLocation(userPrefs.coordinateFormat)
             true
         }
         views.navigationTitle.onSubtitleClick = { viewModel.openLocationSheet(userPrefs.coordinateFormat) }
         views.altitude.onClick = { viewModel.openAltitudeSheet() }
-        views.linearCompass.setOnClickListener { viewModel.toggleDestinationBearing() }
+        views.linearCompass.setOnClickListener { viewModel.toggleDestinationBearing(::locationUnavailable) }
         views.onBeaconClick = { appNavigator.navigate(Route.BeaconList()) }
         views.onBeaconLongClick = {
             // Straight to the editor, as the map and the field guide do: Save and Back return here.
@@ -172,7 +183,7 @@ fun NavigatorToolScreen(
         views.accuracyView.setOnClickListener {
             ImproveAccuracyAlerter().alert(views.accuracyView.getSensors())
         }
-        views.radarCompassMap.setOnSingleTapListener { viewModel.toggleDestinationBearing() }
+        views.radarCompassMap.setOnSingleTapListener { viewModel.toggleDestinationBearing(::locationUnavailable) }
         views.radarCompassMap.setOnLongPressListener {
             display.layerSheet.dismiss()
             display.layers.pause(views.radarCompassMap)
@@ -266,17 +277,7 @@ fun NavigatorToolScreen(
                         }
                     }
                 },
-                onShare = {
-                    scope.launch {
-                        shareLocation(
-                            context,
-                            effects,
-                            appNavigator,
-                            viewModel.sensors.gps.location,
-                            viewModel.locationFormat
-                        )
-                    }
-                },
+                onShare = { shareCurrentLocation(viewModel.locationFormat) },
                 modifier = Modifier.fillMaxWidth(),
                 onCopy = { text ->
                     com.kylecorry.andromeda.clipboard.Clipboard.copy(
@@ -346,7 +347,7 @@ private fun getLocationSheetState(
 
     val timeAgo = (Clock.System.now() - gps.timestamp)
     return LocationSheetState(
-        location = formatService.formatLocation(gps.location, format),
+        location = viewModel.currentLocation?.let { formatService.formatLocation(it, format) },
         coordinateFormat = formatService.formatCoordinateType(format),
         accuracy = accuracy,
         satellites = (gps.satellites ?: 0).toString(),

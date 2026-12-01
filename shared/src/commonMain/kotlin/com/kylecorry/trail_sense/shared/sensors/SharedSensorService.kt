@@ -514,7 +514,7 @@ internal class SharedOverrideGPS(
     override val verticalAccuracy: Float? = null
     override val horizontalAccuracy: Float? = null
     override val satellites: Int = 0
-    override val hasValidReading: Boolean = true
+    override val hasValidReading: Boolean get() = userPrefs.gps.hasLocationOverride
     override val altitude: Float get() = userPrefs.altitudeOverride
     override val bearing: Bearing? = null
     override val bearingAccuracy: Float? = null

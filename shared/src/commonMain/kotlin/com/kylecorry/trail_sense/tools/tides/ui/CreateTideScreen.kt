@@ -101,7 +101,6 @@ import com.kylecorry.trail_sense.tools.beacons.infrastructure.persistence.IBeaco
 import com.kylecorry.trail_sense.tools.beacons.infrastructure.sort.ClosestBeaconSort
 import com.kylecorry.trail_sense.tools.guide.infrastructure.UserGuideUtils
 import com.kylecorry.trail_sense.tools.tides.domain.TideTable
-import com.kylecorry.trail_sense.tools.tides.domain.TideTableIsDirtySpecification
 import com.kylecorry.trail_sense.tools.tides.domain.waterlevel.TideEstimator
 import com.kylecorry.trail_sense.tools.tides.infrastructure.persistence.ITideTableRepo
 import kotlin.time.Duration
@@ -234,6 +233,7 @@ internal class CreateTideViewModel(
     private var editingId: Long = editTideId
     private var editingTide by mutableStateOf<TideTable?>(null)
 
+    private var initialDraft by mutableStateOf<TideDraft?>(null)
     private var nextTideEntryId = 1L
 
     var name by mutableStateOf("")
@@ -261,6 +261,7 @@ internal class CreateTideViewModel(
             loadEditingTide()
         } else {
             tideEntries = listOf(newTideEntry())
+            initialDraft = draft()
         }
     }
 
@@ -279,6 +280,7 @@ internal class CreateTideViewModel(
                     tideEntries = listOf(newTideEntry())
                 }
             }
+            initialDraft = draft()
         }
     }
 
@@ -362,7 +364,18 @@ internal class CreateTideViewModel(
     }
 
     val hasChanges: Boolean
-        get() = TideTableIsDirtySpecification(editingTide).isSatisfiedBy(getTide())
+        get() = initialDraft?.let { it != draft() } ?: false
+
+    private fun draft() = TideDraft(name, location, isSemidiurnal, estimateType, lunitidalInterval, tideEntries)
+
+    private data class TideDraft(
+        val name: String,
+        val location: Coordinate?,
+        val isSemidiurnal: Boolean,
+        val estimateType: EstimateType,
+        val lunitidalInterval: Duration?,
+        val entries: List<TideEntry>
+    )
 
     private fun getEstimateAlgorithm(): TideEstimator {
         return when (estimateType) {

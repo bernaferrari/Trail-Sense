@@ -32,6 +32,20 @@ class CreateTideViewModelTest {
     }
 
     @Test
+    fun anIncompleteDraftStillHasUnsavedChanges() {
+        val viewModel = newViewModel()
+        viewModel.name = "Harbor"
+        assertFalse(viewModel.formIsValid())
+        assertTrue(viewModel.hasChanges)
+        viewModel.name = ""
+        assertFalse(viewModel.hasChanges)
+
+        val entry = viewModel.tideEntries.single()
+        viewModel.updateTideEntry(entry.copy(isHigh = false))
+        assertTrue(viewModel.hasChanges)
+    }
+
+    @Test
     fun clockTableNeedsATimedTide() {
         val viewModel = newViewModel()
         val entry = viewModel.tideEntries.first()

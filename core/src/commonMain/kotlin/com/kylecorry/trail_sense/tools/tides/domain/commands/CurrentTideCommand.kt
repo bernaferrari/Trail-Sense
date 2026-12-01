@@ -13,7 +13,8 @@ class CurrentTideCommand(
     private val timeProvider: ZonedDateTimeProvider = SystemZonedDateTimeProvider()
 ) {
 
-    suspend fun execute(table: TideTable): CurrentTideData = onDefault {
+    suspend fun execute(table: TideTable): CurrentTideData? = onDefault {
+        if (!tideService.hasEstimate(table)) return@onDefault null
         val now = timeProvider.getTime()
         val level = tideService.getWaterLevel(table, now.instant, now.timeZone)
         val isRising = tideService.isRising(table, now.instant, now.timeZone)
