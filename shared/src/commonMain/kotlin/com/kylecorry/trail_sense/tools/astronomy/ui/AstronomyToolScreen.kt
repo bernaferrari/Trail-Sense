@@ -15,6 +15,8 @@ import com.kylecorry.trail_sense.shared.views.compose.chartHeight
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,6 +54,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -967,28 +970,14 @@ private fun AstronomyScreen(
                         .height(chartHeight())
                         .testTag("sunMoonChart")
                 )
+                if (seeker != null) {
+                    Spacer(Modifier.height(TrailSenseSpacing.lg))
+                    AstronomyTimeSeekerCard(seeker, onSeek, onCloseSeeker)
+                }
             }
         }
 
-        if (seeker != null) {
-            item(key = "seeker") {
-                TrailSenseCard(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    shape = RoundedCornerShape(TrailSenseShape.groupOuter)
-                ) {
-                    AstronomyTimeSeekerDetails(seeker, onCloseSeeker)
-                    Slider(
-                        value = seeker.value,
-                        onValueChange = onSeek,
-                        valueRange = 0f..seeker.maxValue,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = TrailSenseSpacing.md)
-                            .testTag("time_seeker")
-                    )
-                }
-            }
-        } else {
+        if (seeker == null) {
             item(key = "bodies") {
                 AstronomyDetailList(
                     items = others,
@@ -1017,6 +1006,36 @@ private fun AstronomyScreen(
 private const val SUN_ITEM_ID = 1L
 
 @Composable
+private fun AstronomyTimeSeekerCard(
+    seeker: AstronomySeeker,
+    onSeek: (Float) -> Unit,
+    onClose: () -> Unit
+) {
+    val requester = remember { BringIntoViewRequester() }
+    var placed by remember { mutableStateOf(false) }
+    LaunchedEffect(placed) {
+        if (placed) requester.bringIntoView()
+    }
+
+    TrailSenseCard(
+        modifier = Modifier.bringIntoViewRequester(requester).onPlaced { placed = true },
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(TrailSenseShape.groupOuter)
+    ) {
+        AstronomyTimeSeekerDetails(seeker, onClose)
+        Slider(
+            value = seeker.value,
+            onValueChange = onSeek,
+            valueRange = 0f..seeker.maxValue,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = TrailSenseSpacing.md)
+                .testTag("time_seeker")
+        )
+    }
+}
+
+@Composable
 private fun AstronomyTimeSeekerDetails(seeker: AstronomySeeker, onClose: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth()
@@ -1024,7 +1043,7 @@ private fun AstronomyTimeSeekerDetails(seeker: AstronomySeeker, onClose: () -> U
         Box(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = seeker.time,
-                modifier = Modifier.align(Alignment.Center),
+                modifier = Modifier.align(Alignment.Center).testTag("seeker_time"),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
                     fontFeatureSettings = "tnum"

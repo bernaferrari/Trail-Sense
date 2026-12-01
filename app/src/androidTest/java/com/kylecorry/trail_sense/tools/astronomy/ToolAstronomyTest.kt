@@ -1,6 +1,5 @@
 package com.kylecorry.trail_sense.tools.astronomy
 
-import androidx.test.uiautomator.By
 import com.kylecorry.andromeda.sense.Sensors
 import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.trail_sense.R
@@ -14,20 +13,18 @@ import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.longClick
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollToStart
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollUntil
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
 import com.kylecorry.trail_sense.test_utils.TestUtils
 import com.kylecorry.trail_sense.test_utils.TestUtils.handleExactAlarmsDialog
 import com.kylecorry.trail_sense.test_utils.TestUtils.waitFor
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
-import com.kylecorry.trail_sense.test_utils.byResName
 import com.kylecorry.trail_sense.test_utils.views.desc
 import com.kylecorry.trail_sense.test_utils.views.id
 import com.kylecorry.trail_sense.test_utils.views.quickAction
-import com.kylecorry.trail_sense.test_utils.views.view
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCatalog
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolIds
-import java.util.regex.Pattern
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -156,27 +153,25 @@ class ToolAstronomyTest : ToolTestBase(ToolIds.ASTRONOMY, location) {
         goToDate(2025, 6, 21)
 
         click(id("sunMoonChart"), xPercent = 0.5f, yPercent = 0.5f)
-        val middle = waitFor { seekTime() }
-        val sunPosition = id("seeker_sun_position")
-        val firstPosition = waitFor { sunPosition().uiObject.text.orEmpty().also { assertTrue(it.isNotBlank()) } }
+        val (firstTime, firstPosition) = readSeeker()
 
+        scrollToStart()
         click(id("sunMoonChart"), xPercent = 0.9f, yPercent = 0.5f)
-        waitFor {
-            assertTrue(seekTime() != middle)
-            val nextPosition = sunPosition().uiObject.text.orEmpty()
-            assertTrue(nextPosition.isNotBlank() && nextPosition != firstPosition)
-        }
+        scrollUntil(amountPerScroll = 0.3f) { isVisible(id("seeker_sun_position"), waitForTime = 0) }
+        val (nextTime, nextPosition) = readSeeker()
+        assertTrue(nextTime != firstTime)
+        assertTrue(nextPosition != firstPosition)
     }
 
-    /**
-     * The time shown for the time seeker, which is the time label just above the seek bar.
-     */
-    private fun seekTime(): String {
-        val seeker = view(byResName("time_seeker")).uiObject.visibleBounds
-        return TestUtils.device.findObjects(By.text(Pattern.compile("\\d{1,2}:\\d{2}.*")))
-            .filter { it.visibleBounds.bottom <= seeker.top }
-            .maxBy { it.visibleBounds.bottom }
-            .text
+    private fun readSeeker(): Pair<String, String> {
+        val time = id("seeker_time")
+        val position = id("seeker_sun_position")
+        return waitFor {
+            val timeText = time().uiObject.text.orEmpty()
+            val positionText = position().uiObject.text.orEmpty()
+            assertTrue(timeText.isNotBlank() && positionText.isNotBlank())
+            timeText to positionText
+        }
     }
 
     private fun goToDate(year: Int, month: Int, day: Int) {

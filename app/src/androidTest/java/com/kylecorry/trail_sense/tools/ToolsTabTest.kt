@@ -19,7 +19,6 @@ import com.kylecorry.trail_sense.test_utils.TestUtils.openQuickActions
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
 import com.kylecorry.trail_sense.test_utils.byResName
 import com.kylecorry.trail_sense.test_utils.views.desc
-import com.kylecorry.trail_sense.test_utils.views.id
 import com.kylecorry.trail_sense.test_utils.views.quickAction
 import com.kylecorry.trail_sense.test_utils.views.view
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCatalog
@@ -46,7 +45,7 @@ class ToolsTabTest : ToolTestBase(0L) {
 
     private fun canOpenSettings() {
         click(desc(string(R.string.settings)))
-        hasText(string(R.string.general))
+        hasText(string(R.string.appearance), exact = true)
         back()
     }
 
@@ -123,9 +122,11 @@ class ToolsTabTest : ToolTestBase(0L) {
     }
 
     private fun canOpenTool() {
-        click(string(R.string.flashlight_title))
-        isVisible(id("screen_flashlight_btn"))
-        back()
+        val flashlight = string(R.string.flashlight_title)
+        click(flashlight, exact = true)
+        isVisible(desc(string(R.string.back)))
+        hasText(flashlight, exact = true)
+        click(desc(string(R.string.back)))
         isVisible(desc(string(R.string.settings)))
     }
 
