@@ -8,8 +8,6 @@ interface ISatelliteGPS : GpsSensor, SatelliteStatusSensor
 
 /** A device fix or an explicitly supplied position suitable for navigation. */
 fun GpsSensor.currentLocationOrNull(allowManual: Boolean = true): Coordinate? {
-    if (!hasValidReading || this is MockedGPS || (!allowManual && this is InactiveGPS)) {
-        return null
-    }
-    return location
+    if (!hasValidReading || this is MockedGPS) return null
+    return location.takeIf { allowManual || this !is InactiveGPS }
 }
