@@ -24,6 +24,7 @@ import com.kylecorry.trail_sense.shared.sensors.SensorService
 import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.shared.views.DurationPickerDialog
+import com.kylecorry.trail_sense.shared.views.compose.AppPermission
 import com.kylecorry.trail_sense.shared.views.compose.AppHost
 import com.kylecorry.trail_sense.shared.views.compose.LocalScreenEffects
 import com.kylecorry.trail_sense.tools.paths.PathsToolServices
@@ -224,7 +225,7 @@ fun PathsToolScreen(
         onBacktrackToggleClick = if (backtrack?.isSupported == true) {
             {
                 ToggleBacktrackCommand(effects, scope) {
-                    effects.showMessage(strings.get(Res.string.backtrack_no_permission))
+                    effects.explainPermissionDenied(AppPermission.Backtrack)
                 }.execute()
             }
         } else null,

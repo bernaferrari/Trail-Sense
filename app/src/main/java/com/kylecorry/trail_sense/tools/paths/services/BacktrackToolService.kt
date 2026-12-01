@@ -1,6 +1,8 @@
 package com.kylecorry.trail_sense.tools.paths.services
 
 import android.content.Context
+import android.widget.Toast
+import com.kylecorry.luna.concurrency.onMain
 import com.kylecorry.andromeda.permissions.Permissions
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.main.getAppService
@@ -17,6 +19,7 @@ import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
 import com.kylecorry.trail_sense.shared.preferences.onEachChange
 import com.kylecorry.trail_sense.tools.paths.PathsToolRegistration
 import com.kylecorry.trail_sense.tools.paths.domain.IPathService
+import com.kylecorry.trail_sense.tools.paths.infrastructure.BacktrackLocationIssue
 import com.kylecorry.trail_sense.tools.paths.infrastructure.BacktrackScheduler
 import com.kylecorry.trail_sense.tools.paths.infrastructure.services.BacktrackService
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolService
@@ -59,6 +62,13 @@ class BacktrackToolService(private val context: Context) : ToolService {
     }
 
     override suspend fun enable() {
+        val issue = BacktrackLocationIssue.current(context)
+        if (issue != null) {
+            // Tiles can enable the service without going through the in-app permission dialog.
+            onMain { Toast.makeText(context, issue.message, Toast.LENGTH_LONG).show() }
+            return
+        }
+
         if (!Permissions.canStartLocationForegroundService(context)) {
             ServiceRestartAlerter(context).alert()
             getAppService<Logger>().warn(

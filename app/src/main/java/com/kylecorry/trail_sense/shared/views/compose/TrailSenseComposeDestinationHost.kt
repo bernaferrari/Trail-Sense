@@ -1,8 +1,11 @@
 package com.kylecorry.trail_sense.shared.views.compose
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -13,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import com.kylecorry.andromeda.core.system.Intents
 import com.kylecorry.andromeda.camera.AndroidCamera
 import com.kylecorry.andromeda.core.cache.DependencyRegistry
 import com.kylecorry.andromeda.core.coroutines.BackgroundMinimumState
@@ -27,7 +31,7 @@ import com.kylecorry.trail_sense.shared.dialogs.Alerts
 import com.kylecorry.trail_sense.shared.extensions.inBackground
 import com.kylecorry.trail_sense.shared.navigation.Route
 import com.kylecorry.trail_sense.shared.navigation.TrailSenseNavigator
-import com.kylecorry.trail_sense.shared.permissions.canStartLocationForgroundService
+import com.kylecorry.trail_sense.tools.paths.infrastructure.BacktrackLocationIssue
 import com.kylecorry.trail_sense.shared.sharing.ActionItem
 import com.kylecorry.trail_sense.shared.sharing.ActionSheetContent
 import kotlinx.coroutines.CoroutineScope
@@ -132,22 +136,41 @@ class TrailSenseComposeDestinationHost(
     }
 
     private fun requestBacktrackPermission(action: (hasPermission: Boolean) -> Unit) {
-        if (Permissions.canStartLocationForgroundService(context)) {
-            action(true)
-            return
+        fun checkLocation() {
+            val issue = BacktrackLocationIssue.current(context)
+            if (issue != null) {
+                Alerts.dialog(
+                    context,
+                    getString(R.string.backtrack),
+                    getString(issue.message),
+                    okText = getString(R.string.settings)
+                ) { cancelled ->
+                    if (!cancelled) {
+                        when (issue) {
+                            BacktrackLocationIssue.PrecisePermission -> context.startActivity(Intents.appSettings(context))
+                            BacktrackLocationIssue.ManualLocation -> navigator.navigate(Route.CalibrateGps)
+                            BacktrackLocationIssue.DeviceUnavailable -> {
+                                try {
+                                    context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                                } catch (_: ActivityNotFoundException) {
+                                    context.startActivity(Intent(Settings.ACTION_SETTINGS))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            action(issue == null)
         }
 
-        requestPermissions(
-            listOf(
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION
+        if (Permissions.canGetFineLocation(context)) {
+            checkLocation()
+        } else {
+            // Android requires both in the same request to upgrade an approximate grant.
+            requestRuntimePermissions(
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+                ::checkLocation
             )
-        ) {
-            val hasPermission = Permissions.canStartLocationForgroundService(context)
-            if (!hasPermission) {
-                Alerts.snackbar(context, getString(R.string.backtrack_no_permission))
-            }
-            action(hasPermission)
         }
     }
 

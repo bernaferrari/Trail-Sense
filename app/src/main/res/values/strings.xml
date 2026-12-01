@@ -1236,6 +1236,8 @@
     <string name="allow_schedule_exact_alarms_instructions">This allows %1$s to set exact alarms and reminders, such as sunset alerts. Without this, alarms may not trigger at the correct time.\n\nTo allow, click ‘%2$s’ and enable the setting for allowing alarms and reminders.</string>
     <string name="exact_alarm_permission_denied">Alarms and reminders denied, alerts may be inaccurate.</string>
     <string name="sunset_alerts_background_location_disclaimer">Sunset alerts may be inaccurate while traveling</string>
+    <string name="backtrack_precise_location_required">Allow precise location in the app permissions to record a path with Backtrack.</string>
+    <string name="backtrack_auto_location_required">Turn on Auto adjust location in GPS settings to record a path with Backtrack.</string>
     <string name="backtrack_no_permission">Backtrack requires location permission to run</string>
     <string name="pref_backtrack_notifications_link" translatable="false">pref_backtrack_notifications_link</string>
     <!--    %s is the notification channel name. Ex. Backtrack-->
