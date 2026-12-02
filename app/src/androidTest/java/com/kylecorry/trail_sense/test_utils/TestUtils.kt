@@ -18,6 +18,7 @@ import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.os.Build
 import android.os.Handler
+import android.os.SystemClock
 import android.os.Looper
 import androidx.annotation.StringRes
 import androidx.core.content.getSystemService
@@ -361,23 +362,18 @@ object TestUtils {
     }
 
     fun <T> waitFor(durationMillis: Long = 5000, action: () -> T): T {
-        var remaining = durationMillis
-        var times = 0
-        var lastException: Throwable? = null
-        val startTime = System.currentTimeMillis()
-        while (remaining > 0 || times == 0) {
+        val deadline = SystemClock.elapsedRealtime() + durationMillis
+        while (true) {
             try {
                 return action()
+            } catch (e: InterruptedException) {
+                throw e
             } catch (e: Throwable) {
-                lastException = e
+                val remaining = deadline - SystemClock.elapsedRealtime()
+                if (remaining <= 0) throw e
+                Thread.sleep(minOf(100L, remaining))
             }
-            remaining = durationMillis - (System.currentTimeMillis() - startTime)
-            times++
         }
-        if (lastException != null) {
-            throw lastException
-        }
-        throw Exception("Timeout")
     }
 
     // NOTIFICATIONS
