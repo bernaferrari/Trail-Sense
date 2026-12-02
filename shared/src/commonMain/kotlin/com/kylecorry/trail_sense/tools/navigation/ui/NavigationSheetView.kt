@@ -421,22 +421,7 @@ class NavigationSheetView {
             navigator.getGuidance(destination, location, values.elevation, values.declination, useTrueNorthOverride)
         }
         if (guidance == null) {
-            val strings = getAppService<AppStrings>()
-            val name = when (destination) {
-                is Destination.Beacon -> destination.beacon.name
-                is Destination.Path -> destination.path.name ?: strings.get(Res.string.path)
-                is Destination.Bearing -> strings.get(Res.string.bearing)
-            }
-            titleAction = when (destination) {
-                is Destination.Beacon -> { -> onOpenBeacon?.invoke(destination.beacon.id) }
-                is Destination.Path -> { -> onOpenPath?.invoke(destination.path.id) }
-                is Destination.Bearing -> null
-            }
-            model = SheetModel(
-                title = name,
-                showCancel = isNavigating,
-                details = listOf(SheetDetail(strings.get(Res.string.gps_unavailable)))
-            )
+            showLocationUnavailable(destination)
             return
         }
         val direction = directionState(guidance, values)
@@ -445,6 +430,25 @@ class NavigationSheetView {
             is Destination.Bearing -> updateBearingNavigation(guidance, direction)
             is Destination.Path -> updatePathNavigation(destination, guidance, values, direction)
         }
+    }
+
+    private fun showLocationUnavailable(destination: Destination) {
+        val strings = getAppService<AppStrings>()
+        val name = when (destination) {
+            is Destination.Beacon -> destination.beacon.name
+            is Destination.Path -> destination.path.name ?: strings.get(Res.string.path)
+            is Destination.Bearing -> strings.get(Res.string.bearing)
+        }
+        titleAction = when (destination) {
+            is Destination.Beacon -> { -> onOpenBeacon?.invoke(destination.beacon.id) }
+            is Destination.Path -> { -> onOpenPath?.invoke(destination.path.id) }
+            is Destination.Bearing -> null
+        }
+        model = SheetModel(
+            title = name,
+            showCancel = isNavigating,
+            details = listOf(SheetDetail(strings.get(Res.string.gps_unavailable)))
+        )
     }
 
     private fun showLoading() {

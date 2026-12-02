@@ -87,33 +87,31 @@ private fun showToolActions(
     viewModel: ToolsHomeViewModel,
     tool: Tool
 ) {
-    val actions = listOfNotNull(
-        if (tool.isExperimental) context.getString(R.string.experimental) else null,
-        if (tool.description != null) context.getString(R.string.pref_category_about) else null,
-        if (viewModel.isPinned(tool.id)) context.getString(R.string.unpin) else context.getString(R.string.pin),
-        if (tool.guideId != null) context.getString(R.string.tool_user_guide_title) else null,
-        if (tool.settingsRoute != null) context.getString(R.string.settings) else null,
-        if (ShortcutManagerCompat.isRequestPinShortcutSupported(context)) context.getString(R.string.add_to_homescreen) else null
-    )
-
-    Pickers.item(context, tool.name, actions) { selected ->
-        when (actions.getOrNull(selected ?: return@item)) {
-            context.getString(R.string.experimental) -> Unit
-            context.getString(R.string.pref_category_about) -> Alerts.dialog(
-                context,
-                tool.name,
-                tool.description,
-                cancelText = null
-            )
-            context.getString(R.string.unpin) -> viewModel.unpin(tool.id)
-            context.getString(R.string.pin) -> viewModel.pin(tool.id)
-            context.getString(R.string.tool_user_guide_title) -> UserGuideUtils.showGuide(
-                navigator,
-                tool.guideId!!
-            )
-            context.getString(R.string.settings) -> navigator.navigate(tool.settingsRoute!!)
-            context.getString(R.string.add_to_homescreen) -> addToHomescreen(context, tool)
+    val actions = buildList<Pair<Int, () -> Unit>> {
+        if (tool.isExperimental) add(R.string.experimental to {})
+        tool.description?.let { description ->
+            add(R.string.pref_category_about to {
+                Alerts.dialog(context, tool.name, description, cancelText = null)
+            })
         }
+        if (viewModel.isPinned(tool.id)) {
+            add(R.string.unpin to { viewModel.unpin(tool.id) })
+        } else {
+            add(R.string.pin to { viewModel.pin(tool.id) })
+        }
+        tool.guideId?.let { guide ->
+            add(R.string.tool_user_guide_title to { UserGuideUtils.showGuide(navigator, guide) })
+        }
+        tool.settingsRoute?.let { route ->
+            add(R.string.settings to { navigator.navigate(route) })
+        }
+        if (ShortcutManagerCompat.isRequestPinShortcutSupported(context)) {
+            add(R.string.add_to_homescreen to { addToHomescreen(context, tool) })
+        }
+    }
+
+    Pickers.item(context, tool.name, actions.map { context.getString(it.first) }) { index ->
+        if (index != null) actions.getOrNull(index)?.second?.invoke()
     }
 }
 

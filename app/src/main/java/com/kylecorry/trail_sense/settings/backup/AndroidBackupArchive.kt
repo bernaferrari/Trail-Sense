@@ -24,11 +24,7 @@ internal class AndroidBackupArchive(private val root: File, private val workspac
 
     fun extract(version: Long, packageName: String, onProgress: ((Float) -> Unit)?) {
         ZipFile(archive).use { zip ->
-            val currentVersion = zip.entries().asSequence()
-                .mapNotNull { VERSION_MARKER.matchEntire(it.name)?.groupValues?.get(1)?.toLongOrNull() }
-                .maxOrNull() ?: throw InvalidBackupException()
-            if (currentVersion > version) throw NewerBackupException()
-
+            validateVersion(zip, version)
             for ((index, entry) in zip.entries().asSequence().withIndex()) {
                 extractEntry(zip, entry)
                 onProgress?.invoke((index + 1f) / zip.size())
@@ -38,21 +34,33 @@ internal class AndroidBackupArchive(private val root: File, private val workspac
         if (!archive.delete()) throw IOException("Unable to release staged backup ZIP")
     }
 
+    private fun validateVersion(zip: ZipFile, supportedVersion: Long) {
+        val archiveVersion = zip.entries().asSequence()
+            .mapNotNull { VERSION_MARKER.matchEntire(it.name)?.groupValues?.get(1)?.toLongOrNull() }
+            .maxOrNull() ?: throw InvalidBackupException()
+        if (archiveVersion > supportedVersion) throw NewerBackupException()
+    }
+
     private fun extractEntry(zip: ZipFile, entry: ZipEntry) {
         val path = entry.name.removeSuffix("/")
         val parts = path.split('/')
         if (VERSION_MARKER.matches(path)) return
         // Earlier backups also included an extra copy of the root version marker under files/.
         if (parts.size == 2 && parts.first() == "files" && VERSION_MARKER.matches(parts.last())) return
-        if (parts.first() !in ROOTS || parts.any { it.isEmpty() || it == "." || it == ".." }) {
+        if (parts.first() !in ROOTS || parts.any { it in INVALID_SEGMENTS }) {
             throw InvalidBackupException()
         }
         val file = File(staged, path)
         if (entry.isDirectory) {
             ensureDirectory(file)
-            return
+        } else {
+            if (parts.size < 2) throw InvalidBackupException()
+            extractFile(zip, entry, file)
         }
-        if (parts.size < 2 || !ensureNewFile(file)) throw InvalidBackupException()
+    }
+
+    private fun extractFile(zip: ZipFile, entry: ZipEntry, file: File) {
+        if (!ensureNewFile(file)) throw InvalidBackupException()
         CheckedInputStream(zip.getInputStream(entry), CRC32()).use { input ->
             val size = file.outputStream().use { output -> input.copyTo(output) }
             if (input.checksum.value != entry.crc || size != entry.size) throw InvalidBackupException()
@@ -122,19 +130,22 @@ internal class AndroidBackupArchive(private val root: File, private val workspac
         if (files.exists()) merge(files, File(root, "files"))
         val databases = File(staged, "databases")
         if (databases.exists()) {
-            // A sidecar from the previous database cannot accompany its replacement.
-            for (db in children(databases).filter { it.isFile && !SIDECAR.containsMatchIn(it.name) }) {
-                for (suffix in listOf("-wal", "-shm", "-journal")) {
-                    if (!File(databases, db.name + suffix).exists()) {
-                        replace(null, File(root, "databases/${db.name}$suffix"))
-                    }
-                }
-            }
+            for (sidecar in missingDatabaseSidecars(databases)) replace(null, sidecar)
             merge(databases, File(root, "databases"))
         }
         val prefs = File(staged, "shared_prefs")
         if (prefs.exists()) merge(prefs, File(root, "shared_prefs"))
         return moves
+    }
+
+    // A sidecar from the previous database cannot accompany its replacement.
+    private fun missingDatabaseSidecars(databases: File): List<File> = buildList {
+        for (db in children(databases).filter { it.isFile && !SIDECAR.containsMatchIn(it.name) }) {
+            for (suffix in listOf("-wal", "-shm", "-journal")) {
+                val name = db.name + suffix
+                if (!File(databases, name).exists()) add(File(root, "databases/$name"))
+            }
+        }
     }
 
     /** Called before Android opens the app databases, including after process death mid-install. */
@@ -173,6 +184,7 @@ internal class AndroidBackupArchive(private val root: File, private val workspac
     class NewerBackupException : IOException()
 
     companion object {
+        private val INVALID_SEGMENTS = setOf("", ".", "..")
         private val ROOTS = setOf("files", "databases", "shared_prefs")
         private val VERSION_MARKER = Regex("""app-version-(\d+)\.txt""")
         private val PREFS = Regex("""com\.kylecorry\.trail_sense.*_preferences\.xml""")

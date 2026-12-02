@@ -336,12 +336,13 @@ class NavigatorViewModel(
 
     /** What the destination card shows: the destination, or the beacon you face; and whether it is navigating. */
     fun sheetDestination(): Pair<Destination, Boolean>? {
-        currentDestination?.let { return it to true }
-        val location = currentLocation ?: return null
-        val beacon = navigationService.getFacingBeacon(
-            location, sensors.compass.rawBearing, nearbyBeacons, declination, useTrueNorth
-        ) ?: return null
-        return Destination.Beacon(beacon) to false
+        val destination = currentDestination
+        if (destination != null) return destination to true
+        return currentLocation?.let { location ->
+            navigationService.getFacingBeacon(
+                location, sensors.compass.rawBearing, nearbyBeacons, declination, useTrueNorth
+            )?.let { Destination.Beacon(it) to false }
+        }
     }
 
     fun getDestinationBearing(location: Coordinate?): Float? {

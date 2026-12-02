@@ -5,6 +5,8 @@ import android.net.Uri
 import com.kylecorry.andromeda.core.system.CurrentApp
 import com.kylecorry.luna.result.getOrNull
 import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.logging.Logger
 import com.kylecorry.trail_sense.shared.commands.CoroutineCommand
 import com.kylecorry.trail_sense.shared.dialogs.Alerts
 import com.kylecorry.trail_sense.shared.dialogs.CoroutineAlerts
@@ -19,6 +21,7 @@ import kotlinx.coroutines.withContext
 class RestoreCommand(private val context: Context, private val uriPicker: UriPicker) :
     CoroutineCommand {
 
+    private val logger = getAppService<Logger>()
     private val backupService = BackupService(context)
 
     override suspend fun execute() {
@@ -57,8 +60,10 @@ class RestoreCommand(private val context: Context, private val uriPicker: UriPic
             // Restart the app
             CurrentApp.restart(context)
         } catch (e: AndroidBackupArchive.InvalidBackupException) {
+            logger.warn("RestoreCommand", "Invalid backup archive", e)
             Alerts.snackbar(context, context.getString(R.string.invalid_backup_file))
         } catch (e: AndroidBackupArchive.NewerBackupException) {
+            logger.warn("RestoreCommand", "Backup requires a newer app version", e)
             Alerts.snackbar(
                 context,
                 context.getString(
@@ -67,6 +72,7 @@ class RestoreCommand(private val context: Context, private val uriPicker: UriPic
                 )
             )
         } catch (e: BackupService.RestartAfterRollbackException) {
+            logger.error("RestoreCommand", "Restore failed while installing backup data", e)
             // Repositories in the running process still hold the closed Room instance.
             CoroutineAlerts.dialog(
                 context,
@@ -80,6 +86,7 @@ class RestoreCommand(private val context: Context, private val uriPicker: UriPic
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            logger.error("RestoreCommand", "Unable to restore backup", e)
             Alerts.snackbar(context, context.getString(R.string.restore_failed))
         }
     }

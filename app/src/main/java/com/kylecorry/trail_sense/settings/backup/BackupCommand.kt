@@ -2,6 +2,8 @@ package com.kylecorry.trail_sense.settings.backup
 
 import android.content.Context
 import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.logging.Logger
 import com.kylecorry.trail_sense.shared.commands.CoroutineCommand
 import com.kylecorry.trail_sense.shared.dialogs.Alerts
 import com.kylecorry.trail_sense.shared.dialogs.CoroutineAlerts
@@ -15,6 +17,7 @@ import kotlinx.coroutines.CancellationException
 class BackupCommand(private val context: Context, private val uriPicker: UriPicker) :
     CoroutineCommand {
 
+    private val logger = getAppService<Logger>()
     private val backupService = BackupService(context)
 
     @Suppress("TooGenericExceptionCaught")
@@ -43,6 +46,7 @@ class BackupCommand(private val context: Context, private val uriPicker: UriPick
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            logger.error("BackupCommand", "Unable to write backup", e)
             Alerts.snackbar(context, context.getString(R.string.backup_failed))
         }
     }
