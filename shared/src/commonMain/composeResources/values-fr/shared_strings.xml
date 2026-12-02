@@ -420,7 +420,6 @@
     <string name="climate_tropical_savanna">Savane tropicale</string>
     <string name="climate_tundra">toundra</string>
     <string name="climate_verdict">%1$s : %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s : %3$s</string>
     <string name="climate_zone_subtitle">Climat %s · moyenne sur 30 ans</string>
     <string name="clinometer_title">Inclinomètre</string>
     <string name="clock_device_time_accurate">L'horloge de l'appareil est précise</string>

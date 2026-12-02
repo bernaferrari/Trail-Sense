@@ -432,7 +432,6 @@
     <string name="climate_tropical_savanna">Tropikalny (Sawanna)</string>
     <string name="climate_tundra">Polarny (Tundra)</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Klimat: %s · średnia z 30 lat</string>
     <string name="clinometer_title">Inklinometr</string>
     <string name="clock_waiting_for_gps">Aktualizacja czasu z GPS…</string>

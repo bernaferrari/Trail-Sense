@@ -321,7 +321,6 @@
     <string name="climate_tropical_savanna">Sabana tropical</string>
     <string name="climate_tundra">Tundra</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Clima: %s · mitjana de 30 anys</string>
     <string name="clinometer_title">Inclinòmetre</string>
     <string name="clock_waiting_for_gps">S’està actualitzant l’hora des del GPS…</string>

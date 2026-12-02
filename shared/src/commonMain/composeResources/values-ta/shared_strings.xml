@@ -385,7 +385,6 @@
     <string name="climate_tropical_savanna">வெப்பமண்டல சவன்னா</string>
     <string name="climate_tundra">டன்ட்ரா</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">காலநிலை: %s · 30 ஆண்டு சராசரி</string>
     <string name="clinometer_title">கிளினோமீட்டர்</string>
     <string name="clock_waiting_for_gps">சி.பி.எச்சிலிருந்து நேரத்தைப் புதுப்பித்தல்…</string>

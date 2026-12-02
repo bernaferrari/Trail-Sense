@@ -287,6 +287,9 @@ fun AstronomyToolScreen(
     AstronomyScreen(
         title = title,
         subtitle = subtitle,
+        sunset = countdown?.nextSunset?.let {
+            appString(Res.string.next_sunset_time, formatService.formatRelativeDateTime(it, includeSeconds = false))
+        },
         quickActions = listOf(leftButton, rightButton),
         astronomyItems = astronomyItems,
         date = formatService.formatRelativeDate(viewModel.displayDate),
@@ -393,7 +396,11 @@ private class AstronomyDateActions(
 internal enum class SunCountdownKind { UntilSunrise, UntilSunset, UpNoSet, DownNoRise }
 
 /** The page's answer: how long until the sun next rises or sets ([duration]), or that it won't today. */
-internal data class SunCountdown(val kind: SunCountdownKind, val duration: Duration? = null)
+internal data class SunCountdown(
+    val kind: SunCountdownKind,
+    val duration: Duration? = null,
+    val nextSunset: Instant? = null
+)
 
 /** The moon's phase and tilt at the time shown, drawn as the chart's moon disc. */
 internal data class MoonPhaseSnapshot(val phaseAngle: Float, val tilt: MoonTilt)
@@ -646,9 +653,9 @@ internal class AstronomyViewModel(
         val nextSunset = onDefault { astronomyService.getNextSunset(place, mode) }
 
         countdown = if (nextSunrise != null && (nextSunset == null || nextSunrise < nextSunset)) {
-            SunCountdown(SunCountdownKind.UntilSunrise, (nextSunrise - currentTime))
+            SunCountdown(SunCountdownKind.UntilSunrise, nextSunrise - currentTime, nextSunset)
         } else if (nextSunset != null) {
-            SunCountdown(SunCountdownKind.UntilSunset, (nextSunset - currentTime))
+            SunCountdown(SunCountdownKind.UntilSunset, nextSunset - currentTime, nextSunset)
         } else if (astronomyService.isSunUp(place)) {
             SunCountdown(SunCountdownKind.UpNoSet)
         } else {
@@ -710,6 +717,7 @@ internal class AstronomyViewModel(
 private fun AstronomyTitle(
     title: String,
     subtitle: String,
+    sunset: String?,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -731,6 +739,14 @@ private fun AstronomyTitle(
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = TrailSenseSpacing.xxs)
+            )
+        }
+        if (sunset != null) {
+            Text(
+                text = sunset,
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(top = TrailSenseSpacing.sm).testTag("astronomy_next_sunset")
             )
         }
     }
@@ -903,6 +919,7 @@ private fun AstronomyDataRow(data: List<AstronomyListItemData>) {
 private fun AstronomyScreen(
     title: String,
     subtitle: String,
+    sunset: String?,
     quickActions: List<ComposeQuickActionButtonView>,
     astronomyItems: List<AstronomyListItem>,
     date: String,
@@ -936,7 +953,7 @@ private fun AstronomyScreen(
         }
     ) {
         item(key = "title") {
-            AstronomyTitle(title, subtitle)
+            AstronomyTitle(title, subtitle, sunset)
         }
 
         // The sun's rise, noon and set sit right under the countdown, so the answer and its evidence share one
@@ -1090,6 +1107,7 @@ private fun AstronomyHostPreview() {
         AstronomyScreen(
             title = "",
             subtitle = "",
+            sunset = null,
             quickActions = emptyList(),
             astronomyItems = emptyList(),
             date = "",

@@ -61,6 +61,9 @@
     <string name="navigation_dial_shape">Dial shape</string>
     <string name="navigation_dial_shape_12">12 waves · 30°</string>
     <string name="navigation_dial_shape_8">8 waves · 45°</string>
+    <string name="navigation_record_walk">Record my walk</string>
+    <string name="navigation_stop_recording">Stop recording</string>
+    <string name="navigation_spot_saved_hint">Spot saved. To return, open %1$s, choose this spot and tap %2$s.</string>
     <string name="navigation_save_spot">Save spot</string>
     <string name="direction_north_east_full">Northeast</string>
     <string name="direction_east_full">East</string>
@@ -1595,6 +1598,9 @@
     <string name="meters_per_second">Meters per second</string>
     <string name="speed">Speed</string>
     <string name="climate_temperature_amount">Temperature: %s</string>
+    <string name="next_sunset_time">Next sunset: %s</string>
+    <string name="climate_conditions">%1$s, %2$s</string>
+    <string name="climate_amount_per_month">%s per month</string>
     <string name="climate_chart_precipitation">Monthly precipitation (%s)</string>
     <string name="climate_precipitation_amount">Precipitation: %s monthly total</string>
     <string name="climate_feel_freezing">Freezing</string>

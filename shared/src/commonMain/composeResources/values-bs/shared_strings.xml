@@ -359,7 +359,6 @@
     <string name="climate_snow_amount">%s snijega</string>
     <string name="climate_sources">Izvori: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Klima: %s · prosjek za 30 godina</string>
     <string name="clinometer_title">Inklinometar</string>
     <string name="clock_waiting_for_gps">Ažuriranje vremena sa GPS-a…</string>

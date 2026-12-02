@@ -342,7 +342,6 @@
     <string name="climate_snow_amount">%s χιόνι</string>
     <string name="climate_sources">Πηγές: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Κλίμα: %s · μέσος όρος 30 ετών</string>
     <string name="clinometer_title">Κλινόμετρο</string>
     <string name="clock_waiting_for_gps">Ενημέρωση ώρας μέσω GPS…</string>

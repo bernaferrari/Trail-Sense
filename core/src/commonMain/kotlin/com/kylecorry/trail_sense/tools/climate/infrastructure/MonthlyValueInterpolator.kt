@@ -1,47 +1,27 @@
 package com.kylecorry.trail_sense.tools.climate.infrastructure
 
 import com.kylecorry.sol.math.Vector2
-import com.kylecorry.sol.math.interpolation.Interpolator
 import com.kylecorry.sol.math.interpolation.LocalNewtonInterpolator
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.Month
 import kotlinx.datetime.daysUntil
 
-class MonthlyValueInterpolator {
-
-    private val interpolatorCache = mutableMapOf<Pair<Int, Map<Month, Float>>, Interpolator>()
-
-    fun interpolate(date: LocalDate, monthlyValues: Map<Month, Float>): Float {
-        val midYear = LocalDate(date.year, Month.JULY, 1)
-        val interpolator = interpolatorCache.getOrPut(date.year to monthlyValues) {
-            val dates = listOf(
-                Month.JANUARY,
-                Month.FEBRUARY,
-                Month.MARCH,
-                Month.APRIL,
-                Month.MAY,
-                Month.JUNE,
-                Month.JULY,
-                Month.AUGUST,
-                Month.SEPTEMBER,
-                Month.OCTOBER,
-                Month.NOVEMBER,
-                Month.DECEMBER
-            ).map {
-                LocalDate(midYear.year, it, 15)
-            }.toMutableList()
-            dates.add(0, LocalDate(midYear.year - 1, Month.DECEMBER, 15))
-            dates.add(0, LocalDate(midYear.year - 1, Month.NOVEMBER, 15))
-            dates.add(LocalDate(midYear.year + 1, Month.JANUARY, 15))
-            dates.add(LocalDate(midYear.year + 1, Month.FEBRUARY, 15))
-            val points = dates.map {
-                val value = monthlyValues[it.month] ?: 0f
-                Vector2(midYear.daysUntil(it).toFloat(), value)
-            }
-            LocalNewtonInterpolator(points, 3)
+/** A curve through the mid-month values, extended across both year boundaries. */
+class MonthlyValueInterpolator(year: Int, monthlyValues: Map<Month, Float>) {
+    private val midYear = LocalDate(year, Month.JULY, 1)
+    private val curve = run {
+        val dates = buildList {
+            add(LocalDate(year - 1, Month.NOVEMBER, 15))
+            add(LocalDate(year - 1, Month.DECEMBER, 15))
+            for (month in Month.entries) add(LocalDate(year, month, 15))
+            add(LocalDate(year + 1, Month.JANUARY, 15))
+            add(LocalDate(year + 1, Month.FEBRUARY, 15))
         }
-
-        return interpolator.interpolate(midYear.daysUntil(date).toFloat())
+        val points = dates.map { date ->
+            Vector2(midYear.daysUntil(date).toFloat(), monthlyValues[date.month] ?: 0f)
+        }
+        LocalNewtonInterpolator(points, 3)
     }
 
+    fun interpolate(date: LocalDate): Float = curve.interpolate(midYear.daysUntil(date).toFloat())
 }

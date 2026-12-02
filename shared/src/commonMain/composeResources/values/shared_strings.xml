@@ -386,7 +386,9 @@
     <string name="cliff_falling">Falling · %1$s</string>
     <string name="cliff_fell_for">Fell for %1$s</string>
     <string name="cliff_ready">Drop a stone, tap Start</string>
+    <string name="climate_amount_per_month">%s per month</string>
     <string name="climate_chart_precipitation">Monthly precipitation (%s)</string>
+    <string name="climate_conditions">%1$s, %2$s</string>
     <string name="climate_continental">Continental</string>
     <string name="climate_desert">Desert</string>
     <string name="climate_feel_cold">Cold</string>
@@ -412,7 +414,6 @@
     <string name="climate_tropical_savanna">Tropical savanna</string>
     <string name="climate_tundra">Tundra</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">%s climate · 30-year average</string>
     <string name="clinometer_title">Clinometer</string>
     <string name="clock_device_time_accurate">Device clock is accurate</string>
@@ -875,6 +876,7 @@
     <string name="navigation_remaining">Remaining</string>
     <string name="navigation_remaining_gain">Remaining gain</string>
     <string name="navigation_remaining_loss">Remaining loss</string>
+    <string name="navigation_spot_saved_hint">Spot saved. To return, open %1$s, choose this spot and tap %2$s.</string>
     <string name="navigation_traveled">Traveled</string>
     <string name="network_2g">2G</string>
     <string name="network_3g">3G</string>
@@ -887,6 +889,7 @@
     <string name="new_text">New</string>
     <string name="next">Next</string>
     <string name="next_24_hours">Next 24 hours</string>
+    <string name="next_sunset_time">Next sunset: %s</string>
     <string name="night">Night</string>
     <string name="nimbostratus">Nimbostratus</string>
     <string name="nimbostratus_desc">A mid level cloud that is dark gray and covers the sky. If it is not raining, it may be a stratus cloud.</string>

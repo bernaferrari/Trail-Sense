@@ -29,7 +29,12 @@ import com.kylecorry.trail_sense.test_utils.views.toolbarButton
 import com.kylecorry.trail_sense.test_utils.views.quickAction
 import com.kylecorry.trail_sense.test_utils.TestUtils.context
 import com.kylecorry.trail_sense.shared.UserPreferences
+import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.sensors.gps.GPSLocationSource
+import com.kylecorry.trail_sense.tools.paths.PathsToolServices
+import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCatalog
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolIds
+import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeFalse
 import org.junit.Test
 
@@ -52,6 +57,45 @@ class ToolNavigationTest : ToolTestBase(ToolIds.NAVIGATION, Coordinate(42.03, -7
         canAdjustLayers()
         canSetDestinationBearing()
         canNavigate()
+    }
+
+    @Test
+    fun canRecordAWalkFromTheCompass() {
+        assumeFalse(isStagingBuild)
+        relaunchTool { UserPreferences(context).gps.locationSource = GPSLocationSource.GPS }
+        val service = requireNotNull(getAppService<ToolCatalog>().getService(PathsToolServices.BACKTRACK))
+        try {
+            click(string(R.string.navigation_record_walk), exact = true)
+            hasText(string(R.string.navigation_stop_recording), exact = true)
+            click(string(R.string.navigation_places), exact = true)
+            back()
+            click(string(R.string.navigation_stop_recording), exact = true)
+            hasText(string(R.string.navigation_record_walk), exact = true)
+        } finally {
+            if (service.isEnabled()) runBlocking { service.disable() }
+        }
+    }
+
+    @Test
+    fun explainsWhyAWalkCannotUseManualLocation() {
+        assumeFalse(isStagingBuild)
+        click(string(R.string.navigation_record_walk), exact = true)
+        hasText(string(R.string.backtrack_auto_location_required))
+        back()
+        hasText(string(R.string.navigation_record_walk), exact = true)
+    }
+
+    @Test
+    fun canSaveTheTrailheadAndFindItInPlaces() {
+        assumeFalse(isStagingBuild)
+        hasText(LOCATION)
+        click(string(R.string.navigation_save_spot), exact = true)
+        input(id("beacon_name"), "Trailhead")
+        click(id("create_beacon_save_btn"))
+        hasText(string(R.string.navigation_spot_saved_hint, string(R.string.beacons), string(R.string.navigate)))
+        click(string(R.string.navigation_places), exact = true)
+        click("Trailhead", exact = true)
+        hasText(string(R.string.navigate), exact = true)
     }
 
     private fun canAdjustLayers() {

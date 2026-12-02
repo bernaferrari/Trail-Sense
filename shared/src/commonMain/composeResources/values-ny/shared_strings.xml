@@ -227,7 +227,6 @@
     <string name="climate_snow_amount">Chipale %s</string>
     <string name="climate_sources">Magwero: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Nyengo ya nthawi yaitali: %s · avareji ya zaka 30</string>
     <string name="clouds_empty_description">Lembani mtambo kuti muwerenge zomwe thambo likunena.</string>
     <string name="color_style">Kalembedwe ka mitundu</string>

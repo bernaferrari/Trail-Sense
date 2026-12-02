@@ -400,7 +400,6 @@
     <string name="climate_tropical_savanna">Tropische Savanne</string>
     <string name="climate_tundra">Tundra</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">%s Klima · 30-Jahres-Mittel</string>
     <string name="clinometer_title">Neigungsmesser</string>
     <string name="clock_device_time_accurate">Geräteuhr ist akkurat</string>

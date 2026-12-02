@@ -229,7 +229,6 @@
     <string name="climate_snow_amount">%s sneeu</string>
     <string name="climate_sources">Bronne: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Klimaat: %s · 30-jaar-gemiddelde</string>
     <string name="clouds_empty_description">Teken ’n wolk aan om te lees wat die lug sê.</string>
     <string name="color_style">Kleurstyl</string>

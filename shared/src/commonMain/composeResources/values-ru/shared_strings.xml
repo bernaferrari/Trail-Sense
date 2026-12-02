@@ -418,7 +418,6 @@
     <string name="climate_tropical_savanna">Тропический климат саванн</string>
     <string name="climate_tundra">Тундра</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Климат: %s · среднее за 30 лет</string>
     <string name="clinometer_title">Инклинометр (креномер)</string>
     <string name="clock_waiting_for_gps">Обновление времени по GPS…</string>

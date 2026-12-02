@@ -249,7 +249,6 @@
     <string name="climate_snow_amount">%s zăpadă</string>
     <string name="climate_sources">Surse: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Climă: %s · medie pe 30 de ani</string>
     <string name="clouds_empty_description">Înregistrați un nor pentru a vedea ce spune cerul.</string>
     <string name="color_style">Stil de culori</string>

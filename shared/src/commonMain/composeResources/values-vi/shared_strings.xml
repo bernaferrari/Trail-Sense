@@ -226,7 +226,6 @@
     <string name="climate_snow_amount">Tuyết %s</string>
     <string name="climate_sources">Nguồn: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Khí hậu: %s · trung bình 30 năm</string>
     <string name="clouds_empty_description">Ghi lại một đám mây để xem bầu trời nói gì.</string>
     <string name="color_style">Kiểu màu</string>

@@ -229,7 +229,6 @@
     <string name="climate_snow_amount">%s हिउँ</string>
     <string name="climate_sources">स्रोत: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">जलवायु: %s · 30 वर्षको औसत</string>
     <string name="clouds_empty_description">आकाशले के भन्छ हेर्न बादल रेकर्ड गर्नुहोस्।</string>
     <string name="color_style">रङ शैली</string>

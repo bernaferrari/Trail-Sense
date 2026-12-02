@@ -251,7 +251,6 @@
     <string name="climate_snow_amount">%s sniega</string>
     <string name="climate_sources">Avoti: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Klimats: %s · 30 gadu vidējais</string>
     <string name="clouds_empty_description">Reģistrējiet mākoni, lai redzētu, ko saka debesis.</string>
     <string name="color_style">Krāsu stils</string>

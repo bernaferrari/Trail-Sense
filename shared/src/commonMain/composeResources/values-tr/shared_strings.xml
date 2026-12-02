@@ -385,7 +385,6 @@
     <string name="climate_tropical_savanna">Tropikal bozkır</string>
     <string name="climate_tundra">Tundra</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">İklim: %s · 30 yıllık ortalama</string>
     <string name="clinometer_title">Eğim ölçer</string>
     <string name="clock_waiting_for_gps">Zaman GPS'ten güncelleniyor…</string>

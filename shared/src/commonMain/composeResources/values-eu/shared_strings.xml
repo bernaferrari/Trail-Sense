@@ -277,7 +277,6 @@
     <string name="climate_snow_amount">%s elur</string>
     <string name="climate_sources">Iturriak: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Klima: %s · 30 urteko batez bestekoa</string>
     <string name="clinometer_title">Klinometroa</string>
     <string name="clock_waiting_for_gps">GPS bidez ordua eguneratzen…</string>

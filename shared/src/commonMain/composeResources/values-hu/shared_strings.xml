@@ -383,7 +383,6 @@
     <string name="climate_tropical_savanna">Trópusi szavanna</string>
     <string name="climate_tundra">Tundra</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Éghajlat: %s · 30 éves átlag</string>
     <string name="clinometer_title">Dőlésmérő</string>
     <string name="clock_waiting_for_gps">Idő frissítése GPS alapján…</string>

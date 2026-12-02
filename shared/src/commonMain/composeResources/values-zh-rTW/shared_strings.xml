@@ -385,7 +385,6 @@
     <string name="climate_tropical_savanna">熱帶稀樹草原</string>
     <string name="climate_tundra">凍原</string>
     <string name="climate_verdict">%1$s：%2$s</string>
-    <string name="climate_verdict_wetness">%1$s，%2$s：%3$s</string>
     <string name="climate_zone_subtitle">氣候：%s · 30 年平均</string>
     <string name="clinometer_title">傾斜儀</string>
     <string name="clock_device_time_accurate">裝置時鐘準確</string>

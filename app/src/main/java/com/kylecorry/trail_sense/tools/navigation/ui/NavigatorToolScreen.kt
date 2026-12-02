@@ -39,6 +39,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -74,7 +75,13 @@ import com.kylecorry.trail_sense.tools.navigation.infrastructure.Navigator
 import com.kylecorry.trail_sense.tools.navigation.infrastructure.share.shareLocation
 import com.kylecorry.trail_sense.tools.navigation.quickactions.NavigationQuickActionBinder
 import com.kylecorry.trail_sense.tools.navigation.ui.errors.NavigatorUserErrors
+import com.kylecorry.trail_sense.tools.paths.PathsBroadcasts
+import com.kylecorry.trail_sense.tools.paths.PathsToolServices
 import com.kylecorry.trail_sense.tools.paths.domain.IPathService
+import com.kylecorry.trail_sense.tools.paths.ui.commands.ToggleBacktrackCommand
+import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolBroadcastEffect
+import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCatalog
+import com.kylecorry.trail_sense.tools.tools.infrastructure.getFeatureState
 import com.kylecorry.trail_sense.tools.tools.infrastructure.diagnostics.GPSDiagnosticScanner
 import com.kylecorry.trail_sense.tools.tools.infrastructure.diagnostics.MagnetometerDiagnosticScanner
 import kotlin.time.Clock
@@ -174,8 +181,8 @@ fun NavigatorToolScreen(
         views.navigationTitle.onSubtitleClick = { viewModel.openLocationSheet(userPrefs.coordinateFormat) }
         views.altitude.onClick = { viewModel.openAltitudeSheet() }
         views.linearCompass.setOnClickListener { viewModel.toggleDestinationBearing(::locationUnavailable) }
-        views.onBeaconClick = { appNavigator.navigate(Route.BeaconList()) }
-        views.onBeaconLongClick = {
+        views.onPlacesClick = { appNavigator.navigate(Route.BeaconList()) }
+        views.onSaveSpotClick = {
             // Straight to the editor, as the map and the field guide do: Save and Back return here.
             appNavigator.navigate(Route.PlaceBeacon(initialLocation = viewModel.currentLocationForNewPlace()))
         }
@@ -245,8 +252,23 @@ fun NavigatorToolScreen(
         }
     }
 
+    val backtrack = remember { getAppService<ToolCatalog>().getService(PathsToolServices.BACKTRACK) }
+    var backtrackState by remember { mutableStateOf(backtrack?.getFeatureState()) }
+    LifecycleResumeEffect(backtrack) {
+        backtrackState = backtrack?.getFeatureState()
+        onPauseOrDispose { }
+    }
+    ToolBroadcastEffect(PathsBroadcasts.BACKTRACK_STATE_CHANGED) {
+        backtrackState = backtrack?.getFeatureState()
+    }
     NavigatorHost(
         views = views,
+        backtrackState = backtrackState,
+        onRecordClick = {
+            ToggleBacktrackCommand(effects, scope) {
+                effects.explainPermissionDenied(AppPermission.Backtrack)
+            }.execute()
+        },
         modifier = modifier.fillMaxSize()
     )
 

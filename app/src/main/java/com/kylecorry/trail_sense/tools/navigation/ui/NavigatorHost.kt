@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,12 +39,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.isInvisible
 import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.shared.FeatureState
 import com.kylecorry.trail_sense.shared.icons.TrailSenseIcons
 import com.kylecorry.trail_sense.shared.map_layers.ui.MapAttributionState
 import com.kylecorry.trail_sense.shared.quickactions.ComposeQuickActionButtonView
 import com.kylecorry.trail_sense.shared.views.NorthReferenceBadgeState
 import com.kylecorry.trail_sense.shared.views.SensorStatusBadgeView
 import com.kylecorry.trail_sense.shared.views.TrailSenseTheme
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseButtonStyle
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
 import com.kylecorry.trail_sense.tools.map.ui.MapView
 
@@ -59,8 +63,8 @@ internal data class NavigatorViews(
     val accuracyView: SensorStatusBadgeView,
     val navigationSheet: NavigationSheetView
 ) {
-    var onBeaconClick by mutableStateOf<(() -> Unit)?>(null)
-    var onBeaconLongClick by mutableStateOf<(() -> Unit)?>(null)
+    var onPlacesClick by mutableStateOf<(() -> Unit)?>(null)
+    var onSaveSpotClick by mutableStateOf<(() -> Unit)?>(null)
 }
 
 internal class NavigationTitleState {
@@ -182,6 +186,8 @@ private fun NavigationDot() {
 @Composable
 internal fun NavigatorHost(
     views: NavigatorViews,
+    backtrackState: FeatureState?,
+    onRecordClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     // Which way am I facing, and which way do I go? One object answers: the dial, with the heading in a cookie at its
@@ -210,6 +216,9 @@ internal fun NavigatorHost(
                 ) {
                     views.accuracyView.Content(quiet = true)
                     views.northReferenceIndicator.Content()
+                }
+                TextButton(onClick = { views.onPlacesClick?.invoke() }) {
+                    Text(stringResource(R.string.navigation_places))
                 }
                 views.navigationTitle.leftButton.Content(offContainerColor = androidx.compose.ui.graphics.Color.Transparent)
                 views.navigationTitle.rightButton.Content(offContainerColor = androidx.compose.ui.graphics.Color.Transparent)
@@ -254,27 +263,28 @@ internal fun NavigatorHost(
                 )
             }
             views.navigationSheet.Content()
-            // The two things most people come here for: go back to a place they saved, or save where they stand
-            // (the car, the camp). Two plain, labelled buttons; no hidden long press.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = TrailSenseSpacing.xs, bottom = TrailSenseSpacing.lg),
                 horizontalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)
             ) {
-                com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton(
-                    text = stringResource(R.string.navigation_places),
-                    onClick = { views.onBeaconClick?.invoke() },
-                    icon = TrailSenseIcons.Filled.LocationOn,
-                    style = com.kylecorry.trail_sense.shared.views.compose.TrailSenseButtonStyle.Tonal,
-                    modifier = Modifier.weight(1f)
-                )
-                com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton(
+                TrailSenseButton(
                     text = stringResource(R.string.navigation_save_spot),
-                    onClick = { views.onBeaconLongClick?.invoke() },
-                    icon = TrailSenseIcons.Filled.Add,
+                    onClick = { views.onSaveSpotClick?.invoke() },
+                    style = TrailSenseButtonStyle.Tonal,
                     modifier = Modifier.weight(1f)
                 )
+                if (backtrackState != null) {
+                    TrailSenseButton(
+                        text = stringResource(
+                            if (backtrackState == FeatureState.On) R.string.navigation_stop_recording
+                            else R.string.navigation_record_walk
+                        ),
+                        onClick = onRecordClick,
+                        modifier = Modifier.weight(1.25f)
+                    )
+                }
             }
         }
     }
@@ -374,7 +384,9 @@ private fun NavigatorIconButton(
 private fun NavigatorHostPreview() {
     TrailSenseTheme {
         NavigatorHost(
-            views = createNavigatorViews(LocalContext.current)
+            views = createNavigatorViews(LocalContext.current),
+            backtrackState = FeatureState.Off,
+            onRecordClick = {}
         )
     }
 }

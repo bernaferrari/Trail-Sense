@@ -229,7 +229,6 @@
     <string name="climate_snow_amount">%s তুষার</string>
     <string name="climate_sources">উৎস: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">জলবায়ু: %s · 30 বছরের গড়</string>
     <string name="clouds_empty_description">আকাশ কী বলছে দেখতে একটি মেঘ রেকর্ড করুন।</string>
     <string name="color_style">রঙের শৈলী</string>

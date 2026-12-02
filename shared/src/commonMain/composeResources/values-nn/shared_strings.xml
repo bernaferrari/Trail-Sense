@@ -285,7 +285,6 @@
     <string name="climate_snow_amount">%s snø</string>
     <string name="climate_sources">Kjelder: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Klima: %s · 30-årssnitt</string>
     <string name="clinometer_title">Hallingsmålar</string>
     <string name="clock_device_time_accurate">Klokka på eininga gjeng rett</string>

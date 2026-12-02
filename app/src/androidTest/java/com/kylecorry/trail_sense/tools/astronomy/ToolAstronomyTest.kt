@@ -32,6 +32,14 @@ import org.junit.Test
 class ToolAstronomyTest : ToolTestBase(ToolIds.ASTRONOMY, location) {
 
     @Test
+    fun showsTheDayAndTimeOfTheNextSunset() {
+        val days = listOf(string(R.string.today), string(R.string.tomorrow))
+        hasText(id("astronomy_next_sunset")) { text ->
+            days.any { day -> text.contains(day) } && text.any(Char::isDigit)
+        }
+    }
+
+    @Test
     fun verifyBasicFunctionality() {
         // Verify the title
         hasText(R.id.astronomy_title) {

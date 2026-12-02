@@ -241,7 +241,6 @@
     <string name="climate_snow_amount">หิมะ %s</string>
     <string name="climate_sources">แหล่งข้อมูล: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">ภูมิอากาศ: %s · ค่าเฉลี่ย 30 ปี</string>
     <string name="clock_waiting_for_gps">กำลังอัปเดตเวลาจาก GPS…</string>
     <string name="clouds_empty_description">บันทึกเมฆเพื่อดูว่าท้องฟ้าบอกอะไร</string>

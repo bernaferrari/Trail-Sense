@@ -1,5 +1,11 @@
 Use the Navigation tool to navigate to a beacon, follow a path, or follow a bearing.
 
+## Save your trailhead
+Before you set off, tap **Save spot** on the compass. Check the location, enter a name such as Trailhead, and tap **Save**. To find your way back, open **Places**, choose the trailhead, and tap **Navigate**.
+
+## Record your walk
+Tap **Record my walk** on the compass to start Backtrack. It saves your trail as you walk. Tap **Stop recording** when you finish. Open **Paths** to review the walk or follow the recorded route back to its start.
+
 ## Use the compass
 Use the compass to orient yourself and to navigate. Your bearing is shown at the top of the screen.
 
@@ -66,7 +72,7 @@ The compass is overlaid on a camera viewfinder. While the sighting compass is on
 ## Navigate to a beacon
 To navigate to a beacon, do the following:
 
-1. Tap the navigate button in the bottom-right corner. The Beacons tool opens.
+1. Tap **Places** at the top of the compass.
 2. Tap the beacon to navigate to.
 3. Tap **Navigate**. For more information, see the Beacons guide.
 
@@ -75,7 +81,7 @@ While you navigate, the compass shows the direction to the beacon, and all other
 To stop navigating, tap the **X** button. If you cancel by accident, tap **Undo** in the message that appears.
 
 ### Create a beacon at your location
-To create a beacon from your current location, long-press the navigation icon in the bottom-right corner. The Beacons tool opens with the location and elevation prefilled.
+Tap **Save spot** to create a beacon. Check the location and elevation, enter a name, and tap **Save**.
 
 ## Navigate with a bearing
 To navigate with a bearing, tap the compass to set the bearing. The bearing is shown on the compass and in the navigation panel. For more information, see the Navigation panel section.

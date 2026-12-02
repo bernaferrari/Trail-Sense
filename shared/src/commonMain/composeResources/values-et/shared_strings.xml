@@ -231,7 +231,6 @@
     <string name="climate_snow_amount">%s lund</string>
     <string name="climate_sources">Allikad: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Kliima: %s · 30 aasta keskmine</string>
     <string name="clouds_empty_description">Logige pilv, et näha, mida taevas ütleb.</string>
     <string name="color_style">Värvistiil</string>

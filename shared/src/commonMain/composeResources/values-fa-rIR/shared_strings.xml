@@ -314,7 +314,6 @@
     <string name="climate_snow_amount">%s برف</string>
     <string name="climate_sources">منابع: MERRA-2، ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s، %2$s: %3$s</string>
     <string name="climate_zone_subtitle">اقلیم: %s · میانگین ۳۰ ساله</string>
     <string name="clinometer_title">کلینومتر</string>
     <string name="clock_waiting_for_gps">در حال به‌روزرسانی زمان از GPS…</string>

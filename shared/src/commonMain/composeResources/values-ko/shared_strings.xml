@@ -220,7 +220,6 @@
     <string name="climate_snow_amount">눈 %s</string>
     <string name="climate_sources">출처: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">기후: %s · 30년 평균</string>
     <string name="clouds_empty_description">구름을 기록해 하늘이 무엇을 말하는지 확인하세요.</string>
     <string name="color_style">색상 스타일</string>

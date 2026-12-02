@@ -8,18 +8,13 @@ import com.kylecorry.sol.math.Range
 import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.sol.units.Reading
 import com.kylecorry.sol.units.Temperature
-import com.kylecorry.trail_sense.tools.climate.infrastructure.MonthlyValueInterpolator
 import com.kylecorry.trail_sense.tools.climate.infrastructure.temperatures.calculators.DailyTemperatureCalculator
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.Month
 import kotlin.time.Instant
-import kotlin.math.max
-import kotlin.math.min
 
 internal class HistoricTemperatureRepo : ITemperatureRepo {
 
-    private val highInterpolator = MonthlyValueInterpolator()
-    private val lowInterpolator = MonthlyValueInterpolator()
+    private val ranges = DailyTemperatureRanges()
 
     override suspend fun getYearlyTemperatures(
         year: Int,
@@ -28,9 +23,7 @@ internal class HistoricTemperatureRepo : ITemperatureRepo {
         val monthly =
             HistoricMonthlyTemperatureRangeRepo.getMonthlyTemperatureRanges(location)
 
-        Time.getYearlyValues(year) {
-            getDailyRange(location, it, monthly)
-        }
+        ranges.forYear(year, monthly)
     }
 
     override suspend fun getTemperatures(
@@ -38,7 +31,7 @@ internal class HistoricTemperatureRepo : ITemperatureRepo {
         start: Instant,
         end: Instant
     ): List<Reading<Temperature>> {
-        val calculator = DailyTemperatureCalculator(location, this::getDailyRange)
+        val calculator = DailyTemperatureCalculator(location, this::getDailyTemperatureRange)
 
         return Time.getReadings(start, end, 10.minutes) {
             calculator.calculate(it)
@@ -46,38 +39,15 @@ internal class HistoricTemperatureRepo : ITemperatureRepo {
     }
 
     override suspend fun getTemperature(location: Coordinate, time: Instant): Temperature {
-        val calculator = DailyTemperatureCalculator(location, this::getDailyRange)
+        val calculator = DailyTemperatureCalculator(location, this::getDailyTemperatureRange)
         return calculator.calculate(time)
     }
 
     override suspend fun getDailyTemperatureRange(
         location: Coordinate,
         date: LocalDate
-    ): Range<Temperature> {
-        return getDailyRange(location, date)
-    }
-
-    private suspend fun getDailyRange(
-        location: Coordinate,
-        date: LocalDate,
-        monthlyRanges: Map<Month, Range<Temperature>>? = null
     ): Range<Temperature> = onDefault {
-        val months =
-            monthlyRanges ?: HistoricMonthlyTemperatureRangeRepo.getMonthlyTemperatureRanges(
-                location
-            )
-
-        val lowMonths = months.mapValues {
-            it.value.start.celsius().value
-        }
-
-        val highMonths = months.mapValues {
-            it.value.end.celsius().value
-        }
-
-        val low = lowInterpolator.interpolate(date, lowMonths)
-        val high = highInterpolator.interpolate(date, highMonths)
-
-        Range(Temperature.celsius(min(low, high)), Temperature.celsius(max(low, high)))
+        val monthly = HistoricMonthlyTemperatureRangeRepo.getMonthlyTemperatureRanges(location)
+        ranges.forDate(date, monthly)
     }
 }

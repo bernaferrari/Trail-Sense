@@ -17,7 +17,7 @@ import com.kylecorry.trail_sense.shared.data.SharedGeographicImageSource
 import com.kylecorry.trail_sense.shared.data.SharedImageSize
 import com.kylecorry.trail_sense.shared.data.SharedPixelDecoders
 import com.kylecorry.trail_sense.shared.time.length
-import com.kylecorry.trail_sense.tools.climate.infrastructure.temperatures.ITemperatureRepo
+import com.kylecorry.trail_sense.tools.climate.infrastructure.temperatures.DailyTemperatureRanges
 import com.kylecorry.trail_sense.tools.climate.infrastructure.temperatures.calculators.DailyTemperatureCalculator
 import com.kylecorry.trail_sense.tools.weather.infrastructure.subsystem.WeatherClimateSource
 import kotlinx.datetime.LocalDate
@@ -78,8 +78,7 @@ class SharedClimateRepo : WeatherClimateSource {
         )
     }
 
-    private val highInterpolator = MonthlyValueInterpolator()
-    private val lowInterpolator = MonthlyValueInterpolator()
+    private val ranges = DailyTemperatureRanges()
 
     override suspend fun getMonthlyPrecipitation(location: Coordinate): Map<Month, Distance> = onIO {
         val pixel = precipSources[Month.JANUARY]!!.getPixel(location)
@@ -126,7 +125,7 @@ class SharedClimateRepo : WeatherClimateSource {
         location: Coordinate
     ): List<Pair<LocalDate, Range<Temperature>>> = onDefault {
         val monthly = getMonthlyTemperatureRanges(location)
-        Time.getYearlyValues(year) { date -> getDailyRange(location, date, monthly) }
+        ranges.forYear(year, monthly)
     }
 
     override suspend fun getTemperatures(
@@ -142,20 +141,8 @@ class SharedClimateRepo : WeatherClimateSource {
         return DailyTemperatureCalculator(location, ::getDailyTemperatureRange).calculate(time)
     }
 
-    override suspend fun getDailyTemperatureRange(location: Coordinate, date: LocalDate): Range<Temperature> {
-        return getDailyRange(location, date)
-    }
-
-    private suspend fun getDailyRange(
-        location: Coordinate,
-        date: LocalDate,
-        monthlyRanges: Map<Month, Range<Temperature>>? = null
-    ): Range<Temperature> = onDefault {
-        val months = monthlyRanges ?: getMonthlyTemperatureRanges(location)
-        val lowMonths = months.mapValues { it.value.start.celsius().value }
-        val highMonths = months.mapValues { it.value.end.celsius().value }
-        val low = lowInterpolator.interpolate(date, lowMonths)
-        val high = highInterpolator.interpolate(date, highMonths)
-        Range(Temperature.celsius(min(low, high)), Temperature.celsius(max(low, high)))
+    override suspend fun getDailyTemperatureRange(location: Coordinate, date: LocalDate): Range<Temperature> = onDefault {
+        val monthly = getMonthlyTemperatureRanges(location)
+        ranges.forDate(date, monthly)
     }
 }

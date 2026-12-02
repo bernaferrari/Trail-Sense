@@ -251,7 +251,6 @@
     <string name="climate_snow_amount">%s snehu</string>
     <string name="climate_sources">Zdroje: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Klíma: %s · priemer za 30 rokov</string>
     <string name="clouds_empty_description">Zaznamenajte oblak a zistite, čo hovorí obloha.</string>
     <string name="color_style">Štýl farieb</string>

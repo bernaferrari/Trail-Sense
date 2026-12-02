@@ -387,7 +387,6 @@
     <string name="climate_snow_amount">%s снігу</string>
     <string name="climate_sources">Джерела: MERRA-2, ERA5</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">Клімат: %s · середнє за 30 років</string>
     <string name="clinometer_title">Нахиломір</string>
     <string name="clock_waiting_for_gps">Оновлення часу з GPS…</string>

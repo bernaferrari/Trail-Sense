@@ -398,12 +398,13 @@ private fun getPlaceText(
     )
 }
 
-/** "Mild, wet: 92 mm of rain": how the month feels, then what falls. */
+private data class ClimateVerdict(val conditions: String, val precipitation: String? = null)
+
 private fun getVerdict(
     strings: AppStrings,
     month: ClimateMonth,
     formatPrecipitation: (Distance) -> String
-): String {
+): ClimateVerdict {
     val mean = (month.lowCelsius + month.highCelsius) / 2f
     val feel = strings.get(
         when {
@@ -415,7 +416,7 @@ private fun getVerdict(
             else -> Res.string.climate_feel_hot
         }
     )
-    val precipitation = month.precipitation ?: return feel
+    val precipitation = month.precipitation ?: return ClimateVerdict(feel)
     val millimeters = precipitation.convertTo(DistanceUnits.Millimeters).value
     val wetness = when {
         millimeters < 20f -> Res.string.climate_feel_dry
@@ -431,11 +432,8 @@ private fun getVerdict(
         },
         formatPrecipitation(precipitation)
     )
-    return if (wetness == null) {
-        strings.get(Res.string.climate_verdict, feel, amount)
-    } else {
-        strings.get(Res.string.climate_verdict_wetness, feel, wetness, amount)
-    }
+    val conditions = wetness?.let { strings.get(Res.string.climate_conditions, feel, it) } ?: feel
+    return ClimateVerdict(conditions, strings.get(Res.string.climate_amount_per_month, amount))
 }
 
 /**
@@ -451,7 +449,7 @@ private fun ClimateScreen(
     months: List<ClimateMonth>?,
     selectedMonth: Month,
     currentMonth: Month,
-    verdict: String?,
+    verdict: ClimateVerdict?,
     formatTemperature: (Float) -> String,
     formatPrecipitation: (Distance) -> String,
     formatPrecipitationValue: (Distance) -> String,
@@ -624,7 +622,7 @@ private fun ClimatePlaceLine(text: String, onClick: () -> Unit) {
 
 /** The one answer: the selected month, its "18° / 7°" in display type, and one verdict line. */
 @Composable
-private fun ClimateHero(monthName: String, high: String?, low: String?, verdict: String?) {
+private fun ClimateHero(monthName: String, high: String?, low: String?, verdict: ClimateVerdict?) {
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val enter = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val exit = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
@@ -673,8 +671,16 @@ private fun ClimateHero(monthName: String, high: String?, low: String?, verdict:
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1
             )
+            line?.precipitation?.let { amount ->
+                Text(
+                    text = amount,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(top = TrailSenseSpacing.xs).testTag("climate_monthly_precipitation")
+                )
+            }
             Text(
-                text = line ?: " ",
+                text = line?.conditions.orEmpty(),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(top = TrailSenseSpacing.xs)
@@ -889,8 +895,8 @@ private fun ClimateMonthColumn(
             modifier = Modifier
                 .padding(top = TrailSenseSpacing.md)
                 .clearAndSetSemantics { },
-            style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum", letterSpacing = 0.sp),
-            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum", letterSpacing = 0.sp),
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             softWrap = false
         )
@@ -1237,7 +1243,7 @@ private fun ClimateScreenPreview() {
             },
             selectedMonth = Month.NOVEMBER,
             currentMonth = Month.NOVEMBER,
-            verdict = "Cool, wet: 100 mm of rain",
+            verdict = ClimateVerdict("Cool, wet", "100 mm of rain per month"),
             formatTemperature = { "${it.toInt()}°" },
             formatPrecipitation = { "${it.value.toInt()} mm" },
             formatPrecipitationValue = { "${it.value.toInt()}" },

@@ -79,8 +79,9 @@ public object BitmapUtils {
         autoClose: Boolean = false,
         enforceBounds: Boolean = false
     ): Bitmap? {
+        var decoder: BitmapRegionDecoder? = null
         try {
-            val decoder = if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.R) {
+            decoder = if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.R) {
                 BitmapRegionDecoder.newInstance(stream)
             } else {
                 @Suppress("DEPRECATION")
@@ -118,6 +119,7 @@ public object BitmapUtils {
 
             return bitmap
         } finally {
+            decoder?.recycle()
             if (autoClose) {
                 stream.close()
             }

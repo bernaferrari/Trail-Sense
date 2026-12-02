@@ -138,8 +138,13 @@ fun PlaceBeaconToolScreen(
     val data = viewModel.data
 
     UnsavedChangesBackHandler(hasChanges = viewModel.hasChanges)
-    LaunchedEffect(viewModel) {
-        viewModel.saved.collect { navigator.popBackStack() }
+    val savedHint = appString(Res.string.navigation_spot_saved_hint, appString(Res.string.beacons), appString(Res.string.navigate))
+    LaunchedEffect(viewModel, navigator, savedHint) {
+        viewModel.saved.collect {
+            if (navigator.popBackStack() && !viewModel.isEditing && navigator.currentRoute is Route.Navigation) {
+                host.snackbar(savedHint, long = true)
+            }
+        }
     }
 
     // The compass only runs while the editor is shown, for the bearing field and the camera sight.

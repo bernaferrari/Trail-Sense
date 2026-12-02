@@ -408,7 +408,6 @@
     <string name="climate_tropical_savanna">סוואנה טרופית</string>
     <string name="climate_tundra">טונדרה</string>
     <string name="climate_verdict">%1$s: %2$s</string>
-    <string name="climate_verdict_wetness">%1$s, %2$s: %3$s</string>
     <string name="climate_zone_subtitle">אקלים: %s · ממוצע של 30 שנה</string>
     <string name="clinometer_title">קלינומטר</string>
     <string name="clock_waiting_for_gps">מעדכן זמן מ-GPS…</string>
