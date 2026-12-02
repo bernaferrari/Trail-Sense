@@ -39,6 +39,7 @@ import com.kylecorry.luna.time.Throttle
 import com.kylecorry.sol.math.trigonometry.Trigonometry
 import com.kylecorry.sol.science.geology.CoordinateBounds
 import com.kylecorry.sol.science.geophysics.Geophysics
+import com.kylecorry.trail_sense.shared.sensors.gps.currentLocationOrNull
 import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.sol.units.Distance
 import com.kylecorry.trail_sense.R
@@ -426,7 +427,7 @@ private class ViewPhotoMapRenderer(
             val stats = locationDetailStats(
                 formatService,
                 prefs.baseDistanceUnits,
-                gps.location,
+                gps.currentLocationOrNull(),
                 Distance.meters(altimeter.altitude),
                 location,
                 elevation
@@ -448,7 +449,7 @@ private class ViewPhotoMapRenderer(
                         selectLocation(null)
                     },
                     ActionItem(context.getString(R.string.distance), TrailIcons.Ruler) {
-                        startDistanceMeasurement(arrayOf(gps.location, location))
+                        startDistanceMeasurement(listOfNotNull(gps.currentLocationOrNull(), location).toTypedArray())
                         selectLocation(null)
                     },
                 ),
@@ -469,10 +470,11 @@ private class ViewPhotoMapRenderer(
 
         val beacon = viewModel.destination ?: return
         views.navigationSheet.updateNavigationSensorValues(
-            gps.location,
+            gps.currentLocationOrNull(),
             altimeter.altitude,
             gps.speed.value,
-            compass.declination
+            compass.declination,
+            compass.bearing.value
         )
         views.navigationSheet.setTrueNorthOverride(true)
         views.navigationSheet.show(beacon, true)

@@ -12,6 +12,10 @@ import kotlin.math.absoluteValue
 
 sealed class Destination : GuidanceProvider {
 
+    /** Only a free compass bearing is independent of the user's position. */
+    fun guidanceWithoutLocation(): Guidance? =
+        if (this is Bearing && startingLocation == null) Guidance(bearing) else null
+
     /**
      * @param compassUsesTrueNorth whether the compass is set to true north
      * @param override a north reference to use instead of the compass's, if any

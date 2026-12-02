@@ -1262,6 +1262,8 @@
     <string name="restoring_loading_message">Restoring…</string>
     <string name="restore_complete_message">Restore successful, restarting to apply changes</string>
     <string name="invalid_backup_file">Invalid backup file</string>
+    <string name="restore_failed">Could not restore the backup. Check the file and available storage, then try again.</string>
+    <string name="restore_failed_restart">The restore failed. Restart Trail Sense to reopen your existing data.</string>
     <string name="humidity_must_be_between_0_and_100">Humidity must be between 0 and 100</string>
     <string name="portable_backup">Portable backup</string>
     <string name="portable_backup_description">Save a ZIP with your places, paths, notes, and offline files. The ZIP is unencrypted. Keep it somewhere private.</string>
@@ -1593,6 +1595,7 @@
     <string name="meters_per_second">Meters per second</string>
     <string name="speed">Speed</string>
     <string name="climate_temperature_amount">Temperature: %s</string>
+    <string name="climate_chart_precipitation">Monthly precipitation (%s)</string>
     <string name="climate_precipitation_amount">Precipitation: %s monthly total</string>
     <string name="climate_feel_freezing">Freezing</string>
     <string name="climate_feel_cold">Cold</string>
@@ -1996,6 +1999,7 @@
     <string name="search_tools">Search tools</string>
     <!-- Settings pages: section headers, footers and rows -->
     <string name="settings_section_measurements">Measurements</string>
+    <string name="units_mixed">Mixed</string>
     <string name="units_metric">Metric</string>
     <string name="units_imperial">Imperial</string>
     <string name="units_metric_example">km · °C · kg</string>

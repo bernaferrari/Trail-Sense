@@ -213,7 +213,7 @@ private class MapController(
 
     // Plain values the views' callbacks read; they don't drive composition
     private var shouldSaveState = false
-    private var userLocation = Coordinate.zero
+    private var userLocation: Coordinate? = null
     private var userElevation: Distance? = null
     private var lastBounds: CoordinateBounds? = null
     private var lastLayersKey: Int? = null
@@ -311,7 +311,7 @@ private class MapController(
 
         // User location and heading
         LaunchedEffect(navigation.location, navigation.locationAccuracy) {
-            mapView.userLocation = navigation.location
+            mapView.userLocation = navigation.location ?: Coordinate.zero
             mapView.userLocationAccuracy = navigation.locationAccuracy
             mapView.invalidate()
         }
@@ -335,13 +335,14 @@ private class MapController(
         }
 
         LaunchedEffect(lockMode, navigation.location) {
+            val location = navigation.location ?: return@LaunchedEffect
             if (mapView.mapCenter == Coordinate.zero) {
-                mapView.mapCenter = navigation.location
+                mapView.mapCenter = location
                 mapView.resolution = 2f
             }
 
             if (lockMode == MapLockMode.Location || lockMode == MapLockMode.Compass) {
-                mapView.mapCenter = navigation.location
+                mapView.mapCenter = location
             }
         }
 

@@ -20,20 +20,19 @@ class ToolSearch<T : ToolDescriptor>(
     )
 
     fun search(query: String): List<T> {
-        if (query.isBlank()) return emptyList()
+        val term = query.trim()
+        if (term.isEmpty()) return emptyList()
 
-        val scored = tools.mapNotNull { tool ->
+        return tools.mapNotNull { tool ->
             val item = SearchItem(
                 tool.id.toString(),
                 tool.name,
                 keywords[tool.id] ?: emptySet()
             )
-            val score = strategy.getSearchScore(query, item)
-            if (score > 0f) tool to score else null
+            val score = strategy.getSearchScore(term, item)
+            // A fuzzy-only result needs at least 80% similarity.
+            if (score >= 0.08f) tool to score else null
         }.sortedByDescending { it.second }
-
-        return scored
-            .filter { it.second > 0.1f }
             .map { it.first }
     }
 }

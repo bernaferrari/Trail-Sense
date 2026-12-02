@@ -1,19 +1,21 @@
 package com.kylecorry.trail_sense.settings.backup
 
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.hours
-import kotlin.time.Duration.Companion.minutes
 import android.content.Context
+import android.net.Uri
 import android.os.SystemClock
+import androidx.documentfile.provider.DocumentFile
 import androidx.work.WorkerParameters
 import com.kylecorry.andromeda.background.DailyWorker
 import com.kylecorry.andromeda.background.OneTimeTaskScheduler
 import com.kylecorry.andromeda.background.OneTimeTaskSchedulerFactory
-import com.kylecorry.andromeda.files.ContentFileSystem
 import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.logging.Logger
 import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
+import java.io.IOException
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.CancellationException
 import kotlinx.datetime.LocalTime
 
@@ -43,54 +45,36 @@ class BackupDailyWorker(context: Context, params: WorkerParameters) : DailyWorke
             logger.warn(TAG, "Automatic backup is enabled but no directory is set")
             return
         }
-        val contentFileSystem = ContentFileSystem(context, uri)
-
-        if (!contentFileSystem.canWrite()) {
+        val directory = DocumentFile.fromTreeUri(context, uri)
+        if (directory == null || !directory.canWrite()) {
             logger.warn(TAG, "Unable to write to the automatic backup directory, alerting user")
             BackupFailedAlerter(context).alert()
             return
         }
 
-        val destination = contentFileSystem.createFile(
-            "trail-sense-${Clock.System.now().epochSeconds}.zip",
-            "application/zip"
-        )
-        if (destination == null) {
-            logger.warn(TAG, "Unable to create the automatic backup file")
-            return
-        }
-
-        // Backup
         val start = SystemClock.elapsedRealtime()
-        val service = BackupService(context)
-        try {
-            service.backup(destination.uri)
+        val removed = try {
+            createAutomaticBackup(
+                directory,
+                "trail-sense-${Clock.System.now().epochSeconds}.zip",
+                prefs.backup.autoBackupCount,
+                BackupService(context)::backup
+            )
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             logger.error(TAG, "Automatic backup failed", e)
+            BackupFailedAlerter(context).alert()
             throw e
-        }
-
-        // Remove older files
-        val allFiles = contentFileSystem.listFiles()
-        val filesToDelete = allFiles
-            .filter { it.name?.matches(Regex("trail-sense-\\d+.zip")) == true }
-            .sortedByDescending { it.lastModified() }
-            .drop(prefs.backup.autoBackupCount)
-
-        filesToDelete.forEach {
-            contentFileSystem.deleteFile(it.name ?: "")
         }
 
         logger.info(
             TAG,
-            "Automatic backup created in ${SystemClock.elapsedRealtime() - start}ms, deleted ${filesToDelete.size} old backups"
+            "Automatic backup created in ${SystemClock.elapsedRealtime() - start}ms, deleted $removed old backups"
         )
     }
 
     override val uniqueId: Int = UNIQUE_ID
-
 
     companion object {
 
@@ -112,4 +96,27 @@ class BackupDailyWorker(context: Context, params: WorkerParameters) : DailyWorke
             getScheduler(context).cancel()
         }
     }
+}
+
+/** Only a completed write can age out a previous backup. */
+internal suspend fun createAutomaticBackup(
+    directory: DocumentFile,
+    filename: String,
+    keepCount: Int,
+    write: suspend (Uri) -> Unit
+): Int {
+    val destination = directory.createFile("application/zip", filename)
+        ?: throw IOException("Unable to create the automatic backup file")
+    var completed = false
+    try {
+        write(destination.uri)
+        completed = true
+    } finally {
+        if (!completed) destination.delete()
+    }
+    val oldBackups = directory.listFiles()
+        .filter { it.uri != destination.uri && it.name?.matches(Regex("""trail-sense-\d+\.zip""")) == true }
+        .sortedByDescending { it.lastModified() }
+        .drop((keepCount - 1).coerceAtLeast(0))
+    return oldBackups.count { it.delete() }
 }

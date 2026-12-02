@@ -336,27 +336,18 @@ class NavigatorViewModel(
 
     /** What the destination card shows: the destination, or the beacon you face; and whether it is navigating. */
     fun sheetDestination(): Pair<Destination, Boolean>? {
-        val destination = currentDestination
-        val shown = destination ?: getSelectedBeacon(nearbyBeacons)?.let { Destination.Beacon(it) }
-        return shown?.let { it to (destination != null) }
+        currentDestination?.let { return it to true }
+        val location = currentLocation ?: return null
+        val beacon = navigationService.getFacingBeacon(
+            location, sensors.compass.rawBearing, nearbyBeacons, declination, useTrueNorth
+        ) ?: return null
+        return Destination.Beacon(beacon) to false
     }
 
-    fun getDestinationBearing(): Float? {
-        return currentDestination?.let { navigator.getBearing(sensors.gps.location, it).value }
-    }
-
-    private fun getSelectedBeacon(nearby: Collection<Beacon>): Beacon? {
-        return (currentDestination as? Destination.Beacon)?.beacon ?: getFacingBeacon(nearby)
-    }
-
-    private fun getFacingBeacon(nearby: Collection<Beacon>): Beacon? {
-        return navigationService.getFacingBeacon(
-            sensors.gps.location,
-            sensors.compass.rawBearing,
-            nearby,
-            declination,
-            useTrueNorth
-        )
+    fun getDestinationBearing(location: Coordinate?): Float? {
+        val destination = currentDestination ?: return null
+        if (location == null) return destination.guidanceWithoutLocation()?.targetBearing?.value
+        return navigator.getBearing(location, destination).value
     }
 
     private fun updateNearbyBeacons() {

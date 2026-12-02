@@ -5,6 +5,7 @@ import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.click
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollUntil
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
 import com.kylecorry.trail_sense.test_utils.ToolTestBase
 import com.kylecorry.trail_sense.test_utils.views.id
@@ -30,5 +31,7 @@ class ToolClimateTest : ToolTestBase(ToolIds.CLIMATE) {
 
         // The climate zone names the page
         hasText(string(R.string.climate_zone_subtitle, string(R.string.climate_continental)))
+        val inches = string(R.string.precise_inches_format, "").trim()
+        scrollUntil { hasText(string(R.string.climate_chart_precipitation, inches), exact = true) }
     }
 }

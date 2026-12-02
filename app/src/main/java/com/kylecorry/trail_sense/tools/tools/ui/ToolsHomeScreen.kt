@@ -93,7 +93,7 @@ private fun showToolActions(
         if (viewModel.isPinned(tool.id)) context.getString(R.string.unpin) else context.getString(R.string.pin),
         if (tool.guideId != null) context.getString(R.string.tool_user_guide_title) else null,
         if (tool.settingsRoute != null) context.getString(R.string.settings) else null,
-        context.getString(R.string.add_to_homescreen)
+        if (ShortcutManagerCompat.isRequestPinShortcutSupported(context)) context.getString(R.string.add_to_homescreen) else null
     )
 
     Pickers.item(context, tool.name, actions) { selected ->

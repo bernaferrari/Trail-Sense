@@ -23,11 +23,12 @@ import com.kylecorry.trail_sense.shared.icons.trail.TrailIcons
 fun locationDetailStats(
     formatter: FormatService,
     baseUnits: DistanceUnits,
-    from: Coordinate,
+    from: Coordinate?,
     fromElevation: Distance?,
     to: Coordinate,
     toElevation: Distance?
 ): List<TrailSenseStat> {
+    if (from == null) return emptyList()
     val distance = Distance.meters(from.distanceTo(to)).convertTo(baseUnits).toRelativeDistance()
     val azimuth = from.bearingTo(to).value
     val stats = mutableListOf(

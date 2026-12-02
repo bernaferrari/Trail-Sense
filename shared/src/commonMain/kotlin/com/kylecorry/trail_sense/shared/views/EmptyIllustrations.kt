@@ -14,6 +14,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialShapes
@@ -59,7 +60,7 @@ import kotlin.math.sin
 @Composable
 fun NotesEmptyIllustration() {
     val scheme = MaterialTheme.colorScheme
-    val backdrop = MaterialShapes.Cookie12Sided.toShape()
+    val backdrop = CircleShape
     val pen = MaterialShapes.Pill.toShape()
     val loop = rememberLoop(4800, still = 0.7f)
     val page = scheme.surfaceContainerLowest
@@ -121,9 +122,8 @@ fun NotesEmptyIllustration() {
 @Composable
 fun OfflineMapsEmptyIllustration() {
     val scheme = MaterialTheme.colorScheme
-    val backdrop = MaterialShapes.Cookie9Sided.toShape()
     val loop = rememberLoop(6400, still = 0.74f)
-    val paper = scheme.surfaceContainerLowest
+    val paper = scheme.primaryContainer
     val land = scheme.secondary.copy(alpha = 0.16f)
     val grid = scheme.onSurface.copy(alpha = 0.06f)
     val route = scheme.tertiary
@@ -132,14 +132,13 @@ fun OfflineMapsEmptyIllustration() {
     IllustrationCanvas {
         val p = loop.value
         val u = gridUnit
-        drawBackdrop(backdrop, scheme.primaryContainer)
         // The whole tile rises and fades in, holds, then fades away before the loop starts again.
         val rise = segment(p, 0f, 0.2f)
         val alpha = rise * (1f - segment(p, 0.88f, 0.98f))
-        val left = 36f
-        val top = 42f
-        val width = 88f
-        val height = 76f
+        val left = 24f
+        val top = 32f
+        val width = 112f
+        val height = 96f
         withTransform({ translate(0f, 10f * u * (1f - rise)) }) {
             val tile = Path().apply {
                 addRoundRect(
@@ -197,7 +196,7 @@ fun OfflineMapsEmptyIllustration() {
 @Composable
 fun PackEmptyIllustration() {
     val scheme = MaterialTheme.colorScheme
-    val backdrop = MaterialShapes.Cookie9Sided.toShape()
+    val backdrop = CircleShape
     val tag = MaterialShapes.Cookie4Sided.toShape()
     val loop = rememberLoop(4000, still = 0.28f)
     val body = scheme.primary
@@ -254,7 +253,7 @@ fun PackEmptyIllustration() {
 @Composable
 fun PathsEmptyIllustration() {
     val scheme = MaterialTheme.colorScheme
-    val backdrop = MaterialShapes.Cookie12Sided.toShape()
+    val backdrop = CircleShape
     val loop = rememberLoop(6000, still = 0.76f)
     val trail = scheme.primary
     val start = scheme.primary
@@ -309,7 +308,7 @@ fun PathsEmptyIllustration() {
 @Composable
 fun PlacesEmptyIllustration() {
     val scheme = MaterialTheme.colorScheme
-    val backdrop = MaterialShapes.Cookie9Sided.toShape()
+    val backdrop = CircleShape
     val loop = rememberLoop(4400, still = 0.6f)
     val pin = scheme.primary
     val hole = scheme.primaryContainer
@@ -358,7 +357,7 @@ fun PlacesEmptyIllustration() {
 @Composable
 fun TurnBackEmptyIllustration() {
     val scheme = MaterialTheme.colorScheme
-    val backdrop = MaterialShapes.Cookie12Sided.toShape()
+    val backdrop = CircleShape
     val sun = MaterialShapes.Sunny.toShape()
     val loop = rememberLoop(7000, still = 0.6f, reverse = true, easing = FastOutSlowInEasing)
     val sunColor = scheme.tertiary
@@ -393,7 +392,7 @@ fun TurnBackEmptyIllustration() {
 @Composable
 fun CloudsEmptyIllustration() {
     val scheme = MaterialTheme.colorScheme
-    val backdrop = MaterialShapes.Cookie12Sided.toShape()
+    val backdrop = CircleShape
     val loop = rememberLoop(36000, still = 0.15f)
     val far = lerp(scheme.primaryContainer, scheme.primary, 0.35f)
     val near = scheme.primary

@@ -105,37 +105,39 @@ fun MainAdaptiveNavigation(
         }
     }
 
-    fun Modifier.longPress(item: MainBottomNavigationItem): Modifier = this
-        .pointerInput(item.route) {
-            awaitEachGesture {
-                awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                // Watch on the initial pass, before the tab's own click consumes the release; a release (or a drag
-                // away) before the timeout is a tap, not a long press.
-                val released = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        if (event.changes.none { it.pressed }) break
+    fun Modifier.longPress(item: MainBottomNavigationItem): Modifier {
+        if (!state.isEnabled) return this
+        return this
+            .pointerInput(item.route) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    // Observe the release before the navigation item consumes it.
+                    val released = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            if (event.changes.none { it.pressed }) break
+                        }
+                        true
                     }
+                    if (released == null) {
+                        onItemLongClick(item.route)
+                        // The press is spent: swallow the rest of it so the tab's own click doesn't also navigate
+                        // (which would close the sheet that just opened).
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            event.changes.forEach { it.consume() }
+                            if (event.changes.none { it.pressed }) break
+                        }
+                    }
+                }
+            }
+            .semantics {
+                onLongClick(label = item.title) {
+                    onItemLongClick(item.route)
                     true
                 }
-                if (released == null) {
-                    onItemLongClick(item.route)
-                    // The press is spent: swallow the rest of it so the tab's own click doesn't also navigate
-                    // (which would close the sheet that just opened).
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        event.changes.forEach { it.consume() }
-                        if (event.changes.none { it.pressed }) break
-                    }
-                }
             }
-        }
-        .semantics {
-            onLongClick(label = item.title) {
-                onItemLongClick(item.route)
-                true
-            }
-        }
+    }
 
     val horizontalInsets = contentWindowInsets.only(WindowInsetsSides.Horizontal)
     val bottomInsets = contentWindowInsets.only(WindowInsetsSides.Bottom)

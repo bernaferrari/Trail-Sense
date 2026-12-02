@@ -2,7 +2,10 @@ package com.kylecorry.trail_sense.tools.paths.infrastructure.commands
 
 import android.content.Context
 import android.os.SystemClock
+import com.kylecorry.andromeda.core.sensors.Altimeter
 import com.kylecorry.andromeda.core.time.SystemTimeProvider
+import com.kylecorry.andromeda.sense.location.GpsSensor
+import com.kylecorry.andromeda.signal.CellNetworkQuality
 import com.kylecorry.andromeda.sense.readAll
 import com.kylecorry.luna.concurrency.onDefault
 import com.kylecorry.luna.concurrency.onIO
@@ -21,6 +24,7 @@ import com.kylecorry.trail_sense.tools.paths.domain.PathPoint
 import com.kylecorry.trail_sense.tools.paths.domain.BacktrackRecorder
 import com.kylecorry.trail_sense.tools.paths.infrastructure.alerts.BacktrackAlerter
 import kotlin.time.Clock
+import kotlin.time.Instant
 
 class BacktrackCommand(private val context: Context) : CoroutineCommand {
 
@@ -78,16 +82,8 @@ class BacktrackCommand(private val context: Context) : CoroutineCommand {
 
     private suspend fun recordWaypoint(): PathPoint? {
         return onIO {
-            val location = gps.currentLocationOrNull(allowManual = false) ?: return@onIO null
-
-            val waypoint = PathPoint(
-                0,
-                0,
-                location,
-                altimeter.altitude,
-                Clock.System.now(),
-                cellSignalSensor?.networkQuality()
-            )
+            val waypoint = backtrackWaypoint(gps, altimeter, Clock.System.now(), cellSignalSensor?.networkQuality())
+                ?: return@onIO null
 
             // Backtrack may have been stopped while waiting for a GPS fix.
             val recorded = BacktrackRecorder(pathService).record(
@@ -103,4 +99,21 @@ class BacktrackCommand(private val context: Context) : CoroutineCommand {
         private const val TAG = "BacktrackCommand"
     }
 
+}
+
+internal fun backtrackWaypoint(
+    gps: GpsSensor,
+    altimeter: Altimeter,
+    time: Instant,
+    cellSignal: CellNetworkQuality?
+): PathPoint? {
+    val location = gps.currentLocationOrNull(allowManual = false) ?: return null
+    return PathPoint(
+        id = 0,
+        pathId = 0,
+        coordinate = location,
+        elevation = if (altimeter.hasValidReading) altimeter.altitude else null,
+        time = time,
+        cellSignal = cellSignal
+    )
 }

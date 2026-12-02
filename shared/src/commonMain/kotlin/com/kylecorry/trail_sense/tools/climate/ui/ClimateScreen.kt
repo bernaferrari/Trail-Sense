@@ -180,6 +180,10 @@ fun ClimateToolScreen() {
         formatTemperature = { formatter.formatDegrees(Temperature.celsius(it).convertTo(units).value) },
         formatPrecipitation = ::formatPrecipitation,
         formatPrecipitationValue = ::formatPrecipitationValue,
+        precipitationLabel = appString(
+            Res.string.climate_chart_precipitation,
+            formatter.getDistanceUnitName(precipitationUnits, short = true).trim()
+        ),
         onMonthSelected = { viewModel.selectedMonth = it },
         location = viewModel.location,
         elevation = viewModel.elevation,
@@ -451,6 +455,7 @@ private fun ClimateScreen(
     formatTemperature: (Float) -> String,
     formatPrecipitation: (Distance) -> String,
     formatPrecipitationValue: (Distance) -> String,
+    precipitationLabel: String,
     onMonthSelected: (Month) -> Unit,
     location: Coordinate?,
     elevation: Distance?,
@@ -515,6 +520,14 @@ private fun ClimateScreen(
                         reveal = { reveal.value },
                         onMonthSelected = onMonthSelected
                     )
+                    if (months.any { it.precipitation != null }) {
+                        Text(
+                            text = precipitationLabel,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = TrailSenseSpacing.lg, vertical = TrailSenseSpacing.xs)
+                        )
+                    }
                     Text(
                         text = appString(Res.string.climate_sources),
                         style = MaterialTheme.typography.bodySmall,
@@ -773,7 +786,7 @@ private fun ClimateMonthColumn(
         month.month.displayName(standalone = true),
         low,
         high,
-        precipitation.orEmpty()
+        precipitation?.let { appString(Res.string.climate_verdict, appString(Res.string.weather_precipitation), it) }.orEmpty()
     ).trimEnd(',', ' ')
 
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
@@ -786,7 +799,6 @@ private fun ClimateMonthColumn(
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val highColor = lerp(quiet, onSurface, strength)
     val lowColor = lerp(quiet.copy(alpha = 0.75f), quiet, strength)
-    val rainColor = lerp(quiet, RainColor, 0.55f).copy(alpha = 0.7f + 0.3f * strength)
     val labelColor = lerp(quiet, MaterialTheme.colorScheme.primary, strength)
     // Narrow columns step the numbers down a size so "-12°" never clips.
     val numberStyle = (if (width >= 34.dp) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelMedium)
@@ -872,14 +884,13 @@ private fun ClimateMonthColumn(
             )
         }
 
-        // The quiet rain row: just the amount; the hero's line names the unit.
         Text(
             text = precipitationValue ?: " ",
             modifier = Modifier
                 .padding(top = TrailSenseSpacing.md)
                 .clearAndSetSemantics { },
             style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum", letterSpacing = 0.sp),
-            color = rainColor,
+            color = MaterialTheme.colorScheme.primary,
             maxLines = 1,
             softWrap = false
         )
@@ -903,8 +914,6 @@ private fun fraction(value: Float, minimum: Float, maximum: Float): Float {
     if (span <= 0f) return 0.5f
     return ((value - minimum) / span).coerceIn(0f, 1f)
 }
-
-private val RainColor = Color(0xFF4F9DF0)
 
 /**
  * The temperature's own colour, the same in light and dark: deep blue when it freezes, through teal and green when
@@ -1232,6 +1241,7 @@ private fun ClimateScreenPreview() {
             formatTemperature = { "${it.toInt()}°" },
             formatPrecipitation = { "${it.value.toInt()} mm" },
             formatPrecipitationValue = { "${it.value.toInt()}" },
+            precipitationLabel = "Monthly precipitation (mm)",
             onMonthSelected = {},
             location = null,
             elevation = null,

@@ -139,12 +139,15 @@ class PathService(
 
     override suspend fun deletePath(path: Path) {
         backtrackLock.withLock {
-            val backtrackId = cache.getLong(BACKTRACK_PATH_KEY)
-            if (backtrackId == path.id) {
-                cache.remove(BACKTRACK_PATH_KEY)
-            }
-            deleteSavedPath(path)
+            deletePathAndClearBacktrack(path)
         }
+    }
+
+    private suspend fun deletePathAndClearBacktrack(path: Path) {
+        if (cache.getLong(BACKTRACK_PATH_KEY) == path.id) {
+            cache.remove(BACKTRACK_PATH_KEY)
+        }
+        deleteSavedPath(path)
     }
 
     private suspend fun deleteSavedPath(path: Path) {
@@ -292,19 +295,17 @@ class PathService(
     }
 
     private suspend fun deleteOldWaypoints(pathId: Long) {
-        val isEmpty = waypointLock.withLock {
-            waypointRepo.deleteOlderInPath(
-                pathId,
-                time.getTime().instant.minus(pathPreferences.backtrackHistory)
-            )
-            updatePathMetadata(pathId)
-            waypointRepo.getCountInPath(pathId) == 0
-        }
-
-        // Deleted outside the waypoint lock since deletePath takes the backtrack lock, and
-        // addBacktrackPoint takes the two locks in the opposite order
-        if (isEmpty) {
-            getPath(pathId)?.let { deletePath(it) }
+        backtrackLock.withLock {
+            val path = getPath(pathId) ?: return
+            if (!path.temporary) return
+            waypointLock.withLock {
+                waypointRepo.deleteOlderInPath(pathId, time.getTime().instant.minus(pathPreferences.backtrackHistory))
+                if (waypointRepo.getCountInPath(pathId) == 0) {
+                    deletePathAndClearBacktrack(path)
+                } else {
+                    updatePathMetadata(pathId)
+                }
+            }
         }
     }
 

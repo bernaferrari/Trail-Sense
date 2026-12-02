@@ -94,23 +94,27 @@ fun UnitSettingsToolScreen() {
     SettingsList(title = appString(Res.string.units)) {
         // The one question most people have: metric or imperial. One tap sets every unit; the rows below are
         // for the few who mix them (metres with °F), each showing its current value.
-        val metric = listOf("meters", "c", "kg") + if (hasBarometer) listOf("hpa") else emptyList()
-        val imperial = listOf("feet_miles", "f", "lbs") + if (hasBarometer) listOf("in") else emptyList()
-        val current = listOf(distanceUnits, temperatureUnits, weightUnits) + if (hasBarometer) listOf(pressureUnits) else emptyList()
-        fun applySystem(values: List<String>) {
-            distanceUnits = values[0]; cache.putString(PreferenceKeys.distanceUnits, values[0])
-            temperatureUnits = values[1]; cache.putString(PreferenceKeys.temperatureUnits, values[1])
-            weightUnits = values[2]; cache.putString(PreferenceKeys.weightUnits, values[2])
+        val selected = UnitPreset.matching(
+            distanceUnits, temperatureUnits, weightUnits, pressureUnits.takeIf { hasBarometer }
+        )
+        fun applySystem(preset: UnitPreset) {
+            distanceUnits = preset.distance
+            temperatureUnits = preset.temperature
+            weightUnits = preset.weight
+            cache.putString(PreferenceKeys.distanceUnits, preset.distance)
+            cache.putString(PreferenceKeys.temperatureUnits, preset.temperature)
+            cache.putString(PreferenceKeys.weightUnits, preset.weight)
             if (hasBarometer) {
-                pressureUnits = values[3]; cache.putString(PreferenceKeys.pressureUnits, values[3])
+                pressureUnits = preset.pressure
+                cache.putString(PreferenceKeys.pressureUnits, preset.pressure)
             }
         }
         item("system") {
             UnitSystemCards(
-                metricSelected = current == metric,
-                imperialSelected = current == imperial,
-                onMetric = { applySystem(metric) },
-                onImperial = { applySystem(imperial) }
+                metricSelected = selected == UnitPreset.Metric,
+                imperialSelected = selected == UnitPreset.Imperial,
+                onMetric = { applySystem(UnitPreset.Metric) },
+                onImperial = { applySystem(UnitPreset.Imperial) }
             )
         }
         trailSenseSection("fine_tune", title = fineTuneTitle) {
@@ -256,6 +260,32 @@ private fun exampleTime(use24HourTime: Boolean, includeLeadingZero: Boolean): St
         }
     }
     return LocalTime(9, 5).format(format)
+}
+
+enum class UnitPreset(
+    val distance: String,
+    val temperature: String,
+    val weight: String,
+    val pressure: String
+) {
+    Metric("meters", "c", "kg", "hpa"),
+    Imperial("feet_miles", "f", "lbs", "in");
+
+    companion object {
+        fun matching(distance: String, temperature: String, weight: String, pressure: String?): UnitPreset? {
+            return entries.firstOrNull {
+                distance == it.distance && temperature == it.temperature && weight == it.weight &&
+                    (pressure == null || pressure == it.pressure)
+            }
+        }
+
+        fun from(prefs: UserPreferences, hasBarometer: Boolean) = matching(
+            distanceUnitsValue(prefs.distanceUnits),
+            temperatureUnitsValue(prefs.temperatureUnits),
+            weightUnitsValue(prefs.weightUnits),
+            pressureUnitsValue(prefs.pressureUnits).takeIf { hasBarometer }
+        )
+    }
 }
 
 private fun distanceUnitsValue(units: UserPreferences.DistanceUnits): String {

@@ -18,12 +18,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -35,7 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 /**
- * The calm empty state: the icon in one still cookie in the feature's [tone], a headline, one line of warm copy, and at
+ * The calm empty state: the icon in a tonal surface in the feature's [tone], a headline, one line of warm copy, and at
  * most one filled primary action. Screens with an empty state show no second "add" button (no FAB) beside it.
  *
  * Given a bounded height, the group's centre sits at a fixed optical position, [EmptyStateCentre] (50 %, truly centred) of the
@@ -58,7 +56,7 @@ fun TrailSenseEmptyState(
     secondaryActionLabel: String? = null,
     onSecondaryAction: (() -> Unit)? = null,
     /**
-     * The boiler principle for empty screens: a living object in place of the static cookie (a page being written,
+     * The boiler principle for empty screens: a living object in place of the static icon (a page being written,
      * a map unfolding). Drawn in a 160 dp box; [icon] still names the screen for accessibility tooling.
      */
     illustration: (@Composable () -> Unit)? = null,
@@ -82,7 +80,7 @@ fun TrailSenseEmptyState(
                 } else {
                     Surface(
                         modifier = Modifier.size(if (compact) 60.dp else 120.dp),
-                        shape = if (compact) MaterialTheme.shapes.large else MaterialShapes.Cookie9Sided.toShape(),
+                        shape = if (compact) MaterialTheme.shapes.large else MaterialTheme.shapes.extraLarge,
                         color = if (compact) scheme.surfaceContainer else colors.container,
                         contentColor = if (compact) scheme.onSurfaceVariant else colors.content
                     ) {

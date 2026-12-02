@@ -217,28 +217,20 @@ When you switch to a new device or reinstall the app, back up your data and sett
 - **Automatic backup**: Creates a backup of your data and settings every day at about 10 PM in the folder you choose. It keeps only the last 2 backups.
 - **Include trail maps in backups**: Includes Mapsforge (.map) files in backups. These files can be large.
 
+## Check for issues
+Open **Settings > Diagnostics** to check for common problems with the device's sensors, permissions, and tools.
+
 ## Tool settings
-The settings for each tool are listed in the Tools section of the settings page. For more information, see the guide for each tool.
+On the Settings page, scroll past **General** to find each tool's settings, grouped by category. For more information, see the guide for each tool.
 
-The **Tools** entry at the top of that section lets you customize the bottom navigation, quick actions, and in-app widgets. For more information, see the Tools guide.
+Open **Settings > Quick actions and widgets** to customize quick actions and in-app widgets. For more information, see the Tools guide.
 
-## Theme
-Open **Settings > Theme** to change the following theme settings:
+## Appearance
+Open **Settings > Appearance** to change the theme. Tap **Auto** to follow your device's theme, or tap **Light** or **Dark** to use that theme throughout the day.
 
-- **Theme**: The theme for the app.
-  - **Light**: A theme with a white background.
-  - **Dark**: A theme with a dark background.
-  - **Black**: A theme with a black background.
-  - **System**: A theme that follows the system settings.
-  - **System (black)**: A theme that follows the system settings and uses a black background when dark mode is enabled.
-  - **Sunrise/sunset**: A theme that changes between light and dark based on the time of day.
-  - **Night**: A theme with a black background and a red filter to help maintain night vision.
-- **Dynamic colors**: Uses your device's dynamic colors in the app. If this is disabled or unavailable, the colors in Trail Sense are shades of orange.
-- **Compass dynamic colors**: Uses your device's dynamic colors in the compass (cardinal directions and certain markers on maps).
-- **Default widget theme**: The default theme for widgets. You can override it in the widget customization options on your home screen.
-- **Compact mode**: Uses a more compact layout for the bottom bar, which is thinner and doesn't show labels.
-- **Show all bottom navigation labels**: Shows labels for all items in the bottom navigation bar instead of only the selected item.
-- **Fullscreen in night mode**: Uses fullscreen mode when the night theme is enabled. To show the system UI, swipe from the top.
+Tap a color swatch to choose a palette, then select a **Color style**. On supported devices, choose **Wallpaper colors** to use the colors from your device.
+
+Turn on **Night vision** for a dim red screen. To hide the system bars, turn on **Fullscreen in night mode**. Swipe from the top of the screen to show the bars again.
 
 ## About
 Scroll to the **About** section at the bottom of **Settings** to find the following information about Trail Sense:
@@ -247,7 +239,6 @@ Scroll to the **About** section at the bottom of **Settings** to find the follow
 - **Privacy policy**: A link to the privacy policy.
 - **Email developer**: A link to email the developer for feedback or support.
 - **GitHub**: A link to the GitHub repository (source code) for Trail Sense.
-- **Diagnostics**: Opens the Diagnostics tool, which detects common issues that affect the tools in Trail Sense.
 - **Licenses**: A list of the open source licenses used in Trail Sense.
 
 ## Recover from crashes with safe mode

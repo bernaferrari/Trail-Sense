@@ -57,6 +57,9 @@ class ToolSearchTest {
         assertEquals(flashlight, search.search("flash").first())
         assertEquals(flashlight, search.search("torch").first())
         assertEquals(navigation, search.search("Navig").first())
+        assertEquals(listOf(flashlight), search.search("  torch "))
+        assertEquals(listOf(flashlight), search.search("flashligt"))
+        assertTrue(search.search("xyzzy").isEmpty())
         assertTrue(search.search("  ").isEmpty())
     }
 

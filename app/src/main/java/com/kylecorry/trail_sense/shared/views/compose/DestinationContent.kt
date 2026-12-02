@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import com.kylecorry.andromeda.core.tryOrNothing
 import com.kylecorry.trail_sense.main.errors.ErrorHandlerToolScreen
 import com.kylecorry.trail_sense.plugins.PluginSubsystem
+import com.kylecorry.trail_sense.settings.ui.AppearanceSettingsToolScreen
 import com.kylecorry.trail_sense.settings.ui.AboutToolScreen
 import com.kylecorry.trail_sense.settings.ui.AugmentedRealitySettingsToolScreen
 import com.kylecorry.trail_sense.settings.ui.BackupSettingsToolScreen
@@ -193,6 +194,7 @@ fun DestinationContent(
                 PortableBackupScreen(backup)
             }
             Route.ExperimentalSettings -> ExperimentalSettingsToolScreen()
+            Route.AppearanceSettings -> AppearanceSettingsToolScreen()
             Route.UnitSettings -> UnitSettingsToolScreen()
             Route.AugmentedRealitySettings -> AugmentedRealitySettingsToolScreen()
             Route.ThermometerSettings -> ThermometerSettingsToolScreen()

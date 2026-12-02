@@ -8,7 +8,7 @@ import com.kylecorry.sol.units.Distance
 import com.kylecorry.sol.units.Speed
 
 data class NavigationSensorValues(
-    val location: Coordinate,
+    val location: Coordinate?,
     val locationAccuracy: Distance?,
     val elevation: Distance,
     val elevationAccuracy: Distance?,

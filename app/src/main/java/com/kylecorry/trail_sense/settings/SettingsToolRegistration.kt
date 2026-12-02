@@ -37,6 +37,7 @@ object SettingsToolRegistration : ToolRegistration {
             guideId = RawTexts.guide_tool_settings,
             additionalRoutes = listOf(
                 Route.UnitSettings::class,
+                Route.AppearanceSettings::class,
                 Route.PrivacySettings::class,
                 Route.ExperimentalSettings::class,
                 Route.ErrorSettings::class,

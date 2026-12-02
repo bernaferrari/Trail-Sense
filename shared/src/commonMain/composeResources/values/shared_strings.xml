@@ -386,6 +386,7 @@
     <string name="cliff_falling">Falling · %1$s</string>
     <string name="cliff_fell_for">Fell for %1$s</string>
     <string name="cliff_ready">Drop a stone, tap Start</string>
+    <string name="climate_chart_precipitation">Monthly precipitation (%s)</string>
     <string name="climate_continental">Continental</string>
     <string name="climate_desert">Desert</string>
     <string name="climate_feel_cold">Cold</string>

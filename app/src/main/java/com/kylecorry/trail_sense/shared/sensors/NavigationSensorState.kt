@@ -16,6 +16,7 @@ import com.kylecorry.andromeda.sense.location.GpsSensor
 import com.kylecorry.sol.units.Distance
 import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.declination.DeclinationFactory
+import com.kylecorry.trail_sense.shared.sensors.gps.currentLocationOrNull
 import kotlin.time.Duration
 
 /**
@@ -58,7 +59,7 @@ fun rememberNavigationSensors(
     val speedometer = remember(sensors, gps) { sensors.getSpeedometer(gps = gps) }
 
     val gpsReading by gps.collectReadingAsState {
-        Triple(it.location, it.horizontalAccuracy?.let { accuracy -> Distance.meters(accuracy) }, it.speed)
+        Triple(it.currentLocationOrNull(), it.horizontalAccuracy?.let { accuracy -> Distance.meters(accuracy) }, it.speed)
     }
     val speed by speedometer.collectReadingAsState { it.speed }
     val elevationReading by altimeter.collectReadingAsState {

@@ -6,7 +6,6 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.map
 import com.kylecorry.sol.science.geography.projections.AzimuthalEquidistantProjection
 import com.kylecorry.sol.units.CompassDirection
-import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.sol.units.Distance
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.shared.FormatService
@@ -154,12 +153,10 @@ internal class NavigatorDisplay(
         )
         updateLocation()
 
-        if (viewModel.shouldUpdateAstronomy()) {
-            scope?.launch {
-                if (sensors.gps.location != Coordinate.zero) {
-                    updateAstronomyLayerCommand.execute()
-                }
-            }
+        if (viewModel.currentLocation == null) {
+            astronomyCompassLayer.clearMarkers()
+        } else if (viewModel.shouldUpdateAstronomy()) {
+            scope?.launch { updateAstronomyLayerCommand.execute() }
         }
 
         updateMapAttributionIfNeeded()
@@ -179,7 +176,7 @@ internal class NavigatorDisplay(
         if (shown != null) {
             // The heading too, so the card's arrow turns with you (it pointed at 0° forever without it).
             views.navigationSheet.updateNavigationSensorValues(
-                sensors.gps.location,
+                viewModel.currentLocation,
                 sensors.altimeter.altitude,
                 sensors.speedometer.speed.value,
                 viewModel.declination,
@@ -215,7 +212,7 @@ internal class NavigatorDisplay(
         val style = viewModel.compassStyle()
         views.linearCompass.isInvisible = style != CompassStyle.Linear
         views.radarCompass.isInvisible = style != CompassStyle.Radar
-        views.radarCompassMap.isInvisible = style != CompassStyle.Radar
+        views.radarCompassMap.isInvisible = style != CompassStyle.Radar || viewModel.currentLocation == null
     }
 
     private fun updateQuickActionAvailability() {
@@ -271,13 +268,13 @@ internal class NavigatorDisplay(
 
     private fun updateLocation() {
         val gps = viewModel.sensors.gps
-        val location = gps.location
+        val location = viewModel.currentLocation
 
         viewModel.updateLocation()
 
         // Readable at a glance: hemispheres instead of minus signs, 4 decimals (about 10 m) for decimal degrees; other
         // formats (UTM, MGRS, DMS…) as the person chose them.
-        views.navigationTitle.subtitle = if (viewModel.currentLocation == null) {
+        views.navigationTitle.subtitle = if (location == null) {
             context.getString(R.string.gps_unavailable)
         } else if (userPrefs.coordinateFormat == BuiltInCoordinateFormat.DecimalDegrees) {
             val lat = "%.4f° %s".format(kotlin.math.abs(location.latitude), if (location.latitude >= 0) "N" else "S")
@@ -287,6 +284,7 @@ internal class NavigatorDisplay(
             formatService.formatLocation(location)
         }
 
+        if (location == null) return
         views.radarCompassMap.userLocationAccuracy = gps.horizontalAccuracy?.let { Distance.meters(it) }
 
         // Compass center point
@@ -304,7 +302,8 @@ internal class NavigatorDisplay(
 
     fun updateCompassLayers(scope: CoroutineScope) {
         scope.launch(Dispatchers.Default) {
-            val destBearing = viewModel.getDestinationBearing()
+            val location = viewModel.currentLocation
+            val destBearing = viewModel.getDestinationBearing(location)
             val destinationBeacon = (viewModel.currentDestination as? Destination.Beacon)?.beacon
             val destColor = destinationBeacon?.color ?: AppColor.Blue.color
 
@@ -313,11 +312,11 @@ internal class NavigatorDisplay(
             }
 
             // Update beacon layers
-            beaconCompassLayer.setBeacons(viewModel.nearbyBeacons)
+            beaconCompassLayer.setBeacons(if (location == null) emptyList() else viewModel.nearbyBeacons)
             beaconCompassLayer.highlight(destinationBeacon)
 
             // Destination
-            if (destinationBeacon != null) {
+            if (destinationBeacon != null && location != null) {
                 navigationCompassLayer.setDestination(destinationBeacon)
             } else if (direction != null) {
                 navigationCompassLayer.setDestination(direction)

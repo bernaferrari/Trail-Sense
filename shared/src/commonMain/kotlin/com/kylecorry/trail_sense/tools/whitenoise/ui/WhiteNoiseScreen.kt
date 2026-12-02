@@ -15,14 +15,6 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.ui.graphics.graphicsLayer
 import com.kylecorry.trail_sense.shared.icons.trail.BaselineStop24
 import com.kylecorry.trail_sense.shared.icons.trail.BaselinePlayArrow24
 import com.kylecorry.trail_sense.shared.icons.trail.Check
@@ -31,11 +23,11 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseInputField
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.kylecorry.trail_sense.shared.icons.trail.TrailIcons
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +39,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
@@ -63,9 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.kylecorry.trail_sense.shared.views.compose.toComposePath
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseGroupShape
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
@@ -165,7 +154,6 @@ fun WhiteNoiseScreen(
         }
     }
 
-    val soundName = soundTypes.first { it.first == selectedSound }.second
 
     // One question: is the sound playing, and which one?
     TrailSensePage(
@@ -182,8 +170,6 @@ fun WhiteNoiseScreen(
             ) {
                 PlayControl(
                     isRunning = isRunning,
-                    sound = selectedSound,
-                    soundName = soundName,
                     contentDescription = appString(Res.string.tool_white_noise_title),
                     stateDescription = appString(if (isRunning) Res.string.on else Res.string.off),
                     onClick = {
@@ -324,94 +310,37 @@ fun WhiteNoiseScreen(
     }
 }
 
-/**
- * The main action: a primary cookie that plays and stops the sound. While it plays it rounds a little and breathes
- * at the sound's own pace (white noise quick and shallow, pink calmer, brown slow deep swells) as it turns slowly,
- * so the motion is the sound; idle, it lies still.
- */
-@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun PlayControl(
     isRunning: Boolean,
-    sound: SleepSound,
-    @Suppress("UNUSED_PARAMETER") soundName: String,
     contentDescription: String,
     stateDescription: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    onClick: () -> Unit
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val scheme = MaterialTheme.colorScheme
-    val round by animateFloatAsState(
-        if (isRunning) 1f else 0f,
-        MaterialTheme.motionScheme.defaultSpatialSpec(),
-        label = "round"
-    )
-    val morph = remember { androidx.graphics.shapes.Morph(MaterialShapes.Cookie12Sided, MaterialShapes.Cookie9Sided) }
-    val blobShape = remember(round) { NoiseMorphShape(morph, round) }
-    val (pace, depth) = when (sound) {
-        SleepSound.WhiteNoise -> 520 to 0.025f
-        SleepSound.PinkNoise -> 1300 to 0.045f
-        SleepSound.BrownNoise -> 2600 to 0.07f
-        else -> 1800 to 0.05f
-    }
-    var breath = 0f
-    var turn = 0f
-    if (isRunning) {
-        val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "breathe")
-        val b by transition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-                androidx.compose.animation.core.tween(pace, easing = androidx.compose.animation.core.FastOutSlowInEasing),
-                androidx.compose.animation.core.RepeatMode.Reverse
-            ),
-            label = "breath"
-        )
-        val t by transition.animateFloat(
-            initialValue = 0f,
-            targetValue = 360f,
-            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-                androidx.compose.animation.core.tween(pace * 24, easing = androidx.compose.animation.core.LinearEasing)
-            ),
-            label = "turn"
-        )
-        breath = b
-        turn = t
-    }
-
-    Box(
-        modifier = modifier.size(184.dp),
-        contentAlignment = Alignment.Center
+    val interactions = remember { MutableInteractionSource() }
+    Surface(
+        onClick = onClick,
+        interactionSource = interactions,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
+        modifier = Modifier
+            .size(144.dp)
+            .trailSensePressScale(interactions)
+            .semantics {
+                this.contentDescription = contentDescription
+                this.stateDescription = stateDescription
+            }
     ) {
-        Surface(
-            onClick = onClick,
-            interactionSource = interactionSource,
-            shape = blobShape,
-            color = scheme.primary,
-            contentColor = scheme.onPrimary,
-            modifier = Modifier
-                .size(160.dp)
-                .graphicsLayer {
-                    val scale = 1f + depth * breath
-                    scaleX = scale
-                    scaleY = scale
-                    rotationZ = turn
-                }
-                .trailSensePressScale(interactionSource)
-                .semantics {
-                    this.contentDescription = contentDescription
-                    this.stateDescription = stateDescription
-                }
-        ) {}
-        Icon(
-            painter = rememberVectorPainter(
-                if (isRunning) TrailIcons.BaselineStop24 else TrailIcons.BaselinePlayArrow24
-            ),
-            contentDescription = null,
-            tint = scheme.onPrimary,
-            modifier = Modifier.size(56.dp)
-        )
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                painter = rememberVectorPainter(
+                    if (isRunning) TrailIcons.BaselineStop24 else TrailIcons.BaselinePlayArrow24
+                ),
+                contentDescription = null,
+                modifier = Modifier.size(56.dp)
+            )
+        }
     }
 }
 
@@ -454,19 +383,6 @@ private fun SoundTile(
                 )
             }
         }
-    }
-}
-
-private class NoiseMorphShape(
-    private val morph: androidx.graphics.shapes.Morph,
-    private val progress: Float
-) : androidx.compose.ui.graphics.Shape {
-    override fun createOutline(
-        size: androidx.compose.ui.geometry.Size,
-        layoutDirection: androidx.compose.ui.unit.LayoutDirection,
-        density: androidx.compose.ui.unit.Density
-    ): androidx.compose.ui.graphics.Outline {
-        return androidx.compose.ui.graphics.Outline.Generic(morph.toComposePath(progress, size.width, size.height))
     }
 }
 

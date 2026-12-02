@@ -83,6 +83,7 @@ export default {
     await d.settle(6000);
     await dismiss(d);
     await open(d, TOOLS.settings);
+    await d.tap('Appearance');
     await d.tap(d.theme === 'dark' ? 'Dark' : 'Light');
     // The choice is saved at once; a cold start shows it everywhere, with no back stack left from Settings.
     await d.launch();

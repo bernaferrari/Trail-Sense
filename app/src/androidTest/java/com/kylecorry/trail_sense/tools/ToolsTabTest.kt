@@ -10,6 +10,7 @@ import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.longClick
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollUntil
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollToEnd
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
 import com.kylecorry.trail_sense.test_utils.TestUtils.back
@@ -45,7 +46,10 @@ class ToolsTabTest : ToolTestBase(0L) {
 
     private fun canOpenSettings() {
         click(desc(string(R.string.settings)))
-        hasText(string(R.string.appearance), exact = true)
+        hasText(string(R.string.units), exact = true)
+        scrollUntil { click(string(R.string.appearance), exact = true) }
+        hasText(string(R.string.theme_light), exact = true)
+        back()
         back()
     }
 

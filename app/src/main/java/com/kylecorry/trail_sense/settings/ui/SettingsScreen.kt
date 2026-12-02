@@ -4,7 +4,12 @@
 package com.kylecorry.trail_sense.settings.ui
 
 import com.kylecorry.trail_sense.main.MainActivity
+import com.kylecorry.trail_sense.shared.device.DeviceProfile
+import com.kylecorry.trail_sense.main.theme.ThemeChoices
+import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
+import com.kylecorry.trail_sense.shared.UserPreferences
 
+import android.content.Context
 import androidx.activity.compose.LocalActivity
 
 import com.kylecorry.trail_sense.settings.PreferenceKeys
@@ -15,7 +20,6 @@ import com.kylecorry.trail_sense.shared.navigation.Route
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupHeader
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -27,7 +31,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
@@ -48,7 +51,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -80,57 +82,50 @@ import com.kylecorry.trail_sense.main.theme.isDynamicColorAvailable
 fun SettingsToolScreen() {
     val context = LocalContext.current
     val navigator = LocalNavigator.current
-    // The theme and the bottom navigation belong to the activity, so these switches reach it directly.
-    val mainActivity = LocalActivity.current as MainActivity
     val plugins = remember { getAppService<PluginSubsystem>() }
 
     SettingsScreen(
         version = Package.getVersionName(context),
         pluginsEnabled = plugins.arePluginsEnabled(),
         onBack = rememberGoBack(),
-        onNavigate = { navigator.navigate(it) },
-        appearance = {
-            val prefs = remember { com.kylecorry.trail_sense.shared.UserPreferences(context) }
-            val cache = remember {
-                com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem.getInstance(context).preferences
-            }
-            val fullscreenKey = PreferenceKeys.nightModeFullscreen
-            val compassColorsKey = PreferenceKeys.useDynamicColorsOnCompass
-            ThemeAppearanceControls(
-                prefs = prefs,
-                wallpaperAvailable = remember { isDynamicColorAvailable() },
-                nightFullscreen = remember { cache.getBoolean(fullscreenKey) ?: false },
-                compassWallpaperColors = remember { cache.getBoolean(compassColorsKey) ?: false },
-                onThemeChanged = {
-                    prefs.theme = it
-                    mainActivity.reloadTheme()
-                },
-                onPaletteChanged = { com.kylecorry.trail_sense.main.theme.ThemeChoices.changed() },
-                onNightFullscreenChanged = {
-                    cache.putBoolean(fullscreenKey, it)
-                    mainActivity.reloadTheme()
-                },
-                onCompassWallpaperColorsChanged = { cache.putBoolean(compassColorsKey, it) }
-            )
-        },
-        onCompactModeChanged = { mainActivity.changeBottomNavLabelsVisibility(it) },
-        onShowAllLabelsChanged = { mainActivity.showAllBottomNavLabels(it) }
+        onNavigate = { navigator.navigate(it) }
     )
 }
 
-/**
- * Settings, a calm list: appearance in place, the navigation bar's switches, the app's own pages (units first, with
- * its value), every tool that has settings, then the advanced pages and about. One quiet icon well leads every row so the groups line up.
- */
+@Composable
+fun AppearanceSettingsToolScreen() {
+    val context = LocalContext.current
+    val activity = LocalActivity.current as MainActivity
+    val prefs = remember { UserPreferences(context) }
+    val cache = remember { PreferencesSubsystem.getInstance(context).preferences }
+    SettingsList(title = stringResource(R.string.appearance)) {
+        item("appearance_controls") {
+            ThemeAppearanceControls(
+                prefs = prefs,
+                wallpaperAvailable = remember { isDynamicColorAvailable() },
+                nightFullscreen = remember { cache.getBoolean(PreferenceKeys.nightModeFullscreen) ?: false },
+                compassWallpaperColors = remember { cache.getBoolean(PreferenceKeys.useDynamicColorsOnCompass) ?: false },
+                onThemeChanged = {
+                    prefs.theme = it
+                    activity.reloadTheme()
+                },
+                onPaletteChanged = { ThemeChoices.changed() },
+                onNightFullscreenChanged = {
+                    cache.putBoolean(PreferenceKeys.nightModeFullscreen, it)
+                    activity.reloadTheme()
+                },
+                onCompassWallpaperColorsChanged = { cache.putBoolean(PreferenceKeys.useDynamicColorsOnCompass, it) }
+            )
+        }
+    }
+}
+
 @Composable
 private fun SettingsScreen(
     version: String,
     pluginsEnabled: Boolean,
     onBack: () -> Unit,
-    onNavigate: (Route) -> Unit,
-    appearance: @Composable () -> Unit = {},
-    onCompactModeChanged: (Boolean) -> Unit = {},
-    onShowAllLabelsChanged: (Boolean) -> Unit = {}
+    onNavigate: (Route) -> Unit
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -140,15 +135,13 @@ private fun SettingsScreen(
             .filter { it.tools.isNotEmpty() }
         groupSettingsTools(categories.map { SettingsToolGroup(it.categoryName, it.tools) }, resources.getString(R.string.other))
     }
-    // Live values for the quick controls, read again whenever the screen comes back from a sub-page.
-    var quick by remember { mutableStateOf(readQuickSettings(context)) }
+    var unitSummary by remember { mutableStateOf(readUnitSummary(context)) }
     androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
-        quick = readQuickSettings(context)
+        unitSummary = readUnitSummary(context)
         onPauseOrDispose { }
     }
 
     val generalTitle = stringResource(R.string.general)
-    val navigationBarTitle = stringResource(R.string.navigation_bar)
     val advancedTitle = stringResource(R.string.advanced)
     val aboutTitle = stringResource(R.string.pref_category_about)
 
@@ -159,47 +152,29 @@ private fun SettingsScreen(
         onBack = onBack,
         backLabel = stringResource(R.string.back)
     ) {
-        // One question: where do I change this? The list answers it; the two settings people change most lead it,
-        // with their live values.
-        // Appearance applies in place, like ChangeDetection: no sub-page for the choices people make most.
-        // Every appearance choice, including the rarer switches, lives here: there is no separate Theme page.
-        item("appearance") {
-            Column {
-                TrailSenseGroupHeader(stringResource(R.string.appearance))
-                appearance()
-            }
-        }
-        // (No navigation bar section: the bar is the family's fixed four tabs, nothing to tune.)
         trailSenseSection("general", title = generalTitle) {
             row { position ->
                 SettingsNavRow(
                     title = stringResource(R.string.units),
                     icon = rememberVectorPainter(TrailIcons.Ruler),
-                    value = quick.units,
+                    value = unitSummary,
                     position = position,
                     onClick = { go(Route.UnitSettings) }
                 )
             }
-            // Quick actions and widgets apply across tools; a one-row "Tools" group above the tools would repeat
-            // its own title.
-            row { position ->
-                SettingsNavRow(
-                    title = stringResource(R.string.sky_settings_tools_summary),
-                    icon = rememberVectorPainter(Icons.Rounded.Widgets),
-                    position = position,
-                    onClick = { go(Route.ToolsSettings) }
-                )
-            }
             listOf(
                 Triple(Route.SensorSettings, R.string.sensors, R.string.sky_settings_sensors_summary) to TrailIcons.Sensors,
+                Triple(Route.Diagnostics, R.string.diagnostics, null) to Icons.Rounded.MonitorHeart,
+                Triple(Route.BackupSettings, R.string.backup_restore, R.string.sky_settings_backup_summary) to TrailIcons.BackupRestore,
+                Triple(Route.AppearanceSettings, R.string.appearance, null) to TrailIcons.Theme,
+                Triple(Route.ToolsSettings, R.string.sky_settings_tools_summary, null) to Icons.Rounded.Widgets,
                 Triple(Route.PrivacySettings, R.string.privacy, R.string.sky_settings_privacy_summary) to TrailIcons.Visible,
-                Triple(Route.ErrorSettings, R.string.errors, R.string.sky_settings_errors_summary) to TrailIcons.Alert,
-                Triple(Route.BackupSettings, R.string.backup_restore, R.string.sky_settings_backup_summary) to TrailIcons.BackupRestore
+                Triple(Route.ErrorSettings, R.string.errors, R.string.sky_settings_errors_summary) to TrailIcons.Alert
             ).forEach { (entry, icon) ->
                 row { position ->
                     SettingsNavRow(
                         title = stringResource(entry.second),
-                        subtitle = stringResource(entry.third),
+                        subtitle = entry.third?.let { stringResource(it) },
                         icon = rememberVectorPainter(icon),
                         position = position,
                         onClick = { go(entry.first) }
@@ -226,14 +201,6 @@ private fun SettingsScreen(
         }
 
         trailSenseSection("advanced", title = advancedTitle) {
-            row { position ->
-                SettingsNavRow(
-                    title = stringResource(R.string.diagnostics),
-                    icon = rememberVectorPainter(Icons.Rounded.MonitorHeart),
-                    position = position,
-                    onClick = { go(Route.Diagnostics) }
-                )
-            }
             row { position ->
                 SettingsNavRow(
                     title = stringResource(R.string.experimental),
@@ -364,18 +331,14 @@ private fun SettingsNavRow(
     }
 }
 
-private data class QuickSettings(val units: String, val compact: Boolean, val allLabels: Boolean)
-
-private fun readQuickSettings(context: android.content.Context): QuickSettings {
-    val prefs = com.kylecorry.trail_sense.shared.UserPreferences(context)
-    val units = context.getString(
-        if (prefs.distanceUnits == com.kylecorry.trail_sense.shared.UserPreferences.DistanceUnits.Meters) {
-            R.string.metric
-        } else {
-            R.string.sky_units_imperial
-        }
-    )
-    return QuickSettings(units, prefs.useCompactMode, prefs.useShowAllBottomNavigationLabels)
+private fun readUnitSummary(context: Context): String {
+    val prefs = UserPreferences(context)
+    val device = getAppService<DeviceProfile>()
+    return context.getString(when (UnitPreset.from(prefs, device.hasBarometer)) {
+        UnitPreset.Metric -> R.string.units_metric
+        UnitPreset.Imperial -> R.string.units_imperial
+        null -> R.string.units_mixed
+    })
 }
 
 private data class SettingsToolGroup(

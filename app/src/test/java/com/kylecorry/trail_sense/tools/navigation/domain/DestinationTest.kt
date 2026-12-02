@@ -51,6 +51,15 @@ internal class DestinationTest {
         assertFalse(guidance.arrived)
     }
 
+    @Test
+    fun `without a location only a free compass bearing provides guidance`() {
+        val free = Destination.Bearing(Bearing.from(45f), isTrueNorth = true, declination = 0f)
+        assertEquals(free.getGuidance(input()), free.guidanceWithoutLocation())
+        assertNull(free.copy(startingLocation = origin).guidanceWithoutLocation())
+        assertNull(pathDestination().guidanceWithoutLocation())
+        assertNull(Destination.Beacon(Beacon(1, "Camp", origin, color = Color.BLACK)).guidanceWithoutLocation())
+    }
+
     @ParameterizedTest
     @MethodSource("provideNorthReferences")
     fun `beacon guidance bearing uses the north reference`(useTrueNorth: Boolean, expectedBearing: Float) {
