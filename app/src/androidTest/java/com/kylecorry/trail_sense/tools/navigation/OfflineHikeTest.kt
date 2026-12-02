@@ -26,8 +26,10 @@ import com.kylecorry.trail_sense.tools.paths.domain.PathPoint
 import com.kylecorry.trail_sense.tools.paths.infrastructure.services.BacktrackService
 import com.kylecorry.trail_sense.tools.paths.services.BacktrackToolService
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolIds
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,7 +40,7 @@ import java.util.concurrent.atomic.AtomicReference
 import java.util.regex.Pattern
 import kotlin.time.Duration.Companion.seconds
 
-class OfflineHikeTest : ToolTestBase(ToolIds.NAVIGATION) {
+class OfflineHikeTest : ToolTestBase(ToolIds.SETTINGS) {
     private val trailhead = Coordinate(42.03, -71.97)
     private val overlook = Coordinate(42.04, -71.97)
     private val junction = Coordinate(42.035, -71.97)
@@ -60,9 +62,8 @@ class OfflineHikeTest : ToolTestBase(ToolIds.NAVIGATION) {
                     prefs.backtrackRecordFrequency = 3.seconds
                     prefs.backtrackMinimumDistance = Distance.meters(10f)
                     prefs.backtrackSaveCellHistory = false
-                    // Reopen after enabling Android's GPS provider so startup selects the device source.
-                    scenario.onActivity { appNavigator.navigate(Route.Paths) }
-                    scenario.onActivity { appNavigator.navigate(Route.Navigation()) }
+                    // Open the compass once, after its device GPS provider is ready.
+                    withContext(Dispatchers.Main) { appNavigator.navigate(Route.Navigation()) }
                     saveTrailhead()
                     click(string(R.string.navigation_record_walk), exact = true)
                     hasText(string(R.string.navigation_stop_recording), exact = true)

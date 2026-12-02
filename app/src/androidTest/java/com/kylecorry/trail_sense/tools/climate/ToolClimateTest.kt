@@ -77,6 +77,10 @@ class ToolClimateTest : ToolTestBase(ToolIds.CLIMATE, Coordinate(42.0, -72.0)) {
 
     private fun assertPrecipitationLegend(format: Int) {
         val suffix = string(format, "").trim()
-        scrollUntil { hasText(string(R.string.climate_chart_precipitation, suffix), exact = true) }
+        // The next scrollable node can be the horizontally scrolling month chart.
+        // Swipe the whole page to reach the legend below it.
+        scrollUntil(viewLookup = id("climate_scroll"), amountPerScroll = 0.75f) {
+            hasText(string(R.string.climate_chart_precipitation, suffix), exact = true)
+        }
     }
 }

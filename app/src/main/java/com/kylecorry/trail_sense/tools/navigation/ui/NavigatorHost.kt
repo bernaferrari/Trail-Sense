@@ -49,6 +49,7 @@ import com.kylecorry.trail_sense.shared.views.TrailSenseTheme
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseButtonStyle
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
+import com.kylecorry.trail_sense.shared.views.compose.keepSnackbarAbove
 import com.kylecorry.trail_sense.tools.map.ui.MapView
 
 internal data class NavigatorViews(
@@ -266,6 +267,7 @@ internal fun NavigatorHost(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .keepSnackbarAbove()
                     .padding(top = TrailSenseSpacing.xs, bottom = TrailSenseSpacing.lg),
                 horizontalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)
             ) {

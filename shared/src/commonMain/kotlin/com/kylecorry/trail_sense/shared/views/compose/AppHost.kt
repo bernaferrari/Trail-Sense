@@ -3,15 +3,23 @@ package com.kylecorry.trail_sense.shared.views.compose
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.kylecorry.trail_sense.shared.dialogs.TrailSenseDialogHost
 import com.kylecorry.trail_sense.shared.dialogs.TrailSenseDialogHostState
 import com.kylecorry.trail_sense.shared.dialogs.onMain
@@ -29,6 +37,7 @@ import kotlinx.coroutines.launch
 class AppHost {
     val dialogs = TrailSenseDialogHostState()
     val snackbars = SnackbarHostState()
+    internal val snackbarBottomBars = mutableStateMapOf<Any, Dp>()
     internal val overlays = mutableStateListOf<AppOverlay>()
 
     /** Snackbars outlive the screen that asked for them, like the old View snackbars did. */
@@ -123,7 +132,20 @@ fun AppHostOverlays(host: AppHost, modifier: Modifier = Modifier) {
     }
 }
 
+/** Keeps the window's snackbar above the bottom action row while that row is on screen. */
+@Composable
+fun Modifier.keepSnackbarAbove(): Modifier {
+    val host = AppHost.current()
+    val density = LocalDensity.current
+    val owner = remember(host, density) { Any() }
+    DisposableEffect(host, owner) {
+        onDispose { host.snackbarBottomBars.remove(owner) }
+    }
+    return onSizeChanged { host.snackbarBottomBars[owner] = with(density) { it.height.toDp() } }
+}
+
 @Composable
 fun BoxScope.AppHostSnackbar(host: AppHost, modifier: Modifier = Modifier) {
-    SnackbarHost(host.snackbars, modifier.align(Alignment.BottomCenter))
+    val bottom = host.snackbarBottomBars.values.maxOrNull() ?: 0.dp
+    SnackbarHost(host.snackbars, modifier.align(Alignment.BottomCenter).padding(bottom = bottom))
 }
