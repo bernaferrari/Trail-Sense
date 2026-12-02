@@ -52,7 +52,7 @@ class ToolClimateTest : ToolTestBase(ToolIds.CLIMATE, Coordinate(42.0, -72.0)) {
         fun monthlyMm(samples: List<Int>) = samples[month.value - 1] * month.length(false) / 30.0
 
         val inches = string(R.string.precise_inches_format, String.format(Locale.getDefault(), "%.1f", monthlyMm(massachusetts) / 25.4))
-        hasText(inches)
+        assertPrecipitationAmount(inches)
         assertPrecipitationLegend(R.string.precise_inches_format)
 
         relaunchTool {
@@ -60,13 +60,19 @@ class ToolClimateTest : ToolTestBase(ToolIds.CLIMATE, Coordinate(42.0, -72.0)) {
         }
         fun millimeters(samples: List<Int>) =
             string(R.string.millimeters_format, String.format(Locale.getDefault(), "%.0f", monthlyMm(samples)))
-        hasText(millimeters(massachusetts))
+        assertPrecipitationAmount(millimeters(massachusetts))
 
         click(id("climate_location"))
         input(field(string(R.string.location)), "30, 31")
         click(string(R.string.done), exact = true)
-        hasText(millimeters(cairo))
+        assertPrecipitationAmount(millimeters(cairo))
         assertPrecipitationLegend(R.string.millimeters_format)
+    }
+
+    private fun assertPrecipitationAmount(amount: String) {
+        val expected = listOf(R.string.climate_rain_amount, R.string.climate_rain_snow_amount, R.string.climate_snow_amount)
+            .map { string(R.string.climate_amount_per_month, string(it, amount)) }
+        hasText(id("climate_monthly_precipitation"), message = "Expected monthly total of $amount") { it in expected }
     }
 
     private fun assertPrecipitationLegend(format: Int) {

@@ -400,22 +400,21 @@ private fun getPlaceText(
 
 private data class ClimateVerdict(val conditions: String, val precipitation: String? = null)
 
+private fun temperatureDescription(meanCelsius: Float): StringResource = when {
+    meanCelsius < 0f -> Res.string.climate_feel_freezing
+    meanCelsius < 8f -> Res.string.climate_feel_cold
+    meanCelsius < 14f -> Res.string.climate_feel_cool
+    meanCelsius < 20f -> Res.string.climate_feel_mild
+    meanCelsius < 26f -> Res.string.climate_feel_warm
+    else -> Res.string.climate_feel_hot
+}
+
 private fun getVerdict(
     strings: AppStrings,
     month: ClimateMonth,
     formatPrecipitation: (Distance) -> String
 ): ClimateVerdict {
-    val mean = (month.lowCelsius + month.highCelsius) / 2f
-    val feel = strings.get(
-        when {
-            mean < 0f -> Res.string.climate_feel_freezing
-            mean < 8f -> Res.string.climate_feel_cold
-            mean < 14f -> Res.string.climate_feel_cool
-            mean < 20f -> Res.string.climate_feel_mild
-            mean < 26f -> Res.string.climate_feel_warm
-            else -> Res.string.climate_feel_hot
-        }
-    )
+    val feel = strings.get(temperatureDescription((month.lowCelsius + month.highCelsius) / 2f))
     val precipitation = month.precipitation ?: return ClimateVerdict(feel)
     val millimeters = precipitation.convertTo(DistanceUnits.Millimeters).value
     val wetness = when {
@@ -651,26 +650,7 @@ private fun ClimateHero(monthName: String, high: String?, low: String?, verdict:
                 style = MaterialTheme.typography.titleMedium,
                 color = quiet
             )
-            Text(
-                text = buildAnnotatedString {
-                    append(values.first ?: "--")
-                    withStyle(SpanStyle(color = quiet)) {
-                        append(" / ")
-                        append(values.second ?: "--")
-                    }
-                },
-                // Big and friendly; long pairs ("-12° / -25°") step down so they never clip.
-                style = (
-                    if ((values.first.orEmpty() + values.second.orEmpty()).length > 7) {
-                        MaterialTheme.typography.displayMedium
-                    } else {
-                        MaterialTheme.typography.displayLarge
-                    }
-                    ).copy(fontFeatureSettings = "tnum"),
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1
-            )
+            ClimateTemperaturePair(values.first, values.second)
             line?.precipitation?.let { amount ->
                 Text(
                     text = amount,
@@ -687,6 +667,31 @@ private fun ClimateHero(monthName: String, high: String?, low: String?, verdict:
             )
         }
     }
+}
+
+@Composable
+private fun ClimateTemperaturePair(high: String?, low: String?) {
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    Text(
+        text = buildAnnotatedString {
+            append(high ?: "--")
+            withStyle(SpanStyle(color = quiet)) {
+                append(" / ")
+                append(low ?: "--")
+            }
+        },
+        // Big and friendly; long pairs ("-12° / -25°") step down so they never clip.
+        style = (
+            if ((high.orEmpty() + low.orEmpty()).length > 7) {
+                MaterialTheme.typography.displayMedium
+            } else {
+                MaterialTheme.typography.displayLarge
+            }
+            ).copy(fontFeatureSettings = "tnum"),
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1
+    )
 }
 
 /**
