@@ -1,5 +1,6 @@
 package com.kylecorry.trail_sense.tools.climate
 
+import com.kylecorry.sol.units.Coordinate
 import com.kylecorry.trail_sense.test_utils.views.field
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.click
@@ -12,7 +13,7 @@ import com.kylecorry.trail_sense.test_utils.views.id
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolIds
 import org.junit.Test
 
-class ToolClimateTest : ToolTestBase(ToolIds.CLIMATE) {
+class ToolClimateTest : ToolTestBase(ToolIds.CLIMATE, Coordinate(42.1, -72.0)) {
 
     @Test
     fun verifyBasicFunctionality() {
@@ -31,6 +32,10 @@ class ToolClimateTest : ToolTestBase(ToolIds.CLIMATE) {
 
         // The climate zone names the page
         hasText(string(R.string.climate_zone_subtitle, string(R.string.climate_continental)))
+    }
+
+    @Test
+    fun labelsMonthlyPrecipitationInTheSelectedUnit() {
         val inches = string(R.string.precise_inches_format, "").trim()
         scrollUntil { hasText(string(R.string.climate_chart_precipitation, inches), exact = true) }
     }
