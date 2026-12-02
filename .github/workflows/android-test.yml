@@ -63,8 +63,10 @@ jobs:
           ram-size: 4096M
           heap-size: 2048M
           force-avd-creation: true
-          emulator-options: -no-window -no-boot-anim -camera-back emulated -camera-front emulated -gpu swiftshader_indirect -no-snapshot-load -no-snapshot-save
-          script: ./scripts/run-emulator-android-test.sh
+          emulator-options: -no-window -no-boot-anim -camera-back emulated -camera-front emulated -gpu swiftshader -feature -Vulkan -no-snapshot-load -no-snapshot-save
+          script: |
+            adb shell setprop debug.hwui.renderer skiagl
+            ./scripts/run-emulator-android-test.sh
 
       - name: Upload Test Results
         if: always()
