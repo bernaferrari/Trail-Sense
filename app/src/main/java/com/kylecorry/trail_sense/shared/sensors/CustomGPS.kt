@@ -10,6 +10,7 @@ import com.kylecorry.andromeda.core.sensors.Quality
 import com.kylecorry.andromeda.core.time.SystemTimeProvider
 import com.kylecorry.andromeda.sense.location.GNSSSatelliteStatusSensor
 import com.kylecorry.andromeda.sense.location.GPS
+import com.kylecorry.andromeda.sense.location.GpsSensor
 import com.kylecorry.andromeda.sense.location.GPSPowerUsage
 import com.kylecorry.andromeda.sense.location.LocationRequestConfig
 import com.kylecorry.andromeda.sense.location.Satellite
@@ -117,6 +118,10 @@ class CustomGPS(
         SharedGPSPipeline.getInstance(),
         this::notifyListenersOnMain
     )
+
+    // Read position and timestamp from the same published pipeline snapshot.
+    internal val latestFix: GpsSensor
+        get() = data
 
     private val data: ModularGPSData
         get() = consumer.reading

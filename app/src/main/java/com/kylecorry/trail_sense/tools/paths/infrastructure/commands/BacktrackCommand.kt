@@ -25,6 +25,7 @@ import com.kylecorry.trail_sense.tools.paths.domain.BacktrackRecorder
 import com.kylecorry.trail_sense.tools.paths.infrastructure.alerts.BacktrackAlerter
 import kotlin.time.Clock
 import kotlin.time.Instant
+import kotlin.time.Duration
 
 class BacktrackCommand(private val context: Context) : CoroutineCommand {
 
@@ -70,10 +71,9 @@ class BacktrackCommand(private val context: Context) : CoroutineCommand {
 
         if (!gps.hasValidReading || (gps as? CustomGPS)?.isTimedOut == true) {
             val reason = if (gps.hasValidReading) "timed out" else "no valid reading"
-            val outcome = if (gps.hasValidReading) "recording" else "skipping"
             getAppService<Logger>().warn(
                 TAG,
-                "GPS did not receive a fix ($reason), $outcome backtrack point from a reading " +
+                "GPS did not receive a fix ($reason), last reading " +
                     "${gps.age(SystemTimeProvider()).inWholeSeconds}s old with ${gps.horizontalAccuracy?.safeRoundPlaces(1)}m accuracy"
             )
         }
@@ -104,10 +104,13 @@ class BacktrackCommand(private val context: Context) : CoroutineCommand {
 internal fun backtrackWaypoint(
     gps: GpsSensor,
     altimeter: Altimeter,
-    time: Instant,
+    now: Instant,
     cellSignal: CellNetworkQuality?
 ): PathPoint? {
-    val location = gps.currentLocationOrNull(allowManual = false) ?: return null
+    val fix = (gps as? CustomGPS)?.latestFix ?: gps
+    val location = fix.currentLocationOrNull(allowManual = false) ?: return null
+    val time = fix.timestamp
+    if (now - time !in Duration.ZERO..SensorService.GPS_READ_TIMEOUT) return null
     return PathPoint(
         id = 0,
         pathId = 0,

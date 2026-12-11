@@ -6,10 +6,21 @@ import com.kylecorry.sol.units.Distance
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import kotlin.time.Instant
 
 class ShouldRecordBacktrackPointTest {
 
     private val origin = Coordinate(0.0, 0.0)
+
+    @Test
+    fun rejectsRepeatedAndOutOfOrderFixesEvenWithoutADistanceFilter() {
+        val policy = ShouldRecordBacktrackPoint(null)
+        val previous = point(origin).copy(time = Instant.fromEpochMilliseconds(1000))
+        fun accepts(millis: Long) = policy.isSatisfiedBy(previous, point(origin).copy(time = Instant.fromEpochMilliseconds(millis)))
+        assertFalse(accepts(999))
+        assertFalse(accepts(1000))
+        assertTrue(accepts(1001))
+    }
 
     @Test
     fun recordsWhenThereIsNoPreviousPoint() {

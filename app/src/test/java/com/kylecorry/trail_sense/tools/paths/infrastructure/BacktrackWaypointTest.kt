@@ -13,11 +13,25 @@ import org.mockito.kotlin.whenever
 
 class BacktrackWaypointTest {
     @Test
+    fun usesMeasurementTimeAndRejectsStaleOrFuturePositions() {
+        val gps = ModularGPSData(location = Coordinate(44.0, -71.0), hasValidReading = true)
+        val altimeter = mock<Altimeter>()
+        val now = Instant.fromEpochMilliseconds(100000)
+        gps.eventTime = Instant.fromEpochMilliseconds(95000)
+        assertEquals(gps.eventTime, backtrackWaypoint(gps, altimeter, now, null)?.time)
+        gps.eventTime = Instant.fromEpochMilliseconds(40000)
+        assertNull(backtrackWaypoint(gps, altimeter, now, null))
+        gps.eventTime = Instant.fromEpochMilliseconds(100001)
+        assertNull(backtrackWaypoint(gps, altimeter, now, null))
+    }
+
+    @Test
     fun invalidElevationDoesNotDiscardAValidLocationOrSaveAnOldAltitude() {
         val gps = ModularGPSData(location = Coordinate(44.0, -71.0), hasValidReading = true)
         val altimeter = mock<Altimeter>()
         whenever(altimeter.altitude).thenReturn(580f)
         val time = Instant.fromEpochMilliseconds(1000)
+        gps.eventTime = time
         val point = backtrackWaypoint(gps, altimeter, time, null)
         assertEquals(gps.location, point?.coordinate)
         assertNull(point?.elevation)
