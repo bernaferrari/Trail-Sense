@@ -5,7 +5,7 @@ import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.text.AppStrings
 
-import com.kylecorry.trail_sense.shared.time.toLocalTime
+import androidx.compose.foundation.layout.FlowRow
 
 import kotlin.time.Clock
 
@@ -304,37 +304,27 @@ class NavigationSheetView {
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
-                // Everything else (arrival, climb) is one quiet line, not a second set of big readings.
                 if (state.details.isNotEmpty()) {
-                    Row(
+                    FlowRow(
                         modifier = Modifier.padding(start = if (state.showDirection) 68.dp else 0.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        state.details.forEachIndexed { index, detail ->
-                            if (index > 0) {
+                        state.details.forEach { detail ->
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (detail.icon != null) {
+                                    Icon(
+                                        imageVector = detail.icon,
+                                        contentDescription = detail.iconDescription,
+                                        tint = scheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(end = 4.dp).size(12.dp)
+                                    )
+                                }
                                 Text(
-                                    text = "  ·  ",
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    text = detail.text,
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
                                     color = scheme.onSurfaceVariant
                                 )
                             }
-                            if (detail.icon != null) {
-                                Icon(
-                                    imageVector = detail.icon,
-                                    contentDescription = detail.iconDescription,
-                                    tint = scheme.onSurfaceVariant,
-                                    modifier = Modifier
-                                        .padding(end = 4.dp)
-                                        .size(12.dp)
-                                )
-                            }
-                            Text(
-                                text = detail.text,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
-                                color = scheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
                         }
                     }
                 }
@@ -555,11 +545,8 @@ class NavigationSheetView {
 
     private fun etaDetail(guidance: Guidance, values: NavigationSensorValues): SheetDetail? {
         val duration = navigationService.eta(guidance, values.speed) ?: return null
-        val arrival = formatter.formatTime(
-            Clock.System.now().plus(duration).toLocalTime(),
-            includeSeconds = false
-        )
-        // The arrival time only: the duration is the same fact said a second way.
+        val now = Clock.System.now()
+        val arrival = formatter.formatArrival(now, now + duration)
         return SheetDetail(getAppService<AppStrings>().get(Res.string.navigation_arrive_format, arrival))
     }
 

@@ -161,9 +161,20 @@ class FormatService(
         ) + " " + formatTime(local.time, includeSeconds, includeMinutes)
     }
 
-    fun formatRelativeDate(date: LocalDate, abbreviateMonth: Boolean = false): String {
-        val now = Clock.System.todayIn(TimeZone.currentSystemDefault())
+    fun formatArrival(now: Instant, arrival: Instant): String {
+        val zone = TimeZone.currentSystemDefault()
+        val today = now.toLocalDateTime(zone).date
+        val local = arrival.toLocalDateTime(zone)
+        val time = formatTime(local.time, includeSeconds = false)
+        if (local.date == today) return time
+        return "${formatRelativeDate(local.date, abbreviateMonth = true, now = today)} $time"
+    }
 
+    fun formatRelativeDate(
+        date: LocalDate,
+        abbreviateMonth: Boolean = false,
+        now: LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault())
+    ): String {
         return when (date) {
             now -> {
                 strings.get(Res.string.today)
