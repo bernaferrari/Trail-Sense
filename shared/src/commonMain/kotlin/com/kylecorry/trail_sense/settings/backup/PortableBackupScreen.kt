@@ -9,8 +9,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.generated.resources.*
-import com.kylecorry.trail_sense.shared.sharing.pickFile
-import com.kylecorry.trail_sense.shared.sharing.shareFile
+import io.github.vinceglb.filekit.FileKit
+import io.github.vinceglb.filekit.dialogs.FileKitType
+import io.github.vinceglb.filekit.dialogs.openFilePicker
 import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.shared.views.compose.*
@@ -54,13 +55,13 @@ fun PortableBackupScreen(backup: PortableBackup) {
                 TextButton(onClick = {
                     confirmRestore = false
                     perform(strings.get(Res.string.invalid_backup_file)) {
-                        val archive = pickFile(listOf("zip")) ?: return@perform
+                        val archive = FileKit.openFilePicker(type = FileKitType.File(setOf("zip"))) ?: return@perform
                         val service = getAppService<ToolCatalog>().getService(PathsToolServices.BACKTRACK)
                         if (service?.isEnabled() == true) {
                             effects.showMessage(strings.get(Res.string.portable_backup_stop_backtrack))
                             return@perform
                         }
-                        backup.restore(archive.bytes)
+                        backup.restore(archive)
                         getAppService<IPathService>().endBacktrackPath()
                         effects.showMessage(strings.get(Res.string.portable_backup_restored))
                     }
@@ -88,7 +89,7 @@ fun PortableBackupScreen(backup: PortableBackup) {
                     onClick = if (busy) null else {
                         {
                             perform(strings.get(Res.string.backup_failed)) {
-                                check(shareFile("Trail Sense Backup.zip", backup.export()))
+                                backup.export()
                             }
                         }
                     }

@@ -8,11 +8,19 @@ import com.kylecorry.andromeda.files.FileStorage
 import com.kylecorry.andromeda.files.zip
 import com.kylecorry.trail_sense.main.persistence.AppDatabase
 import com.kylecorry.trail_sense.shared.coroutines.ioDispatcher
+import com.kylecorry.trail_sense.shared.sharing.shareArchive
+import io.github.vinceglb.filekit.PlatformFile
+import io.github.vinceglb.filekit.source
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import no.synth.kmpzip.okio.ZipFile
+import kotlinx.io.buffered
+import no.synth.kmpzip.okio.ZipFile as openZip
+import no.synth.kmpzip.zip.ZipEntry
+import no.synth.kmpzip.zip.ZipFile
 import okio.buffer
 import okio.use
 import kotlin.uuid.Uuid
@@ -21,22 +29,36 @@ import kotlin.uuid.Uuid
 class FilePortableBackup(private val database: AppDatabase, private val files: FileStorage) : PortableBackup {
     private val operation = Mutex()
 
-    override suspend fun export(): ByteArray = withWorkspace { workspace ->
+    override suspend fun export() = exportTo { shareArchive(it) }
+
+    internal suspend fun exportTo(consume: suspend (PlatformFile) -> Unit) = withWorkspace { workspace ->
         val snapshot = "$workspace/$DATABASE"
         val archive = "$workspace/backup.zip"
         exportDatabase(files.root.resolve(snapshot).toString())
         files.writeText("$workspace/$MANIFEST", VERSION)
         val sources = listOf(snapshot, "$workspace/$MANIFEST") + mediaFolders.filter(files::exists)
         files.zip(archive, sources)
-        require((files.metadata(archive)?.size ?: 0L) in 1L..MAX_BACKUP_BYTES)
-        files.read(archive)
+        validateArchive(archive)
+        consume(PlatformFile(files.root.resolve(archive).toString()))
     }
 
-    override suspend fun restore(bytes: ByteArray): Unit = withWorkspace { workspace ->
-        require(bytes.size.toLong() in 1L..MAX_BACKUP_BYTES)
-        val archive = "$workspace/incoming.zip"
-        files.write(archive, bytes)
-        val entries = extract(archive, workspace)
+    override suspend fun restore(archive: PlatformFile): Unit = withWorkspace { workspace ->
+        val incoming = "$workspace/incoming.zip"
+        archive.source().buffered().use { input ->
+            files.sink(incoming).buffer().use { output ->
+                val buffer = ByteArray(32_768)
+                var total = 0L
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val count = input.readAtMostTo(buffer)
+                    if (count == -1) break
+                    total += count
+                    require(total <= MAX_BACKUP_BYTES)
+                    output.write(buffer, 0, count)
+                }
+            }
+        }
+        val entries = validateArchive(incoming, extractTo = workspace)
         require(files.readText("$workspace/$MANIFEST") == VERSION)
         val media = entries.filter { it.substringBefore('/') in mediaFolders }
         val installed = mutableListOf<String>()
@@ -61,11 +83,13 @@ class FilePortableBackup(private val database: AppDatabase, private val files: F
         }
     }
 
-    private fun extract(archive: String, workspace: String): Set<String> {
+    // Apply exactly the same ZIP limits before sharing a backup and before installing it.
+    private fun validateArchive(archive: String, extractTo: String? = null): Set<String> {
+        require((files.metadata(archive)?.size ?: 0L) in 1L..MAX_BACKUP_BYTES)
         val paths = mutableSetOf<String>()
         files.fileSystem.openReadOnly(files.root.resolve(archive)).use { handle ->
-            ZipFile(handle).use { zip ->
-                require(zip.entries.size <= MAX_ENTRIES)
+            openZip(handle).use { zip ->
+                require(zip.entries.size <= MAX_ENTRIES) { "Too many entries in portable backup" }
                 var total = 0L
                 val buffer = ByteArray(32_768)
                 for (entry in zip.entries) {
@@ -73,26 +97,32 @@ class FilePortableBackup(private val database: AppDatabase, private val files: F
                     if (entry.isDirectory) continue
                     require(name == MANIFEST || name == DATABASE || isMediaEntry(name))
                     require(paths.add(name))
+                    // Only the manifest is read as a whole string after extraction.
+                    if (name == MANIFEST) require(entry.size == VERSION.encodeToByteArray().size.toLong())
                     require(entry.size in 0..(MAX_BACKUP_BYTES - total))
-                    zip.getInputStream(entry).use { input ->
-                        files.sink("$workspace/$name").buffer().use { output ->
-                            var remaining = entry.size
-                            while (true) {
-                                val count = input.read(buffer, 0, buffer.size)
-                                if (count == -1) break
-                                require(count > 0 && count <= remaining)
-                                remaining -= count
-                                output.write(buffer, 0, count)
-                            }
-                            require(remaining == 0L)
-                        }
-                    }
                     total += entry.size
+                    if (extractTo != null) extractEntry(zip, entry, extractTo, buffer)
                 }
             }
         }
         require(MANIFEST in paths && DATABASE in paths)
         return paths
+    }
+
+    private fun extractEntry(zip: ZipFile, entry: ZipEntry, workspace: String, buffer: ByteArray) {
+        zip.getInputStream(entry).use { input ->
+            files.sink("$workspace/${entry.name}").buffer().use { output ->
+                var remaining = entry.size
+                while (true) {
+                    val count = input.read(buffer, 0, buffer.size)
+                    if (count == -1) break
+                    require(count > 0 && count <= remaining)
+                    remaining -= count
+                    output.write(buffer, 0, count)
+                }
+                require(remaining == 0L)
+            }
+        }
     }
 
     private suspend fun exportDatabase(snapshot: String) = withSnapshot(snapshot) { connection ->

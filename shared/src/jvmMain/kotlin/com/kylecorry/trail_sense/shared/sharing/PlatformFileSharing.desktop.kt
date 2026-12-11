@@ -1,6 +1,11 @@
 package com.kylecorry.trail_sense.shared.sharing
 
 import io.github.vinceglb.filekit.PlatformFile
+import io.github.vinceglb.filekit.FileKit
+import io.github.vinceglb.filekit.copyTo
+import io.github.vinceglb.filekit.dialogs.openFileSaver
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import io.github.vinceglb.filekit.path
 import java.awt.Desktop
 import java.awt.Toolkit
@@ -12,6 +17,13 @@ import java.nio.charset.StandardCharsets
 actual fun platformFileUri(file: PlatformFile): String? = file.path
 
 actual suspend fun shareText(title: String, text: String): Boolean = copyText(text)
+
+internal actual suspend fun shareArchive(archive: PlatformFile) {
+    val destination = withContext(Dispatchers.Main) {
+        FileKit.openFileSaver(suggestedName = "Trail Sense Backup", extension = "zip")
+    } ?: return
+    archive.copyTo(destination)
+}
 
 actual suspend fun shareFile(suggestedName: String, bytes: ByteArray): Boolean {
     val name = suggestedName.substringBeforeLast('.').ifBlank { "export" }

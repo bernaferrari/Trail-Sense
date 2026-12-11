@@ -56,7 +56,7 @@ class BackupDailyWorker(context: Context, params: WorkerParameters) : DailyWorke
         val removed = try {
             createAutomaticBackup(
                 directory,
-                "trail-sense-${Clock.System.now().epochSeconds}.zip",
+                automaticBackupName(Clock.System.now().epochSeconds),
                 prefs.backup.autoBackupCount,
                 BackupService(context)::backup
             )
@@ -98,6 +98,11 @@ class BackupDailyWorker(context: Context, params: WorkerParameters) : DailyWorke
     }
 }
 
+private const val AUTOMATIC_PREFIX = "trail-sense-auto-"
+private val automaticBackupPattern = Regex("""$AUTOMATIC_PREFIX(\d+)\.zip""")
+
+internal fun automaticBackupName(epochSeconds: Long) = "$AUTOMATIC_PREFIX$epochSeconds.zip"
+
 /** Only a completed write can age out a previous backup. */
 internal suspend fun createAutomaticBackup(
     directory: DocumentFile,
@@ -115,8 +120,14 @@ internal suspend fun createAutomaticBackup(
         if (!completed) destination.delete()
     }
     val oldBackups = directory.listFiles()
-        .filter { it.uri != destination.uri && it.name?.matches(Regex("""trail-sense-\d+\.zip""")) == true }
-        .sortedByDescending { it.lastModified() }
+        // Legacy automatic and manual backups have identical names. Neither is safe to prune.
+        .filter { it.uri != destination.uri && it.isFile }
+        .mapNotNull { file ->
+            val timestamp = automaticBackupPattern.matchEntire(file.name.orEmpty())
+                ?.groupValues?.get(1)?.toLongOrNull() ?: return@mapNotNull null
+            file to timestamp
+        }
+        .sortedByDescending { it.second }
         .drop((keepCount - 1).coerceAtLeast(0))
-    return oldBackups.count { it.delete() }
+    return oldBackups.count { (file, _) -> file.delete() }
 }
