@@ -12,6 +12,7 @@ import com.kylecorry.trail_sense.shared.dialogs.oneTimeSnackbar
 
 import com.kylecorry.trail_sense.shared.views.compose.chartHeight
 
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -31,12 +32,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -61,6 +60,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -723,7 +723,7 @@ private fun AstronomyTitle(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = TrailSenseSpacing.lg)
+            .padding(horizontal = TrailSenseSpacing.xs)
             .testTag("astronomy_title")
     ) {
         Text(
@@ -731,12 +731,13 @@ private fun AstronomyTitle(
             style = MaterialTheme.typography.displayMedium.copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
+            autoSize = TextAutoSize.StepBased(24.sp, MaterialTheme.typography.displayMedium.fontSize),
             maxLines = 1
         )
         if (subtitle.isNotEmpty()) {
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = TrailSenseSpacing.xxs)
             )
@@ -744,7 +745,7 @@ private fun AstronomyTitle(
         if (sunset != null) {
             Text(
                 text = sunset,
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(top = TrailSenseSpacing.sm).testTag("astronomy_next_sunset")
             )
@@ -839,7 +840,7 @@ private fun AstronomyIconChip(
     val shadow = MaterialTheme.colorScheme.surfaceContainerHighest
     val primary = MaterialTheme.colorScheme.primary
     Surface(
-        shape = MaterialShapes.Cookie6Sided.toShape(),
+        shape = TrailSenseShape.iconShape,
         color = primary.copy(alpha = 0.12f),
         contentColor = primary,
         modifier = Modifier.size(40.dp)
@@ -883,31 +884,32 @@ private fun AstronomyIconChip(
 @Composable
 private fun AstronomyDataRow(data: List<AstronomyListItemData>) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 40.dp + TrailSenseSpacing.md),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(TrailSenseSpacing.md),
         verticalAlignment = Alignment.Top
     ) {
-        data.forEachIndexed { index, it ->
+        data.forEach {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .testTag("astronomy_detail_data")
+                    .testTag("astronomy_detail_data"),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = it.value,
                     style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1
+                    textAlign = TextAlign.Center,
+                    maxLines = 2
                 )
                 it.label?.let { label ->
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
+                        textAlign = TextAlign.Center,
+                        maxLines = 2
                     )
                 }
             }

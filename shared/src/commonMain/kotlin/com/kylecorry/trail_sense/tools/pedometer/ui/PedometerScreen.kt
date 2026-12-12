@@ -69,6 +69,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.unit.sp
 import com.kylecorry.andromeda.core.math.DecimalFormatter
 import com.kylecorry.andromeda.core.sensors.Speedometer
@@ -711,7 +712,7 @@ private fun StepTrail(
                 }
             }
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth(0.66f), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = appString(Res.string.steps),
                 style = MaterialTheme.typography.titleSmall,
@@ -720,8 +721,8 @@ private fun StepTrail(
             Text(
                 text = countText,
                 modifier = Modifier.testTag("pedometer_steps"),
-                style = (if (countText.length > 5) MaterialTheme.typography.displayMedium else MaterialTheme.typography.displayLarge)
-                    .copy(fontFeatureSettings = "tnum"),
+                style = MaterialTheme.typography.displayLarge.copy(fontFeatureSettings = "tnum"),
+                autoSize = TextAutoSize.StepBased(18.sp, MaterialTheme.typography.displayLarge.fontSize),
                 fontWeight = FontWeight.SemiBold,
                 color = scheme.onSurface,
                 maxLines = 1

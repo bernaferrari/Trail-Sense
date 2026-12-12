@@ -10,6 +10,7 @@ import com.kylecorry.trail_sense.shared.text.appPluralString
 
 import com.kylecorry.trail_sense.shared.coroutines.ioDispatcher
 
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -566,7 +567,7 @@ private fun PathRow(
                 containerColor = pathColor,
                 contentColor = onPathColor,
                 icon = getPathIcon(path),
-                shape = if (path.temporary) MaterialShapes.Pill.toShape() else MaterialShapes.Cookie6Sided.toShape(),
+                shape = if (path.temporary) MaterialShapes.Pill.toShape() else TrailSenseShape.iconShape,
                 size = 40.dp,
                 iconScale = 0.55f
             )

@@ -7,6 +7,7 @@ import com.kylecorry.trail_sense.test_utils.AutomationLibrary.click
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.clickOk
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.hasText
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
+import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollToEnd
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
@@ -130,8 +131,15 @@ class ToolTidesTest : ToolTestBase(ToolIds.TIDES) {
         hasText(string(R.string.high_tide))
         hasText("Tide 1")
 
-        // Verify that today is selected
+        // Changing the chart date keeps the live gauge and date controls available.
+        isVisible(id("tide_gauge"))
         hasText(id("tide_list_date"), string(R.string.today))
+        click(id("next_date"))
+        hasText(id("tide_list_date"), string(R.string.tomorrow))
+        isVisible(id("tide_gauge"))
+        click(id("prev_date"))
+        hasText(id("tide_list_date"), string(R.string.today))
+        isVisible(id("chart"))
 
         // Verify at least one high and low tide is shown
         var isHighFirst = false
@@ -154,7 +162,6 @@ class ToolTidesTest : ToolTestBase(ToolIds.TIDES) {
         }
 
         // TODO: Verify the times are correct
-        // TODO: Verify the chart
     }
 
     private fun canOpenTideList() {

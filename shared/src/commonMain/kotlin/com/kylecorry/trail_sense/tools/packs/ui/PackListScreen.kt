@@ -17,12 +17,11 @@ import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.navigation.Route
 
 import com.kylecorry.trail_sense.shared.views.PackEmptyIllustration
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
@@ -372,7 +371,7 @@ private fun PackListItem(
                 containerColor = if (done) status.goodContainer else scheme.primary.copy(alpha = 0.12f),
                 contentColor = if (done) status.onGoodContainer else scheme.primary,
                 icon = if (done) TrailIcons.Check else TrailIcons.ToolPack,
-                shape = MaterialShapes.Cookie6Sided.toShape(),
+                shape = TrailSenseShape.iconShape,
                 size = 40.dp,
                 iconScale = 0.55f,
                 modifier = Modifier.padding(start = TrailSenseSpacing.sm)

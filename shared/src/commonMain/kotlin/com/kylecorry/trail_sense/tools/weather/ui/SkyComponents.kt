@@ -2,6 +2,7 @@
 
 package com.kylecorry.trail_sense.tools.weather.ui
 
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -101,7 +102,7 @@ fun SkyValueRow(
     subtitle: String? = null,
     value: String? = null,
     icon: ImageVector? = null,
-    // The family row: a 12% primary Cookie6 well, titleMedium, surfaceContainer, a quiet value on the right.
+    // The family row: a 12% primary rounded well, titleMedium, surfaceContainer, a quiet value on the right.
     iconContainerColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
     iconContentColor: Color = MaterialTheme.colorScheme.primary,
     iconRotation: Float = 0f,
@@ -125,7 +126,7 @@ fun SkyValueRow(
             if (icon != null) {
                 TrailSenseShapeBadge(
                     icon = icon,
-                    shape = MaterialShapes.Cookie6Sided.toShape(),
+                    shape = TrailSenseShape.iconShape,
                     size = 40.dp,
                     containerColor = iconContainerColor,
                     contentColor = iconContentColor,

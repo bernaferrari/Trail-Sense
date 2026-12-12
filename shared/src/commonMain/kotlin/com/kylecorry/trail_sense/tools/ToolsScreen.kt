@@ -113,6 +113,7 @@ fun <T : ToolDescriptor> ToolsScreen(
         onBack = null,
         modifier = modifier,
         state = listState,
+        compactHeader = true,
         actions = {
             if (onSettingsClick != null) {
                 IconButton(onClick = onSettingsClick) {

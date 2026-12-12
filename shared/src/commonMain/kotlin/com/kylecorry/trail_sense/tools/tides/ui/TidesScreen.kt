@@ -14,19 +14,6 @@ import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.tools.tides.domain.waterlevel.TideHarmonicsSource
 
 import com.kylecorry.trail_sense.shared.views.compose.AppHost
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -42,13 +29,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -61,7 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -74,7 +59,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ViewModel
@@ -110,14 +94,13 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseRowGroup
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSize
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
+import com.kylecorry.trail_sense.shared.views.compose.trailSenseAreaUnder
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseSmoothPath
 import com.kylecorry.trail_sense.tools.tides.domain.TideService
 import com.kylecorry.trail_sense.tools.tides.domain.TideTable
 import com.kylecorry.trail_sense.tools.tides.domain.commands.CurrentTideCommand
 import com.kylecorry.trail_sense.tools.tides.domain.commands.DailyTideCommand
 import com.kylecorry.trail_sense.tools.tides.domain.commands.LoadTideTableCommand
-import kotlin.math.PI
-import kotlin.math.sin
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
@@ -519,56 +502,51 @@ private fun TidesScreen(
             )
         }
 
-        // The day appears once it is known: while loading there is no empty chart frame to puzzle over.
-        item(key = "day") {
-            AnimatedVisibility(
-                visible = daily != null,
-                enter = expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) +
-                    fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
-                exit = shrinkVertically(MaterialTheme.motionScheme.fastSpatialSpec()) +
-                    fadeOut(MaterialTheme.motionScheme.fastEffectsSpec())
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.lg)) {
-                    Column {
-                        TideDayHeader(
-                            date = displayDate,
-                            onDateChange = onDateChange,
-                            modifier = Modifier.padding(bottom = TrailSenseSpacing.sm)
-                        )
-                        TideChartView(daily = daily, displayDate = displayDate)
-                    }
-                    Column {
-                        // No header: the page title already says "Tides", and the date heads the chart above.
-                        TrailSenseRowGroup(modifier = Modifier.testTag("tide_list")) {
-                            if (tides.isEmpty() && daily != null) {
-                                row { position ->
-                                    TidesGroupRow(position = position) {
-                                        Text(
-                                            text = appString(Res.string.no_tides),
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
+        // Keep the date controls and chart bounds still as a different day loads.
+        if (!isLoading) {
+            item(key = "day") {
+                Column {
+                    TideDayHeader(
+                        date = displayDate,
+                        onDateChange = onDateChange,
+                        modifier = Modifier.padding(bottom = TrailSenseSpacing.sm)
+                    )
+                    TideChartView(daily = daily, displayDate = displayDate)
+                }
+            }
+        }
+        if (daily != null) {
+            item(key = "events") {
+                Column {
+                    TrailSenseRowGroup(modifier = Modifier.testTag("tide_list")) {
+                        if (tides.isEmpty()) {
+                            row { position ->
+                                TidesGroupRow(position = position) {
+                                    Text(
+                                        text = appString(Res.string.no_tides),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
                                 }
                             }
-                            tides.forEach { tide ->
-                                row { position -> TideRow(tide = tide, position = position) }
-                            }
                         }
-                        Text(
-                            text = appString(Res.string.disclaimer_estimated_tide),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = TrailSenseSpacing.lg,
-                                    end = TrailSenseSpacing.lg,
-                                    top = TrailSenseSpacing.sm
-                                )
-                                .testTag("tide_disclaimer"),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        tides.forEach { tide ->
+                            row { position -> TideRow(tide = tide, position = position) }
+                        }
                     }
+                    Text(
+                        text = appString(Res.string.disclaimer_estimated_tide),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = TrailSenseSpacing.lg,
+                                end = TrailSenseSpacing.lg,
+                                top = TrailSenseSpacing.sm
+                            )
+                            .testTag("tide_disclaimer"),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }
@@ -596,11 +574,10 @@ private fun TideHero(
     Column(
         modifier
             .fillMaxWidth()
-            .animateContentSize(MaterialTheme.motionScheme.fastSpatialSpec())
             .testTag("tide_title"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        TideWell(
+        TideGauge(
             fraction = levelFraction,
             turnRemaining = turnRemaining,
             isRising = isRising,
@@ -615,7 +592,7 @@ private fun TideHero(
         )
         Text(
             text = if (waiting) appString(Res.string.sky_tides_loading) else nextTide ?: title,
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             color = scheme.onSurface,
@@ -639,184 +616,8 @@ private fun TideHero(
     }
 }
 
-/**
- * The screen's one live object, drawn like the boil timer's pot: a thick wavy ring that runs down to the next turn,
- * and inside it the water at its level in today's range (low at the bottom, high at the top), its surface a soft
- * double wave that drifts the way the water is going. The level moves on a spring; the reading sits on the water.
- */
-@Composable
-private fun TideWell(
-    fraction: Float?,
-    turnRemaining: Float?,
-    isRising: Boolean?,
-    waiting: Boolean,
-    label: String?,
-    value: String?,
-    modifier: Modifier = Modifier
-) {
-    val scheme = MaterialTheme.colorScheme
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    val level by animateFloatAsState(
-        targetValue = if (waiting) 0.12f else (fraction ?: 0.5f).coerceIn(0.08f, 0.92f),
-        animationSpec = MaterialTheme.motionScheme.slowSpatialSpec(),
-        label = "tideLevel"
-    )
-    val ring by animateFloatAsState(
-        targetValue = turnRemaining ?: 1f,
-        animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
-        label = "tideTurn"
-    )
-    // The surface drifts slowly, rightward while rising and leftward while falling: the motion says which way it goes.
-    val transition = rememberInfiniteTransition(label = "tide")
-    val drift by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(6000, easing = LinearEasing), RepeatMode.Restart),
-        label = "tideDrift"
-    )
-    val phase = when (isRising) {
-        true -> -drift
-        false -> drift
-        null -> 0f
-    }
-    val direction = isRising?.let { appString(if (it) Res.string.tides_rising else Res.string.tides_falling) }
-    val ringColor = scheme.primary
-    val waterColor = scheme.primaryContainer
-    val ink = scheme.onPrimaryContainer
-    val stroke = with(density) { 12.dp.toPx() }
-
-    Box(
-        modifier = modifier
-            .padding(vertical = TrailSenseSpacing.sm)
-            .size(264.dp)
-            .then(
-                if (direction != null) Modifier.semantics { contentDescription = direction } else Modifier
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        // One wavy outline for everything: the water fills it, the track follows it and the turn countdown is a
-        // thick stroke along the same line, so the ring hugs the water with no gaps between them.
-        val face = scheme.surfaceContainerLow
-        val track = scheme.surfaceVariant
-        Canvas(Modifier.fillMaxSize()) { drawPath(tideOutline(size.width, stroke / 2f), face) }
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(TideOutlineShape(stroke)),
-            contentAlignment = Alignment.Center
-        ) {
-            Canvas(Modifier.fillMaxSize()) {
-                val surfaceY = size.height * (1f - level)
-                val amplitude = 4.dp.toPx()
-                val wavelength = size.width / 1.5f
-                fun wave(offset: Float, lift: Float) = Path().apply {
-                    moveTo(0f, size.height)
-                    var x = 0f
-                    while (x <= size.width) {
-                        lineTo(x, surfaceY + lift + amplitude * sin((x / wavelength + offset) * 2 * PI).toFloat())
-                        x += 4f
-                    }
-                    lineTo(size.width, size.height)
-                    close()
-                }
-                drawPath(wave(phase, 0f), waterColor.copy(alpha = 0.6f))
-                drawPath(wave(phase + 0.35f, amplitude * 1.4f), waterColor)
-            }
-            if (value != null) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    // The reading sits at the middle: on the water once it is past half, on the bare face below that.
-                    val onWater = level > 0.5f
-                    if (label != null) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.titleSmall,
-                            color = (if (onWater) ink else scheme.onSurfaceVariant).copy(alpha = 0.85f)
-                        )
-                    }
-                    Text(
-                        text = value,
-                        style = MaterialTheme.typography.displayMedium.copy(fontFeatureSettings = "tnum"),
-                        fontWeight = FontWeight.SemiBold,
-                        color = if (onWater) ink else scheme.onSurface,
-                        maxLines = 1,
-                        textAlign = TextAlign.Center,
-                        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(
-                            minFontSize = 22.sp,
-                            maxFontSize = MaterialTheme.typography.displayMedium.fontSize
-                        ),
-                        modifier = Modifier.padding(horizontal = TrailSenseSpacing.lg)
-                    )
-                }
-            }
-        }
-        // Drawn over the water, so the countdown stroke is whole where they meet.
-        Canvas(
-            Modifier
-                .fillMaxSize()
-                .then(if (waiting) Modifier.testTag("loading") else Modifier)
-        ) {
-            val outline = tideOutline(size.width, stroke / 2f)
-            drawPath(outline, track, style = Stroke(width = stroke * 0.5f))
-            val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(outline, true) }
-            val length = measure.length
-            val (from, to) = if (waiting) {
-                // Waiting: a quarter of the ring travels around it.
-                val head = (drift * length)
-                head to head + length * 0.25f
-            } else {
-                0f to length * ring.coerceIn(0f, 1f)
-            }
-            val active = Path()
-            if (to <= length) {
-                measure.getSegment(from, to, active, true)
-            } else {
-                measure.getSegment(from, length, active, true)
-                measure.getSegment(0f, to - length, active, true)
-            }
-            if (to - from > 0.5f) {
-                drawPath(active, ringColor, style = Stroke(width = stroke, cap = StrokeCap.Round))
-            }
-        }
-    }
-}
-
-/** The day being shown, with its arrows: tap the date to pick one, long-press it for today. */
+/** Tap the date to pick one, long-press it for today. */
 @OptIn(ExperimentalFoundationApi::class)
-/** Waves around the tide well's outline, and how far they reach in and out. */
-private const val TIDE_OUTLINE_WAVES = 14
-private val TideOutlineAmplitude = 4.dp
-
-/**
- * The tide well's outline: a circle whose edge rises and falls [TIDE_OUTLINE_WAVES] times, starting at the top and
- * running clockwise, inset by [inset] so a stroke along it stays inside the box.
- */
-private fun androidx.compose.ui.unit.Density.tideOutline(side: Float, inset: Float): Path {
-    val amplitude = TideOutlineAmplitude.toPx()
-    val center = side / 2f
-    val radius = center - inset - amplitude
-    val steps = 720
-    return Path().apply {
-        for (i in 0..steps) {
-            val t = i.toFloat() / steps
-            val angle = (t * 2 * PI - PI / 2).toFloat()
-            val r = radius + amplitude * kotlin.math.cos(t * 2 * PI * TIDE_OUTLINE_WAVES).toFloat()
-            val x = center + r * kotlin.math.cos(angle)
-            val y = center + r * kotlin.math.sin(angle)
-            if (i == 0) moveTo(x, y) else lineTo(x, y)
-        }
-        close()
-    }
-}
-
-/** Clips the water to the inside of the tide well's outline. */
-private class TideOutlineShape(private val strokePx: Float) : androidx.compose.ui.graphics.Shape {
-    override fun createOutline(
-        size: androidx.compose.ui.geometry.Size,
-        layoutDirection: androidx.compose.ui.unit.LayoutDirection,
-        density: androidx.compose.ui.unit.Density
-    ) = androidx.compose.ui.graphics.Outline.Generic(density.tideOutline(size.width, strokePx / 2f))
-}
-
 @Composable
 private fun TideDayHeader(
     date: LocalDate,
@@ -869,27 +670,23 @@ private fun TideDayHeader(
                     .rotate(90f)
             )
         }
-        IconButton(
-            onClick = { onDateChange(date.minusDays(1)) },
-            modifier = Modifier.testTag("prev_date")
-        ) {
-            Icon(
-                painter = rememberVectorPainter(TrailIcons.KeyboardArrowRight),
-                contentDescription = appString(Res.string.previous),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.rotate(180f)
-            )
-        }
-        IconButton(
-            onClick = { onDateChange(date.plusDays(1)) },
-            modifier = Modifier.testTag("next_date")
-        ) {
-            Icon(
-                painter = rememberVectorPainter(TrailIcons.KeyboardArrowRight),
-                contentDescription = appString(Res.string.next),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        TideDayButton(previous = true) { onDateChange(date.minusDays(1)) }
+        TideDayButton(previous = false) { onDateChange(date.plusDays(1)) }
+    }
+}
+
+@Composable
+private fun TideDayButton(previous: Boolean, onClick: () -> Unit) {
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier.testTag(if (previous) "prev_date" else "next_date")
+    ) {
+        Icon(
+            painter = rememberVectorPainter(TrailIcons.KeyboardArrowRight),
+            contentDescription = appString(if (previous) Res.string.previous else Res.string.next),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.rotate(if (previous) 180f else 0f)
+        )
     }
 }
 
@@ -934,7 +731,9 @@ private fun TideChartView(
                 modifier = Modifier.fillMaxSize()
             ) {
                 if (dailyData == null || dailyData.waterLevels.isEmpty()) {
-                    if (dailyData != null) {
+                    if (dailyData == null) {
+                        CircularProgressIndicator(Modifier.align(Alignment.Center).size(32.dp))
+                    } else {
                         Text(
                             text = appString(Res.string.no_data),
                             color = textColor,
@@ -966,10 +765,16 @@ private fun TideChartView(
                         return inset + plotHeight - normalized * plotHeight
                     }
 
+                    val points = dailyData.waterLevels.map { Offset(x(it.time), y(it.value)) }
+                    val line = trailSenseSmoothPath(points)
                     drawPath(
-                        trailSenseSmoothPath(dailyData.waterLevels.map { Offset(x(it.time), y(it.value)) }),
+                        trailSenseAreaUnder(line, points.first().x, points.last().x, size.height),
+                        levelColor.copy(alpha = 0.1f)
+                    )
+                    drawPath(
+                        line,
                         levelColor,
-                        style = Stroke(width = 3.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+                        style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     )
 
                     val currentLevel = dailyData.waterLevels.minByOrNull {
@@ -1005,7 +810,8 @@ private fun TideChartView(
                     }
 
                     if (nowCenter != null) {
-                        drawCircle(color = levelColor, radius = 4.dp.toPx(), center = nowCenter)
+                        drawCircle(color = ringColor, radius = 7.dp.toPx(), center = nowCenter)
+                        drawCircle(color = levelColor, radius = 5.dp.toPx(), center = nowCenter)
                     }
                 }
             }
@@ -1013,17 +819,12 @@ private fun TideChartView(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = TrailSenseChartGutter)
+                .padding(start = TrailSenseChartGutter),
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            axisLabels.forEachIndexed { index, label ->
+            axisLabels.forEach { label ->
                 Text(
                     text = label,
-                    modifier = Modifier.weight(1f),
-                    textAlign = when (index) {
-                        0 -> TextAlign.Start
-                        axisLabels.lastIndex -> TextAlign.End
-                        else -> TextAlign.Center
-                    },
                     style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"),
                     color = textColor,
                     maxLines = 1
@@ -1034,7 +835,7 @@ private fun TideChartView(
 }
 
 /**
- * One high or low: the family's 40 dp Cookie6 well (12 % primary) with its arrow, the tide and its measured height,
+ * One high or low: the family's 40 dp rounded well (12 % primary) with its arrow, the tide and its measured height,
  * and the time as the one trailing element. A tide that has already passed steps back in colour.
  */
 @Composable
@@ -1064,7 +865,7 @@ private fun TideRow(
         },
         leading = {
             Surface(
-                shape = MaterialShapes.Cookie6Sided.toShape(),
+                shape = TrailSenseShape.iconShape,
                 color = accent.copy(alpha = 0.12f),
                 contentColor = accent,
                 modifier = Modifier

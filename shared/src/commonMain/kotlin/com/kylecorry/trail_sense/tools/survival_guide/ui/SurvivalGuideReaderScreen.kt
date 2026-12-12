@@ -7,6 +7,7 @@ import com.kylecorry.trail_sense.shared.generated.resources.*
 import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.shared.text.appPluralString
 
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -30,10 +31,8 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -242,7 +241,7 @@ private fun ReaderSection(
             // The family's 40 dp well; it fills in while its section is open.
             TrailSenseShapeBadge(
                 text = number.toString(),
-                shape = MaterialShapes.Cookie6Sided.toShape(),
+                shape = TrailSenseShape.iconShape,
                 size = 40.dp,
                 containerColor = if (expanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                 contentColor = if (expanded) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary

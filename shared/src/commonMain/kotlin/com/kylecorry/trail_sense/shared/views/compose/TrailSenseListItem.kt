@@ -16,7 +16,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,7 +26,6 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
@@ -39,7 +37,7 @@ import kotlinx.coroutines.delay
 /**
  * The family's list row. Every grouped list follows this spec:
  * - 16 dp side padding, 12 dp top and bottom; at least 56 dp tall with one line, 72 dp with a supporting line.
- * - An optional leading icon in a 40 dp, 12 dp-radius tile tinted 12% primary (the family's well). Use icons only when they differ in
+ * - An optional leading icon in a 40 dp, 12 dp-radius tile tinted 10% primary (the family's well). Use icons only when they differ in
  *   meaning; if every row would get the same icon, pass none.
  * - Title in titleMedium onSurface; one supporting line in bodyMedium onSurfaceVariant (at most two lines).
  * - At most one trailing element: either [trailingText] (a short value, bodyLarge onSurfaceVariant) or [trailing]
@@ -74,7 +72,7 @@ fun TrailSenseListItem(
         }
     }
 
-    val alpha by animateFloatAsState(
+    val entranceAlpha by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
         animationSpec = TrailSenseAnimation.fastFade,
         label = "listItemEntrance"
@@ -90,8 +88,8 @@ fun TrailSenseListItem(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .alpha(alpha)
             .graphicsLayer {
+                alpha = entranceAlpha
                 scaleX = scale
                 scaleY = scale
             },
@@ -117,29 +115,13 @@ fun TrailSenseListItem(
                 )
                 .padding(
                     horizontal = TrailSenseSpacing.lg,
-                    vertical = TrailSenseSpacing.md
+                    vertical = if (subtitle == null) TrailSenseSpacing.sm else TrailSenseSpacing.md
                 ),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (icon != null) {
-                Surface(
-                    shape = androidx.compose.material3.MaterialShapes.Cookie6Sided.toShape(),
-                    color = iconTint.copy(alpha = 0.12f),
-                    contentColor = iconTint,
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    androidx.compose.foundation.layout.Box(
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            painter = icon,
-                            contentDescription = null,
-                            tint = iconTint,
-                            modifier = Modifier
-                                .size(22.dp)
-                                .rotate(iconRotation)
-                        )
-                    }
+                TrailSenseRowWell(tint = iconTint) {
+                    Icon(icon, null, Modifier.size(22.dp).rotate(iconRotation))
                 }
                 Spacer(Modifier.width(TrailSenseSpacing.md))
             }

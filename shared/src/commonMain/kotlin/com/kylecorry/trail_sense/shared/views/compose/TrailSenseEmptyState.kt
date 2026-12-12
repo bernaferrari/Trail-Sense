@@ -27,18 +27,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.Layout
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
-/**
- * The calm empty state: the icon in a tonal surface in the feature's [tone], a headline, one line of warm copy, and at
- * most one filled primary action. Screens with an empty state show no second "add" button (no FAB) beside it.
- *
- * Given a bounded height, the group's centre sits at a fixed optical position, [EmptyStateCentre] (50 %, truly centred) of the
- * height, on every screen; in a list (unbounded height) it simply wraps its content.
- */
+/** Center the action when it fits. A short window scrolls, and lists own their own scroll. */
 @Composable
 fun TrailSenseEmptyState(
     icon: ImageVector,
@@ -64,95 +60,76 @@ fun TrailSenseEmptyState(
 ) {
     val scheme = MaterialTheme.colorScheme
     val colors = trailSenseToneColors(tone)
-    Layout(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(
-                horizontal = TrailSenseSpacing.xl,
-                vertical = if (compact) TrailSenseSpacing.lg else TrailSenseSpacing.xxl
+    BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        val scroll = if (constraints.hasBoundedHeight) Modifier.verticalScroll(rememberScrollState()) else Modifier
+        Column(
+            modifier = scroll.padding(
+                horizontal = TrailSenseSpacing.lg,
+                vertical = if (compact) TrailSenseSpacing.md else TrailSenseSpacing.xl
             ),
-        content = {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                if (illustration != null) {
-                    Box(Modifier.size(160.dp), contentAlignment = Alignment.Center) { illustration() }
-                } else {
-                    Surface(
-                        modifier = Modifier.size(if (compact) 60.dp else 120.dp),
-                        shape = if (compact) MaterialTheme.shapes.large else MaterialTheme.shapes.extraLarge,
-                        color = if (compact) scheme.surfaceContainer else colors.container,
-                        contentColor = if (compact) scheme.onSurfaceVariant else colors.content
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(icon, contentDescription = null, modifier = Modifier.size(if (compact) 28.dp else 48.dp))
-                        }
-                    }
-                }
-                Spacer(Modifier.height(if (compact) TrailSenseSpacing.md else TrailSenseSpacing.xl))
-                Column(
-                    Modifier.widthIn(max = 360.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            if (illustration != null) {
+                Box(Modifier.size(160.dp), contentAlignment = Alignment.Center) { illustration() }
+            } else {
+                Surface(
+                    modifier = Modifier.size(if (compact) 60.dp else 96.dp),
+                    shape = if (compact) MaterialTheme.shapes.large else MaterialTheme.shapes.extraLarge,
+                    color = if (compact) scheme.surfaceContainer else colors.container,
+                    contentColor = if (compact) scheme.onSurfaceVariant else colors.content
                 ) {
-                    Text(
-                        title,
-                        style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = scheme.onSurface,
-                        textAlign = TextAlign.Center
-                    )
-                    if (description != null) {
-                        Text(
-                            description,
-                            style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
-                            color = scheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center
-                        )
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(icon, contentDescription = null, modifier = Modifier.size(if (compact) 28.dp else 40.dp))
                     }
-                }
-                if (actionLabel != null && onAction != null) {
-                    Spacer(Modifier.height(TrailSenseSpacing.xl))
-                    // A standard Material button: its own padding and type, 56 dp tall, so the label never clips.
-                    Button(
-                        onClick = onAction,
-                        shapes = ButtonDefaults.shapes(),
-                        modifier = actionModifier.heightIn(min = 56.dp)
-                    ) {
-                        if (actionIcon != null) {
-                            Icon(actionIcon, contentDescription = null, modifier = Modifier.size(20.dp))
-                            Spacer(Modifier.width(8.dp))
-                        }
-                        Text(actionLabel, style = MaterialTheme.typography.titleSmall)
-                    }
-                }
-                if (secondaryActionLabel != null && onSecondaryAction != null) {
-                    Spacer(Modifier.height(TrailSenseSpacing.xs))
-                    TextButton(onClick = onSecondaryAction, shapes = ButtonDefaults.shapes()) {
-                        Text(secondaryActionLabel, style = MaterialTheme.typography.titleSmall)
-                    }
-                }
-                if (action != null) {
-                    Spacer(Modifier.height(TrailSenseSpacing.xl))
-                    action()
                 }
             }
-        }
-    ) { measurables, constraints ->
-        // Measured at its natural height and never cropped: if the room is short, the state grows instead (it used to
-        // clip its own button, which read as a cut-off label).
-        val placeable = measurables.first().measure(
-            constraints.copy(minWidth = 0, minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity)
-        )
-        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
-        val height = if (constraints.hasBoundedHeight) maxOf(constraints.maxHeight, placeable.height) else placeable.height
-        val y = (height * EmptyStateCentre - placeable.height / 2f).toInt()
-            .coerceIn(0, (height - placeable.height).coerceAtLeast(0))
-        layout(width, height) {
-            placeable.place((width - placeable.width) / 2, y)
+            Spacer(Modifier.height(if (compact) TrailSenseSpacing.md else TrailSenseSpacing.lg))
+            Column(
+                Modifier.widthIn(max = 360.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)
+            ) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = scheme.onSurface,
+                    textAlign = TextAlign.Center
+                )
+                if (description != null) {
+                    Text(
+                        description,
+                        style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
+                        color = scheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+            if (actionLabel != null && onAction != null) {
+                Spacer(Modifier.height(TrailSenseSpacing.xl))
+                // A standard Material button: its own padding and type, 56 dp tall, so the label never clips.
+                Button(
+                    onClick = onAction,
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = actionModifier.heightIn(min = 56.dp)
+                ) {
+                    if (actionIcon != null) {
+                        Icon(actionIcon, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(8.dp))
+                    }
+                    Text(actionLabel, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
+                }
+            }
+            if (secondaryActionLabel != null && onSecondaryAction != null) {
+                Spacer(Modifier.height(TrailSenseSpacing.xs))
+                TextButton(onClick = onSecondaryAction, shapes = ButtonDefaults.shapes()) {
+                    Text(secondaryActionLabel, style = MaterialTheme.typography.titleSmall)
+                }
+            }
+            if (action != null) {
+                Spacer(Modifier.height(TrailSenseSpacing.xl))
+                action()
+            }
         }
     }
 }
-
-/** Where the empty state's centre sits, as a fraction of the height it is given (slightly above the middle). */
-private const val EmptyStateCentre = 0.5f

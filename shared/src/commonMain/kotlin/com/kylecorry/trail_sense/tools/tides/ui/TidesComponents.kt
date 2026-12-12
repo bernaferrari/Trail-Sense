@@ -15,21 +15,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonDefaults
-import com.kylecorry.trail_sense.shared.views.compose.toggleButtonColors
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -50,7 +37,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
-import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSize
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseGroupShape
 
@@ -154,69 +140,6 @@ fun TidesOverflowMenu(
                         isOpen = false
                         action.onClick()
                     }
-                )
-            }
-        }
-    }
-}
-
-/** One option of a [TidesConnectedChoice], with its own test tag. */
-data class TidesChoice<T>(val value: T, val label: String, val tag: String)
-
-/**
- * The kit's connected choice (solid primary with a check when chosen, raised segments otherwise), with a test tag on
- * each option so instrumented tests can find a segment by name.
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun <T> TidesConnectedChoice(
-    options: List<TidesChoice<T>>,
-    selected: T,
-    onSelect: (T) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
-    ) {
-        options.forEachIndexed { index, option ->
-            val checked = option.value == selected
-            ToggleButton(
-                checked = checked,
-                onCheckedChange = { if (it && !checked) onSelect(option.value) },
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = TrailSenseSize.minimumTouchTarget)
-                    .semantics { role = Role.RadioButton }
-                    .testTag(option.tag),
-                shapes = when (index) {
-                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                    options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                },
-                colors = toggleButtonColors(
-                    checkedContainerColor = MaterialTheme.colorScheme.primary,
-                    checkedContentColor = MaterialTheme.colorScheme.onPrimary,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                ),
-                contentPadding = PaddingValues(horizontal = TrailSenseSpacing.sm)
-            ) {
-                if (checked) {
-                    Icon(
-                        Icons.Rounded.Check,
-                        contentDescription = null,
-                        modifier = Modifier.size(ToggleButtonDefaults.IconSize)
-                    )
-                    Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
-                }
-                Text(
-                    option.label,
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

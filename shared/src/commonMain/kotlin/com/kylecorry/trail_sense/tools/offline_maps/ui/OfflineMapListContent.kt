@@ -9,6 +9,7 @@ import com.kylecorry.trail_sense.shared.text.appPluralString
 import com.kylecorry.trail_sense.shared.text.AppStrings
 
 import com.kylecorry.trail_sense.shared.views.compose.AppHost
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,10 +27,8 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -581,12 +580,12 @@ private fun MapBadge(icon: ImageVector, onMap: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val status = trailSenseStatusColors()
     PlacesBadge(
-        // The family's well (40 dp Cookie6, 12% primary) for every map; only "you're on it" changes the mark, so it
+        // The family's well (40 dp rounded, 12% primary) for every map; only "you're on it" changes the mark, so it
         // means something. The icon already says photo or trail map.
         containerColor = if (onMap) status.goodContainer else scheme.primary.copy(alpha = 0.12f),
         contentColor = if (onMap) status.onGoodContainer else scheme.primary,
         icon = icon,
-        shape = MaterialShapes.Cookie6Sided.toShape(),
+        shape = TrailSenseShape.iconShape,
         size = 40.dp,
         iconScale = 0.55f
     )

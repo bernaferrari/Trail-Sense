@@ -44,7 +44,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -52,7 +57,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import com.kylecorry.trail_sense.shared.icons.TrailSenseIcons
@@ -133,8 +137,15 @@ fun TrailSensePage(
     emptyContent: (@Composable () -> Unit)? = null,
     content: LazyListScope.() -> Unit
 ) {
+    // Keep a separate title line for subtitles and long names. Reserve the back button,
+    // two actions and the title gutters before opting into a single row.
+    val titleStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold)
+    val titleWidth = rememberTextMeasurer().measure(title, titleStyle, maxLines = 1).size.width
+    val windowWidth = LocalWindowInfo.current.containerSize.width
+    val fits = titleWidth + with(LocalDensity.current) { 176.dp.roundToPx() } <= windowWidth
+    val singleRow = subtitle == null && (compactHeader || (onBack != null && fits))
     val appBarState = rememberTopAppBarState()
-    val scrollBehavior = if (compactHeader) {
+    val scrollBehavior = if (singleRow) {
         TopAppBarDefaults.pinnedScrollBehavior(appBarState)
     } else {
         TopAppBarDefaults.exitUntilCollapsedScrollBehavior(appBarState)
@@ -162,9 +173,7 @@ fun TrailSensePage(
                 containerColor = MaterialTheme.colorScheme.surface,
                 scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
             )
-            // Like QuietGuard: a tab's own screen gets the large title; a screen opened from another one (every
-            // tool) gets the medium bar, so the content starts higher and the title doesn't shout.
-            if (compactHeader) {
+            if (singleRow) {
                 androidx.compose.material3.TopAppBar(
                     title = titleContent,
                     navigationIcon = navigation,
@@ -288,26 +297,26 @@ fun TrailSenseGroupHeader(title: String, modifier: Modifier = Modifier) {
     Text(
         text = title,
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = modifier.padding(
-            start = TrailSenseSpacing.lg,
-            end = TrailSenseSpacing.lg,
-            top = TrailSenseSpacing.md,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.semantics { heading() }.padding(
+            start = TrailSenseSpacing.md,
+            end = TrailSenseSpacing.md,
+            top = TrailSenseSpacing.xs,
             bottom = TrailSenseSpacing.sm
         )
     )
 }
 
 /** One option of a [TrailSenseConnectedChoice]. */
-data class TrailSenseChoice<T>(val value: T, val label: String, val icon: ImageVector? = null)
+data class TrailSenseChoice<T>(
+    val value: T,
+    val label: String,
+    val icon: ImageVector? = null,
+    val tag: String? = null
+)
 
-/**
- * The family's one selection control, used for every "pick one of a few" choice (tabs inside a screen, units,
- * directions, modes): connected buttons 40 dp tall, the chosen one in secondaryContainer with a check. The label never
- * moves: every button keeps a leading slot (the option's icon, or the check when chosen), so choosing only swaps what
- * is in the slot. Buttons share the width equally; with [scrollable] (more options than fit, like Convert's six) they
- * take their natural width in a row that scrolls sideways. Read out as a radio group.
- */
+/** Equal-width segments by default. Longer lists can scroll horizontally. */
 @Composable
 fun <T> TrailSenseConnectedChoice(
     options: List<TrailSenseChoice<T>>,
@@ -338,6 +347,7 @@ fun <T> TrailSenseConnectedChoice(
                 onCheckedChange = { if (it && !checked) onSelect(option.value) },
                 modifier = Modifier
                     .then(if (scrollable) Modifier else Modifier.weight(1f))
+                    .then(option.tag?.let { Modifier.testTag(it) } ?: Modifier)
                     .heightIn(min = TrailSenseChoiceDefaults.height)
                     .semantics { role = Role.RadioButton },
                 shapes = when {
@@ -366,7 +376,7 @@ fun trailSenseChoiceColors(): ToggleButtonColors {
     val scheme = MaterialTheme.colorScheme
     // Built directly: the defaults factory is named differently across the Material 3 1.5 pre-releases
     return ToggleButtonColors(
-        containerColor = scheme.surfaceContainerHighest,
+        containerColor = scheme.surfaceContainerHigh,
         contentColor = scheme.onSurfaceVariant,
         disabledContainerColor = scheme.onSurface.copy(alpha = 0.1f),
         disabledContentColor = scheme.onSurface.copy(alpha = 0.38f),
@@ -375,28 +385,19 @@ fun trailSenseChoiceColors(): ToggleButtonColors {
     )
 }
 
-/**
- * A choice button's content with a fixed label position: the label is centred in the button (shifted only when it
- * would otherwise not fit), and the leading slot (the option's icon, or the check when chosen) sits just before it in
- * the free space. Choosing only fills the slot; the label never moves.
- */
+/** Keep labels in place when switching. Only replace an existing icon with a check. */
 @Composable
 fun RowScope.TrailSenseChoiceContent(label: String, icon: ImageVector?, checked: Boolean) {
-    // As in WiFi Weakspot: the icon (the check when chosen) and the label, centred together in the button.
-    val shown = if (checked) Icons.Rounded.Check else icon
-    if (shown != null) {
-        Icon(shown, contentDescription = null, modifier = Modifier.size(ToggleButtonDefaults.IconSize))
-        androidx.compose.foundation.layout.Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
+    if (icon != null) {
+        Icon(if (checked) Icons.Rounded.Check else icon, null, Modifier.size(ToggleButtonDefaults.IconSize))
+        Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
     }
-    // Shrinks a step or two rather than truncating ("Kilograms" in a three-way choice).
     Text(
         label,
         style = MaterialTheme.typography.labelLarge,
-        maxLines = 1,
-        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(
-            minFontSize = 11.sp,
-            maxFontSize = MaterialTheme.typography.labelLarge.fontSize
-        )
+        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
     )
 }
 

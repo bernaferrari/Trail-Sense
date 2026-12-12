@@ -22,13 +22,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.width
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.material3.MaterialShapes
 import com.kylecorry.trail_sense.shared.icons.trail.Recenter
 import com.kylecorry.trail_sense.shared.icons.trail.*
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -69,12 +62,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseListItem
 import com.kylecorry.trail_sense.shared.icons.trail.KeyboardArrowRight
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.keepScreenOn
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -93,9 +87,6 @@ import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.graphics.Matrix
-import androidx.compose.ui.graphics.Path
-import androidx.graphics.shapes.Morph
 import com.kylecorry.trail_sense.shared.haptics.IHapticSubsystem
 import com.kylecorry.trail_sense.shared.sound.TonePlayerFactory
 import kotlinx.coroutines.CancellationException
@@ -519,7 +510,6 @@ private fun MetalDetectorScreen(
                 onToggle = onVibrationToggle,
                 icon = TrailIcons.Vibrate,
                 label = appString(Res.string.tool_vibration),
-                shake = metalDetected && vibrationEnabled,
                 modifier = Modifier.testTag("metal_vibration_btn")
             )
             if (showAudioButton) {
@@ -622,13 +612,7 @@ private fun MetalDetectorScreen(
     }
 }
 
-/**
- * The hero answers one question, "is there metal here, and how close?", with one living object: a field well whose
- * centre shape swells and morphs from a soft cookie into a spiky burst as the field strays from normal, with rings
- * rippling out of it faster the stronger it gets. The well's rim is the trace: the last few seconds of the field
- * run round it from the top, inside the dashed normal band while all is calm and out past it near metal. The
- * reading sits inside, the verdict under it, and the sensor's accuracy as one quiet line.
- */
+/** The outer trace preserves recent readings. The center expands and changes color on detection. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MetalHero(
@@ -668,14 +652,8 @@ private fun MetalHero(
         label = "strength"
     )
 
-    val transition = rememberInfiniteTransition(label = "field")
-    val ripple by transition.animateFloat(
-        0f, 1f,
-        infiniteRepeatable(tween((2400 - 1900 * target).toInt().coerceAtLeast(400), easing = LinearEasing)),
-        label = "ripple"
-    )
-    val turn by transition.animateFloat(0f, 360f, infiniteRepeatable(tween(30_000, easing = LinearEasing)), label = "turn")
-    val morph = remember { Morph(MaterialShapes.Cookie12Sided, MaterialShapes.Burst) }
+    val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val diameter = (windowHeight * 0.34f).coerceIn(212.dp, 320.dp)
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -683,25 +661,16 @@ private fun MetalHero(
     ) {
         Box(
             modifier = Modifier
+                .widthIn(max = diameter)
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .widthIn(max = 360.dp)
                 .testTag("metal_chart"),
             contentAlignment = Alignment.Center
         ) {
             Canvas(Modifier.fillMaxSize()) {
                 val radius = size.minDimension / 2f
-                // The rim (the trace's track) and the well, with three rings rippling out of the core inside it.
                 drawCircle(well.copy(alpha = 0.55f), radius)
                 drawCircle(well, radius * 0.78f)
-                repeat(3) { i ->
-                    val t = (ripple + i / 3f) % 1f
-                    drawCircle(
-                        core.copy(alpha = (0.10f + 0.35f * strength) * (1f - t)),
-                        radius = radius * (0.42f + 0.36f * t),
-                        style = Stroke(width = (2f + 3f * strength).dp.toPx())
-                    )
-                }
 
                 // The rim: the normal band between two dashed circles, and the trace running round it.
                 val mid = radius * 0.89f
@@ -741,17 +710,7 @@ private fun MetalHero(
                     drawCircle(now, 4.dp.toPx(), point(0, chartReadings.last()))
                 }
 
-                // The core: grows and sharpens as the field strengthens.
-                val coreSize = radius * 2f * (0.50f + 0.18f * strength)
-                val path = morph.toComposePath(strength)
-                val matrix = Matrix().apply {
-                    translate(center.x, center.y)
-                    rotateZ(turn)
-                    translate(-coreSize / 2f, -coreSize / 2f)
-                    scale(coreSize, coreSize)
-                }
-                path.transform(matrix)
-                drawPath(path, core)
+                drawCircle(core, radius * (0.57f + 0.14f * strength))
             }
             TrailSenseReading(
                 value = fieldValue,
@@ -761,6 +720,7 @@ private fun MetalHero(
                 style = MaterialTheme.typography.displayMedium,
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
+                    .fillMaxWidth(0.52f)
                     .testTag("metal_detector_title")
                     .semantics { contentDescription = title }
             )
@@ -868,15 +828,8 @@ private fun ToolToggle(
     onToggle: () -> Unit,
     icon: ImageVector,
     label: String,
-    modifier: Modifier = Modifier,
-    shake: Boolean = false
+    modifier: Modifier = Modifier
 ) {
-    val wobble by rememberInfiniteTransition(label = "shake").animateFloat(
-        initialValue = -12f,
-        targetValue = 12f,
-        animationSpec = infiniteRepeatable(tween(90, easing = LinearEasing), RepeatMode.Reverse),
-        label = "shakeAngle"
-    )
     IconToggleButton(
         checked = checked,
         onCheckedChange = { onToggle() },
@@ -890,8 +843,7 @@ private fun ToolToggle(
     ) {
         Icon(
             icon,
-            contentDescription = label,
-            modifier = Modifier.graphicsLayer { rotationZ = if (shake) wobble else 0f }
+            contentDescription = label
         )
     }
 }
@@ -993,23 +945,4 @@ private fun MagnetometerDirection(
             color = if (detected) scheme.primary else scheme.onSurface
         )
     }
-}
-
-/** The morph at [progress] as a Compose path, in the shapes' unit square. */
-private fun Morph.toComposePath(progress: Float): Path {
-    val path = Path()
-    var first = true
-    forEachCubic(progress) { cubic ->
-        if (first) {
-            path.moveTo(cubic.anchor0X, cubic.anchor0Y)
-            first = false
-        }
-        path.cubicTo(
-            cubic.control0X, cubic.control0Y,
-            cubic.control1X, cubic.control1Y,
-            cubic.anchor1X, cubic.anchor1Y
-        )
-    }
-    path.close()
-    return path
 }

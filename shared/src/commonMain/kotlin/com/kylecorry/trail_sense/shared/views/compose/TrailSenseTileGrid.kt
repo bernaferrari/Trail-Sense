@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.toShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -84,6 +83,10 @@ data class TrailSenseWellColors(val container: Color, val content: Color)
  */
 @Composable
 fun trailSenseWellColors(accent: Color): TrailSenseWellColors {
+    if (accent == Color.Unspecified) {
+        val scheme = MaterialTheme.colorScheme
+        return TrailSenseWellColors(scheme.primaryContainer, scheme.onPrimaryContainer)
+    }
     val tones = trailSenseAccentScheme(accent)
     return TrailSenseWellColors(tones.primaryContainer, tones.onPrimaryContainer)
 }
@@ -107,12 +110,12 @@ fun trailSenseAccentScheme(accent: Color): androidx.compose.material3.ColorSchem
     }
 }
 
-/** The 40 dp icon well every tile uses: the same Cookie6 as the list rows' wells, so a tool looks the same everywhere. */
+/** The 40 dp icon well every tile uses: the same rounded shape as the list rows' wells, so a tool looks the same everywhere. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TrailSenseIconWell(colors: TrailSenseWellColors, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Surface(
-        shape = androidx.compose.material3.MaterialShapes.Cookie6Sided.toShape(),
+        shape = TrailSenseShape.iconShape,
         color = colors.container,
         contentColor = colors.content,
         modifier = modifier.size(40.dp)
@@ -191,7 +194,7 @@ fun rememberTileTitleSize(titles: List<String>, width: Dp, columns: Int = 2): Te
     val density = LocalDensity.current
     val style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
     val cell = (width - TrailSenseSpacing.xxs * (columns - 1)) / columns
-    val besideIcon = cell - TrailSenseSpacing.lg * 2 - 40.dp - TrailSenseSpacing.md
+    val besideIcon = cell - TrailSenseSpacing.md * 2 - 40.dp - TrailSenseSpacing.sm
     val widest = remember(titles, style, density, measurer) {
         titles.maxOfOrNull { with(density) { measurer.measure(it, style, maxLines = 1).size.width.toDp() } }
     }
@@ -206,13 +209,13 @@ private fun Tile(tile: TrailSenseTile, shape: RoundedCornerShape, titleSize: Tex
     val wells = trailSenseWellColors(tile.accent)
     Surface(
         shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = modifier.clip(shape)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 72.dp)
+                .heightIn(min = 64.dp)
                 .combinedClickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = ripple(),
@@ -221,9 +224,9 @@ private fun Tile(tile: TrailSenseTile, shape: RoundedCornerShape, titleSize: Tex
                     onLongClick = tile.onLongClick,
                     onLongClickLabel = tile.title
                 )
-                .padding(horizontal = TrailSenseSpacing.lg, vertical = TrailSenseSpacing.lg),
+                .padding(TrailSenseSpacing.md),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(TrailSenseSpacing.md)
+            horizontalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)
         ) {
             TrailSenseIconWell(wells) { tile.icon() }
             Column(modifier = Modifier.weight(1f)) {

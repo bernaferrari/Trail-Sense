@@ -14,6 +14,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -942,6 +943,7 @@ private fun AugmentedRealityHost(
         ) {
             TrailSenseInstrumentTopBar(
                 title = stringResource(R.string.augmented_reality),
+                modifier = Modifier.onSizeChanged { views.arView.positionInset = it.height },
                 onBack = LocalTrailSenseBack.current,
                 containerColor = ComposeColor.Transparent,
                 contentColor = overlayContent,

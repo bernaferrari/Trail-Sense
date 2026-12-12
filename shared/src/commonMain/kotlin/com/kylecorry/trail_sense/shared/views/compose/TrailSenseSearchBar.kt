@@ -1,8 +1,11 @@
 package com.kylecorry.trail_sense.shared.views.compose
 
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Close
@@ -26,6 +29,7 @@ fun TrailSenseSearchBar(
     clearContentDescription: String? = null,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh
 ) {
+    val focus = LocalFocusManager.current
     TextField(
         value = value,
         onValueChange = onValueChange,
@@ -44,10 +48,12 @@ fun TrailSenseSearchBar(
             null
         },
         singleLine = true,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
         modifier = modifier
             .fillMaxWidth()
-            .height(56.dp),
-        shape = CircleShape,
+            .heightIn(min = 56.dp),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = TextFieldDefaults.colors(
             focusedContainerColor = containerColor,
             unfocusedContainerColor = containerColor,

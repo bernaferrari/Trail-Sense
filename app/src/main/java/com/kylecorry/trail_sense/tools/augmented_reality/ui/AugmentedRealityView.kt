@@ -179,6 +179,11 @@ class AugmentedRealityView(val context: Context) {
 
     var showReticle: Boolean = true
     var showPosition: Boolean = true
+    var positionInset: Int = 0
+        set(value) {
+            field = value
+            requestRedraw()
+        }
 
     var infiniteFocusWhenPointedUp: Boolean = false
 
@@ -427,7 +432,7 @@ class AugmentedRealityView(val context: Context) {
 
         @SuppressLint("SetTextI18n")
         val text = "$azimuthText   $directionText\n${altitudeText}"
-        drawText(text, width / 2f, drawer.dp(8f), drawer.sp(16f))
+        drawText(text, width / 2f, positionInset + drawer.dp(8f), drawer.sp(16f))
     }
 
     private fun drawGuidance() {
@@ -491,6 +496,7 @@ class AugmentedRealityView(val context: Context) {
         // Background
         drawer.noStroke()
         drawer.fill(ColorInts.Black.withAlpha(127))
+        drawer.textSize(size)
         val totalDimensions = drawer.textDimensions(text, lineSpacing)
         drawer.rect(
             x - totalDimensions.first / 2f - padding,
@@ -502,7 +508,6 @@ class AugmentedRealityView(val context: Context) {
 
 
         drawer.fill(ColorInts.White)
-        drawer.textSize(size)
         drawer.textMode(TextMode.Corner)
         drawer.textAlign(TextAlign.Center)
 

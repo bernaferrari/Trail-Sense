@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import com.kylecorry.trail_sense.shared.generated.resources.*
 import com.kylecorry.trail_sense.shared.icons.TrailSenseIcons
 import com.kylecorry.trail_sense.shared.navigation.rememberSystemBack
@@ -193,7 +195,9 @@ fun TrailSenseReading(
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
                 text = value,
+                modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
                 style = style.copy(fontFeatureSettings = "tnum"),
+                autoSize = TextAutoSize.StepBased(16.sp, style.fontSize),
                 color = color,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
                 maxLines = 1
@@ -204,7 +208,7 @@ fun TrailSenseReading(
                     text = unit,
                     style = MaterialTheme.typography.titleMedium,
                     color = unitColor,
-                    modifier = Modifier.padding(bottom = TrailSenseSpacing.sm),
+                    modifier = Modifier.alignByBaseline(),
                     maxLines = 1
                 )
             }

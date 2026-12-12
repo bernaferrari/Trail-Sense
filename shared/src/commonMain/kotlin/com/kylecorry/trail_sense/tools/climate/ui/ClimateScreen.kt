@@ -82,6 +82,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -641,8 +642,8 @@ private fun ClimateHero(monthName: String, high: String?, low: String?, verdict:
                 .padding(
                     start = TrailSenseSpacing.lg,
                     end = TrailSenseSpacing.lg,
-                    top = TrailSenseSpacing.lg,
-                    bottom = TrailSenseSpacing.xl
+                    top = TrailSenseSpacing.xs,
+                    bottom = TrailSenseSpacing.sm
                 )
         ) {
             Text(
@@ -680,14 +681,8 @@ private fun ClimateTemperaturePair(high: String?, low: String?) {
                 append(low ?: "--")
             }
         },
-        // Big and friendly; long pairs ("-12° / -25°") step down so they never clip.
-        style = (
-            if ((high.orEmpty() + low.orEmpty()).length > 7) {
-                MaterialTheme.typography.displayMedium
-            } else {
-                MaterialTheme.typography.displayLarge
-            }
-            ).copy(fontFeatureSettings = "tnum"),
+        style = MaterialTheme.typography.displayLarge.copy(fontFeatureSettings = "tnum"),
+        autoSize = TextAutoSize.StepBased(22.sp, MaterialTheme.typography.displayLarge.fontSize),
         fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.onSurface,
         maxLines = 1

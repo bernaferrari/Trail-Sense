@@ -14,6 +14,8 @@ import com.kylecorry.trail_sense.shared.views.compose.AppHost
 
 import com.kylecorry.trail_sense.shared.sensors.SensorRefreshPolicy
 
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseChoice
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseConnectedChoice
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
@@ -532,13 +534,13 @@ private fun CreateTideScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(TrailSenseSpacing.md))
-                        TidesConnectedChoice(
+                        TrailSenseConnectedChoice(
                             options = listOf(
-                                TidesChoice(false, appString(Res.string.tide_diurnal), "tide_frequency_diurnal"),
-                                TidesChoice(
+                                TrailSenseChoice(false, appString(Res.string.tide_diurnal), tag = "tide_frequency_diurnal"),
+                                TrailSenseChoice(
                                     true,
                                     appString(Res.string.tide_semidiurnal),
-                                    "tide_frequency_semidiurnal"
+                                    tag = "tide_frequency_semidiurnal"
                                 )
                             ),
                             selected = isSemidiurnal,

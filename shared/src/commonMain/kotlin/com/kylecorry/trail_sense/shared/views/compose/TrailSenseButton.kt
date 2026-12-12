@@ -16,6 +16,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 /** Which Material button: the one main action, a secondary one, a quiet or destructive one, or a link-like one. */
@@ -42,7 +43,7 @@ fun TrailSenseButton(
             Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(text, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+        Text(text, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
     }
     when (style) {
         TrailSenseButtonStyle.Filled -> Button(onClick = onClick, modifier = sized, enabled = enabled, shapes = ButtonDefaults.shapes(), content = content)

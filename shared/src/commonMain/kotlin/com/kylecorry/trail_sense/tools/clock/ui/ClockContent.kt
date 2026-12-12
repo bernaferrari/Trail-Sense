@@ -15,7 +15,13 @@ import com.kylecorry.trail_sense.shared.time.plus
 import kotlinx.datetime.LocalDateTime
 import kotlin.time.Clock
 
-import androidx.compose.material3.toShape
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.kylecorry.trail_sense.shared.icons.trail.TrailIcons
 import com.kylecorry.trail_sense.shared.icons.trail.Check
@@ -185,25 +191,26 @@ fun ClockScreen(
                 verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xs)
             ) {
                 if (showAnalogClock) {
+                    val height = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
                     Surface(
-                        shape = androidx.compose.material3.MaterialShapes.Cookie12Sided.toShape(),
+                        shape = CircleShape,
                         color = MaterialTheme.colorScheme.primaryContainer,
                         modifier = Modifier
                             .padding(bottom = TrailSenseSpacing.md)
-                            .size(288.dp)
+                            .widthIn(max = (height * 0.30f).coerceIn(184.dp, 288.dp))
+                            .fillMaxWidth()
+                            .aspectRatio(1f)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             AnalogClock(time = myTime.time, driftSeconds = driftSeconds)
                         }
                     }
                 }
+                val timeStyle = if (showAnalogClock) MaterialTheme.typography.displaySmall else MaterialTheme.typography.displayLarge
                 Text(
                     text = timeText,
-                    style = (if (showAnalogClock) {
-                        MaterialTheme.typography.displaySmall
-                    } else {
-                        MaterialTheme.typography.displayLarge
-                    }).copy(fontFeatureSettings = "tnum"),
+                    style = timeStyle.copy(fontFeatureSettings = "tnum"),
+                    autoSize = TextAutoSize.StepBased(20.sp, timeStyle.fontSize),
                     fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center,
@@ -309,17 +316,19 @@ private fun AnalogClock(time: LocalTime, driftSeconds: Float) {
         }
     }
 
-    Canvas(modifier = Modifier.size(224.dp)) {
+    Canvas(modifier = Modifier.fillMaxWidth(0.88f).aspectRatio(1f)) {
         val radius = min(size.width, size.height) / 2f
         val center = Offset(size.width / 2f, size.height / 2f)
 
-        // Only the quarters, so the marks don't compete with the cookie's lobes; twelve is the larger one.
-        for (quarter in 0 until 4) {
-            val angle = quarter * 90f - 90f
-            drawCircle(
-                color = face.copy(alpha = if (quarter == 0) 0.9f else 0.6f),
-                radius = if (quarter == 0) 6.dp.toPx() else 4.dp.toPx(),
-                center = center.pointAt(radius * 0.92f, angle)
+        for (hourMark in 0 until 12) {
+            val angle = hourMark * 30f - 90f
+            val quarter = hourMark % 3 == 0
+            drawLine(
+                color = face.copy(alpha = if (quarter) 0.9f else 0.48f),
+                start = center.pointAt(radius * if (quarter) 0.87f else 0.92f, angle),
+                end = center.pointAt(radius * 0.97f, angle),
+                strokeWidth = if (quarter) 4.dp.toPx() else 2.dp.toPx(),
+                cap = StrokeCap.Round
             )
         }
 

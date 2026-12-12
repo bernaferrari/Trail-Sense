@@ -34,9 +34,10 @@ object TrailSenseSize {
  * inter-item radius. The changing silhouette makes a section read as one object without dividers.
  */
 object TrailSenseShape {
-    val groupOuter = 24.dp
-    val groupInner = 6.dp
-    val iconContainer = 16.dp
+    val groupOuter = 20.dp
+    val groupInner = 4.dp
+    val iconContainer = 12.dp
+    val iconShape = RoundedCornerShape(iconContainer)
     val hero = 32.dp
 }
 

@@ -604,6 +604,7 @@ private fun WeatherHost(
                     val isOn = monitorState == FeatureState.On
                     TrailSenseEmptyState(
                         icon = TrailIcons.Weather,
+                        compact = true,
                         title = appString(Res.string.weather_empty_title),
                         description = appString(
                             when {

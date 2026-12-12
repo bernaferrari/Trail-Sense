@@ -184,7 +184,7 @@ private fun DrawScope.drawWavyDial(dial: WavyDial, ink: Color, fill: Color) {
             cardinal -> 255
             major -> 210
             mid -> 130
-            else -> 80
+            else -> 110
         } / 255f
         val width = px(when {
             cardinal -> 4.5f
@@ -317,7 +317,7 @@ private fun polar(degrees: Float, radius: Float): Offset {
 private fun DrawScope.px(dp: Float): Float = dp * density
 
 private const val WAVY_RADIUS = 0.87f
-private const val WAVY_AMPLITUDE = 0.05f
+private const val WAVY_AMPLITUDE = 0.025f
 private const val DETENT_DEGREES = 6f
 private const val MARK_RING = 0.62f
 private const val HEADING_CLEAR_FRACTION = 0.2f

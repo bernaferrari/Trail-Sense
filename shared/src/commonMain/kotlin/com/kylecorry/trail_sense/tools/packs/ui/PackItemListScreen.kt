@@ -13,6 +13,7 @@ import com.kylecorry.trail_sense.main.getAppService
 import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.navigation.Route
 
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import androidx.compose.foundation.layout.Spacer
 import com.kylecorry.trail_sense.shared.views.PackEmptyIllustration
 import androidx.compose.foundation.layout.size
@@ -522,7 +523,7 @@ private fun CategoryHeader(
             containerColor = if (done) status.goodContainer else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
             contentColor = if (done) status.onGoodContainer else MaterialTheme.colorScheme.primary,
             icon = iconMapper.getIconVector(category),
-            shape = MaterialShapes.Cookie6Sided.toShape(),
+            shape = TrailSenseShape.iconShape,
             size = 40.dp,
             iconScale = 0.55f
         )

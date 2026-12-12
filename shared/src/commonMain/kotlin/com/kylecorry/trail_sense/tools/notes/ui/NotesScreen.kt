@@ -18,10 +18,9 @@ import com.kylecorry.trail_sense.shared.time.DateNameWidth
 
 import com.kylecorry.trail_sense.shared.time.toLocalDateTime
 
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.material3.MaterialShapes
 import com.kylecorry.trail_sense.shared.views.NotesEmptyIllustration
-import androidx.compose.material3.toShape
 import com.kylecorry.trail_sense.tools.beacons.ui.places.PlacesBadge
 import com.kylecorry.trail_sense.tools.beacons.ui.places.placesGroup
 import com.kylecorry.trail_sense.shared.icons.trail.*
@@ -226,7 +225,7 @@ private fun NoteRow(
                     contentColor = MaterialTheme.colorScheme.primary,
                     text = date?.dayOfMonth?.toString(),
                     icon = if (date == null) TrailIcons.ToolNotes else null,
-                    shape = MaterialShapes.Cookie6Sided.toShape(),
+                    shape = TrailSenseShape.iconShape,
                     size = 40.dp
                 )
                 if (date != null) {

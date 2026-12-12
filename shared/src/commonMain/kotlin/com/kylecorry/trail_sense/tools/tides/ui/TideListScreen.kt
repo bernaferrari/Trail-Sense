@@ -13,6 +13,7 @@ import com.kylecorry.trail_sense.shared.text.AppStrings
 
 import com.kylecorry.trail_sense.tools.tides.domain.waterlevel.TideHarmonicsSource
 
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -321,7 +322,7 @@ private fun TideTableRow(
                     null -> scheme.onSurfaceVariant
                 },
                 icon = getTideIcon(type),
-                shape = if (tide.isEditable) MaterialShapes.Cookie6Sided.toShape() else MaterialShapes.Sunny.toShape(),
+                shape = if (tide.isEditable) TrailSenseShape.iconShape else MaterialShapes.Sunny.toShape(),
                 modifier = Modifier.padding(start = TrailSenseSpacing.sm)
             )
         },
