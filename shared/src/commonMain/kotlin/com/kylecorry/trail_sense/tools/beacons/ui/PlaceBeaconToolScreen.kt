@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -85,6 +84,7 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseDialog
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseInputField
 import com.kylecorry.trail_sense.shared.views.compose.TrailSensePage
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSaveAction
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseRowGroup
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSize
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
@@ -404,15 +404,11 @@ private fun PlaceBeaconScreen(
             backLabel = appString(Res.string.back),
             modifier = Modifier.testTag("create_beacon_scroll"),
             actions = {
-                Button(
+                TrailSenseSaveAction(
                     onClick = onSave,
                     enabled = canSave,
-                    modifier = Modifier
-                        .padding(end = TrailSenseSpacing.sm)
-                        .testTag("create_beacon_save_btn")
-                ) {
-                    Text(appString(Res.string.save))
-                }
+                    modifier = Modifier.testTag("create_beacon_save_btn")
+                )
             }
         ) {
             item(key = "name") {

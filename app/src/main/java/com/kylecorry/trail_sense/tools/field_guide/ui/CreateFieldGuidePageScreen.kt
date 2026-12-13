@@ -85,6 +85,7 @@ import com.kylecorry.trail_sense.shared.io.FileSubsystem
 import com.kylecorry.trail_sense.shared.io.IntentUriPicker
 import com.kylecorry.trail_sense.shared.views.TrailSenseTheme
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSaveAction
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupCard
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseListItem
@@ -318,7 +319,6 @@ private fun CreateFieldGuidePageContent(
     modifier: Modifier = Modifier,
     onBack: () -> Unit = {}
 ) {
-    val saveLabel = stringResource(R.string.save)
     val detailsTitle = stringResource(R.string.details)
     val photoTitle = stringResource(R.string.map_type_photo)
     val notesTitle = stringResource(R.string.tool_notes_title)
@@ -339,16 +339,10 @@ private fun CreateFieldGuidePageContent(
             backLabel = stringResource(R.string.back),
             modifier = Modifier.testTag("create_field_guide_page_title"),
             actions = {
-                IconButton(
+                TrailSenseSaveAction(
                     onClick = onSave,
-                    modifier = Modifier.testTag("toolbar_right_button")
-                ) {
-                    Icon(
-                        painter = rememberVectorPainter(TrailIcons.Check),
-                        contentDescription = saveLabel,
-                        modifier = Modifier.testTag("create_field_guide_page_save_btn")
-                    )
-                }
+                    modifier = Modifier.testTag("create_field_guide_page_save_btn")
+                )
             }
         ) {
             // The photo leads, as it does on the page itself.
@@ -422,14 +416,6 @@ private fun CreateFieldGuidePageContent(
                         capitalization = KeyboardCapitalization.Sentences
                     )
                 }
-            }
-
-            item(key = "save") {
-                TrailSenseButton(
-                    text = saveLabel,
-                    onClick = onSave,
-                    modifier = Modifier.fillMaxWidth()
-                )
             }
         }
     }

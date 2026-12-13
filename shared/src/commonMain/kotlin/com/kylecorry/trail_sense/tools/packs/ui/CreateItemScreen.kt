@@ -52,6 +52,7 @@ import com.kylecorry.trail_sense.shared.views.TrailSenseTheme
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupCard
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
 import com.kylecorry.trail_sense.shared.views.compose.TrailSensePage
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSaveAction
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSwitchRow
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseSection
@@ -202,7 +203,7 @@ internal class CreateItemViewModel(
 
 /**
  * Create or edit an item: what it is (name, category, optional) in one group, how many in a second, its weight in a
- * third, and Save at the bottom. The category is a row that opens the category menu, not an outlined button.
+ * third, with Save in the header. The category is a row that opens the category menu, not an outlined button.
  */
 @Composable
 private fun CreateItemScreen(
@@ -231,7 +232,10 @@ private fun CreateItemScreen(
         title = title,
         onBack = onBack,
         backLabel = appString(Res.string.back),
-        modifier = modifier.testTag("create_item_title")
+        modifier = modifier.testTag("create_item_title"),
+        actions = {
+            TrailSenseSaveAction(onClick = onSave, modifier = Modifier.testTag("create_btn"))
+        }
     ) {
         trailSenseSection(key = "details") {
             row { position ->
@@ -300,16 +304,6 @@ private fun CreateItemScreen(
                     )
                 }
             }
-        }
-
-        item(key = "save") {
-            com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton(
-                text = appString(Res.string.save),
-                onClick = onSave,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("create_btn")
-            )
         }
     }
 }

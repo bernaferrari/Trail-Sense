@@ -2,6 +2,7 @@ package com.kylecorry.trail_sense.shared.views.compose
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
@@ -18,6 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.kylecorry.trail_sense.shared.generated.resources.Res
+import com.kylecorry.trail_sense.shared.generated.resources.save
+import com.kylecorry.trail_sense.shared.text.appString
 
 /** Which Material button: the one main action, a secondary one, a quiet or destructive one, or a link-like one. */
 enum class TrailSenseButtonStyle { Filled, Tonal, Outlined, Text }
@@ -50,5 +54,21 @@ fun TrailSenseButton(
         TrailSenseButtonStyle.Tonal -> FilledTonalButton(onClick = onClick, modifier = sized, enabled = enabled, shapes = ButtonDefaults.shapes(), content = content)
         TrailSenseButtonStyle.Outlined -> OutlinedButton(onClick = onClick, modifier = sized, enabled = enabled, shapes = ButtonDefaults.shapes(), content = content)
         TrailSenseButtonStyle.Text -> TextButton(onClick = onClick, modifier = sized, enabled = enabled, shapes = ButtonDefaults.shapes(), content = content)
+    }
+}
+
+/** Keep Save visible while scrolling a form or using the keyboard. */
+@Composable
+fun TrailSenseSaveAction(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier.padding(end = TrailSenseSpacing.sm)
+    ) {
+        Text(appString(Res.string.save))
     }
 }

@@ -13,11 +13,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -154,9 +153,9 @@ internal fun rememberInlineMarkdown(text: String, accent: Color, link: Color): A
 /** The body text style for reading: large, airy, full contrast. */
 @Composable
 fun articleBodyStyle() = MaterialTheme.typography.bodyLarge.copy(
-    lineHeight = 27.sp,
+    lineHeight = 25.sp,
     letterSpacing = 0.2.sp,
-    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
+    color = MaterialTheme.colorScheme.onSurface
 )
 
 /** Renders markdown as a column of reading blocks. */
@@ -189,9 +188,9 @@ internal fun ArticleBlocks(blocks: List<ArticleBlock>, modifier: Modifier = Modi
                 is ArticleBlock.Bullet -> Row(Modifier.padding(start = (block.depth * 20).dp)) {
                     Box(Modifier.padding(top = 9.dp, end = TrailSenseSpacing.md)) {
                         Surface(
-                            shape = if (block.depth == 0) MaterialShapes.Cookie4Sided.toShape() else MaterialShapes.Circle.toShape(),
+                            shape = CircleShape,
                             color = if (block.depth == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                            modifier = Modifier.size(if (block.depth == 0) 10.dp else 7.dp)
+                            modifier = Modifier.size(if (block.depth == 0) 7.dp else 5.dp)
                         ) {}
                     }
                     Text(rememberInlineMarkdown(block.text, accent, link), style = body, modifier = Modifier.weight(1f))
@@ -200,7 +199,7 @@ internal fun ArticleBlocks(blocks: List<ArticleBlock>, modifier: Modifier = Modi
                 is ArticleBlock.Step -> Row(verticalAlignment = Alignment.Top) {
                     TrailSenseShapeBadge(
                         text = block.number,
-                        shape = MaterialShapes.Cookie7Sided.toShape(),
+                        shape = CircleShape,
                         size = 30.dp,
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -261,15 +260,15 @@ private fun ArticleImage(block: ArticleBlock.Image) {
     }
 }
 
-/** A numbered section heading: the number in a cookie badge, the title beside it. */
+/** A numbered section heading: the number in a small square, the title beside it. */
 @Composable
 fun ArticleSectionHeading(number: Int?, title: String, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         if (number != null) {
             TrailSenseShapeBadge(
                 text = number.toString(),
-                shape = MaterialShapes.Cookie9Sided.toShape(),
-                size = 40.dp,
+                shape = RoundedCornerShape(10.dp),
+                size = 34.dp,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             )

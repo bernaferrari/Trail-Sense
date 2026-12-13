@@ -150,16 +150,18 @@ fun ThermometerSettingsToolScreen() {
             )
         }
 
-        trailSenseSection("history", title = historyTitle, footer = chartLegend) {
-            row { position ->
-                CalibrationHistoryChart(
-                    data = chartData?.data,
-                    raw = chartData?.raw.orEmpty(),
-                    margin = 5f,
-                    minRange = 10f,
-                    emptyText = noData,
-                    position = position
-                )
+        if (chartData != null && chartData.data.size >= 2) {
+            trailSenseSection("history", title = historyTitle, footer = chartLegend) {
+                row { position ->
+                    CalibrationHistoryChart(
+                        data = chartData.data,
+                        raw = chartData.raw,
+                        margin = 5f,
+                        minRange = 10f,
+                        emptyText = noData,
+                        position = position
+                    )
+                }
             }
         }
 

@@ -1,9 +1,6 @@
 package com.kylecorry.trail_sense.tools.tools.ui
 
 import com.kylecorry.trail_sense.main.getAppService
-import com.kylecorry.trail_sense.shared.views.compose.AppHost
-import com.kylecorry.trail_sense.shared.views.compose.from
-import com.kylecorry.trail_sense.shared.dialogs.oneTimeSnackbar
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
 
 import com.kylecorry.trail_sense.shared.views.compose.AndroidDestinationHost
@@ -15,7 +12,6 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.runtime.remember
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
@@ -43,7 +39,6 @@ fun ToolsHomeScreen(
     onController: (ToolSearchFocusable?) -> Unit
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
     val appContext = context.applicationContext
     val navigator = LocalNavigator.current
     val pinnedTools = remember { PinnedToolManager(UserPreferences(appContext)) }
@@ -63,12 +58,6 @@ fun ToolsHomeScreen(
         tools = tools,
         pinnedTools = pinnedTools,
         keywordReader = getAppService(),
-        onShowLongPressHint = {
-            Alerts.oneTimeSnackbar(
-                AppHost.from(context), resources.getString(R.string.tool_long_press_hint_toast),
-                "tools_long_press_notice_shown", short = false
-            )
-        },
         quickActions = quickActionButtons,
         onToolClick = { tool ->
             navigator.navigate(tool.route)

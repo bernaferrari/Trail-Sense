@@ -21,9 +21,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import com.kylecorry.trail_sense.shared.navigation.rememberSystemBack
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,6 +34,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
 import com.kylecorry.trail_sense.shared.views.compose.TrailSensePage
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSaveAction
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
 import com.kylecorry.trail_sense.tools.notes.domain.Note
 import kotlinx.coroutines.withContext
@@ -83,19 +81,11 @@ fun NoteEditorScreen(
         backLabel = appString(Res.string.back),
         modifier = modifier,
         actions = {
-            Button(
-                onClick = {
-                    if (!isSaving) {
-                        isSaving = true
-                    }
-                },
+            TrailSenseSaveAction(
+                onClick = { isSaving = true },
                 enabled = !isSaving,
-                modifier = Modifier
-                    .padding(end = TrailSenseSpacing.sm)
-                    .testTag("note_create_btn")
-            ) {
-                Text(appString(Res.string.save))
-            }
+                modifier = Modifier.testTag("note_create_btn")
+            )
         }
     ) {
         item(key = "fields") {

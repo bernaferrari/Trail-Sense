@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -92,6 +91,7 @@ import com.kylecorry.trail_sense.shared.views.compose.TrailSenseDialog
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupCard
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
 import com.kylecorry.trail_sense.shared.views.compose.TrailSensePage
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSaveAction
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseRowGroup
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseShape
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSize
@@ -461,7 +461,7 @@ internal enum class EstimateType {
 /**
  * A tide table: its name and frequency, then how its tides are estimated (method, location, and the lunitidal interval
  * when that method needs one), then the reference tides as grouped rows, each a high/low toggle, its time and height,
- * with an "add" row closing the group. Help lives in the top bar; Save is the full-width button at the bottom.
+ * with an "add" row closing the group. Help and Save stay in the top bar.
  */
 @Composable
 private fun CreateTideScreen(
@@ -508,6 +508,11 @@ private fun CreateTideScreen(
                         contentDescription = appString(Res.string.help)
                     )
                 }
+                TrailSenseSaveAction(
+                    onClick = onSave,
+                    enabled = canSave,
+                    modifier = Modifier.testTag("create_tide_save_btn")
+                )
             }
         ) {
             trailSenseSection(key = "details") {
@@ -625,17 +630,6 @@ private fun CreateTideScreen(
                         }
                     }
                 }
-            }
-
-            item(key = "save") {
-                com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton(
-                    text = appString(Res.string.save),
-                    onClick = onSave,
-                    enabled = canSave,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("create_tide_save_btn")
-                )
             }
         }
     }

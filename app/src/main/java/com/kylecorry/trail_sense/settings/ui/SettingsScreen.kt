@@ -3,63 +3,35 @@
 
 package com.kylecorry.trail_sense.settings.ui
 
-import com.kylecorry.trail_sense.main.MainActivity
-import com.kylecorry.trail_sense.shared.device.DeviceProfile
-import com.kylecorry.trail_sense.main.theme.ThemeChoices
-import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
-import com.kylecorry.trail_sense.shared.UserPreferences
-
 import android.content.Context
 import androidx.activity.compose.LocalActivity
-
-import com.kylecorry.trail_sense.settings.PreferenceKeys
-import com.kylecorry.trail_sense.shared.navigation.LocalNavigator
-
-import com.kylecorry.trail_sense.shared.navigation.Route
-
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MonitorHeart
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Widgets
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.kylecorry.andromeda.core.system.Package
 import com.kylecorry.trail_sense.R
+import com.kylecorry.trail_sense.main.MainActivity
 import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.main.theme.ThemeChoices
+import com.kylecorry.trail_sense.main.theme.isDynamicColorAvailable
 import com.kylecorry.trail_sense.plugins.PluginSubsystem
+import com.kylecorry.trail_sense.settings.PreferenceKeys
+import com.kylecorry.trail_sense.shared.UserPreferences
+import com.kylecorry.trail_sense.shared.device.DeviceProfile
 import com.kylecorry.trail_sense.shared.icons.trail.Alert
 import com.kylecorry.trail_sense.shared.icons.trail.Apps
 import com.kylecorry.trail_sense.shared.icons.trail.BackupRestore
@@ -69,14 +41,15 @@ import com.kylecorry.trail_sense.shared.icons.trail.Sensors
 import com.kylecorry.trail_sense.shared.icons.trail.Theme
 import com.kylecorry.trail_sense.shared.icons.trail.TrailIcons
 import com.kylecorry.trail_sense.shared.icons.trail.Visible
-import com.kylecorry.trail_sense.shared.views.compose.TrailSenseAnimation
-import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
+import com.kylecorry.trail_sense.shared.navigation.LocalNavigator
+import com.kylecorry.trail_sense.shared.navigation.Route
+import com.kylecorry.trail_sense.shared.preferences.PreferencesSubsystem
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseEmptyState
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseListItem
 import com.kylecorry.trail_sense.shared.views.compose.TrailSensePage
-import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
-import com.kylecorry.trail_sense.shared.views.compose.trailSenseGroupShape
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSearchBar
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseSection
 import com.kylecorry.trail_sense.tools.tools.infrastructure.Tools
-import com.kylecorry.trail_sense.main.theme.isDynamicColorAvailable
 
 @Composable
 fun SettingsToolScreen() {
@@ -141,193 +114,102 @@ private fun SettingsScreen(
         onPauseOrDispose { }
     }
 
-    val generalTitle = stringResource(R.string.general)
-    val advancedTitle = stringResource(R.string.advanced)
-    val aboutTitle = stringResource(R.string.pref_category_about)
-
-    fun go(route: Route) = onNavigate(route)
-
+    var query by rememberSaveable { mutableStateOf("") }
+    val groups = buildList {
+        add(SettingsGroup(stringResource(R.string.general), listOf(
+            SettingsLink(Route.UnitSettings, stringResource(R.string.units), TrailIcons.Ruler, value = unitSummary),
+            SettingsLink(Route.AppearanceSettings, stringResource(R.string.appearance), TrailIcons.Theme),
+            SettingsLink(Route.ToolsSettings, stringResource(R.string.sky_settings_tools_summary), Icons.Rounded.Widgets),
+            SettingsLink(Route.SensorSettings, stringResource(R.string.sensors), TrailIcons.Sensors,
+                stringResource(R.string.sky_settings_sensors_summary)),
+            SettingsLink(Route.Diagnostics, stringResource(R.string.diagnostics), Icons.Rounded.MonitorHeart),
+            SettingsLink(Route.BackupSettings, stringResource(R.string.backup_restore), TrailIcons.BackupRestore,
+                stringResource(R.string.sky_settings_backup_summary)),
+            SettingsLink(Route.PrivacySettings, stringResource(R.string.privacy), TrailIcons.Visible,
+                stringResource(R.string.sky_settings_privacy_summary)),
+            SettingsLink(Route.ErrorSettings, stringResource(R.string.errors), TrailIcons.Alert,
+                stringResource(R.string.sky_settings_errors_summary))
+        )))
+        toolGroups.forEach { group ->
+            add(SettingsGroup(group.title, group.tools.mapNotNull { tool ->
+                tool.settingsRoute?.let { SettingsLink(it, tool.name, tool.icon) }
+            }))
+        }
+        add(SettingsGroup(stringResource(R.string.advanced), buildList {
+            add(SettingsLink(Route.ExperimentalSettings, stringResource(R.string.experimental), TrailIcons.Experimental))
+            if (pluginsEnabled) {
+                add(SettingsLink(Route.PluginsSettings, stringResource(R.string.plugins), TrailIcons.Apps))
+            }
+        }))
+        add(SettingsGroup(stringResource(R.string.pref_category_about), listOf(
+            SettingsLink(Route.About, stringResource(R.string.about_app_title), Icons.Rounded.Info,
+                stringResource(R.string.about_version, version))
+        )))
+    }
+    val matches = groups.filterSettings(query)
     TrailSensePage(
         title = stringResource(R.string.settings),
         onBack = onBack,
         backLabel = stringResource(R.string.back)
     ) {
-        trailSenseSection("general", title = generalTitle) {
-            row { position ->
-                SettingsNavRow(
-                    title = stringResource(R.string.units),
-                    icon = rememberVectorPainter(TrailIcons.Ruler),
-                    value = unitSummary,
-                    position = position,
-                    onClick = { go(Route.UnitSettings) }
+        item("search") {
+            TrailSenseSearchBar(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = stringResource(R.string.search),
+                clearContentDescription = stringResource(R.string.paths_clear_search)
+            )
+        }
+        if (matches.isEmpty()) {
+            item("empty") {
+                TrailSenseEmptyState(
+                    icon = Icons.Rounded.Search,
+                    title = stringResource(R.string.no_results),
+                    compact = true
                 )
             }
-            listOf(
-                Triple(Route.SensorSettings, R.string.sensors, R.string.sky_settings_sensors_summary) to TrailIcons.Sensors,
-                Triple(Route.Diagnostics, R.string.diagnostics, null) to Icons.Rounded.MonitorHeart,
-                Triple(Route.BackupSettings, R.string.backup_restore, R.string.sky_settings_backup_summary) to TrailIcons.BackupRestore,
-                Triple(Route.AppearanceSettings, R.string.appearance, null) to TrailIcons.Theme,
-                Triple(Route.ToolsSettings, R.string.sky_settings_tools_summary, null) to Icons.Rounded.Widgets,
-                Triple(Route.PrivacySettings, R.string.privacy, R.string.sky_settings_privacy_summary) to TrailIcons.Visible,
-                Triple(Route.ErrorSettings, R.string.errors, R.string.sky_settings_errors_summary) to TrailIcons.Alert
-            ).forEach { (entry, icon) ->
-                row { position ->
-                    SettingsNavRow(
-                        title = stringResource(entry.second),
-                        subtitle = entry.third?.let { stringResource(it) },
-                        icon = rememberVectorPainter(icon),
-                        position = position,
-                        onClick = { go(entry.first) }
-                    )
-                }
-            }
         }
-
-        // Each tool's own page grouped by its family, one row each; families with one tool share an "Other" group
-        // rather than each getting a header for a single row.
-        toolGroups.forEachIndexed { index, group ->
-            trailSenseSection("tools_$index", title = group.title) {
-                group.tools.forEach { tool ->
+        matches.forEach { group ->
+            trailSenseSection(key = group.links.first().route.toString(), title = group.title) {
+                group.links.forEach { link ->
                     row { position ->
-                        SettingsNavRow(
-                            title = tool.name,
-                            icon = rememberVectorPainter(tool.icon),
+                        TrailSenseListItem(
+                            title = link.title,
+                            subtitle = link.summary,
+                            subtitleMaxLines = Int.MAX_VALUE,
+                            trailingText = link.value,
+                            icon = rememberVectorPainter(link.icon),
                             position = position,
-                            onClick = { tool.settingsRoute?.let(onNavigate) }
+                            onClick = { onNavigate(link.route) }
                         )
                     }
                 }
-            }
-        }
-
-        trailSenseSection("advanced", title = advancedTitle) {
-            row { position ->
-                SettingsNavRow(
-                    title = stringResource(R.string.experimental),
-                    icon = rememberVectorPainter(TrailIcons.Experimental),
-                    position = position,
-                    onClick = { go(Route.ExperimentalSettings) }
-                )
-            }
-            if (pluginsEnabled) {
-                row { position ->
-                    SettingsNavRow(
-                        title = stringResource(R.string.plugins),
-                        icon = rememberVectorPainter(TrailIcons.Apps),
-                        position = position,
-                        onClick = { go(Route.PluginsSettings) }
-                    )
-                }
-            }
-        }
-
-        // About is one row, like WiFi Weakspot's: its page holds the version, the code, feedback and privacy once each.
-        trailSenseSection("about", title = aboutTitle) {
-            row { position ->
-                SettingsNavRow(
-                    title = stringResource(R.string.about_app_title),
-                    subtitle = stringResource(R.string.about_version, version),
-                    icon = rememberVectorPainter(Icons.Rounded.Info),
-                    position = position,
-                    onClick = { onNavigate(Route.About) }
-                )
             }
         }
     }
 }
 
-/**
- * One row of the Settings list: a 40 dp icon well, the title (and a one-line summary only when it adds something),
- * and a quiet trailing [value] when it has one. 64 dp tall on one line.
- */
-@Composable
-private fun SettingsNavRow(
-    title: String,
-    icon: Painter,
-    position: TrailSenseGroupPosition,
-    onClick: (() -> Unit)?,
-    subtitle: String? = null,
-    value: String? = null
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed && onClick != null) 0.985f else 1f,
-        animationSpec = TrailSenseAnimation.quickSpring,
-        label = "settingsRowPress"
-    )
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            },
-        shape = trailSenseGroupShape(position),
-        color = MaterialTheme.colorScheme.surfaceContainer
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 64.dp)
-                .then(
-                    if (onClick != null) {
-                        Modifier.clickable(
-                            interactionSource = interactionSource,
-                            indication = ripple(),
-                            role = Role.Button,
-                            onClick = onClick
-                        )
-                    } else {
-                        Modifier
-                    }
-                )
-                .padding(
-                    start = TrailSenseSpacing.lg,
-                    top = TrailSenseSpacing.sm,
-                    end = TrailSenseSpacing.sm,
-                    bottom = TrailSenseSpacing.sm
-                ),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // WiFi Weakspot's icon well, the same on every settings row.
-            SettingsRowIcon(painter = icon)
-            Spacer(Modifier.width(TrailSenseSpacing.lg))
+private data class SettingsLink(
+    val route: Route,
+    val title: String,
+    val icon: ImageVector,
+    val summary: String? = null,
+    val value: String? = null
+)
 
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xxs)
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (subtitle != null) {
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
+private data class SettingsGroup(val title: String?, val links: List<SettingsLink>)
 
-            // No chevrons: every row of this list opens a page, so a chevron on each would only repeat that.
-            if (value != null) {
-                Spacer(Modifier.width(TrailSenseSpacing.sm))
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.bodyMedium.merge(TextStyle(fontFeatureSettings = "tnum")),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    modifier = Modifier.padding(end = TrailSenseSpacing.sm)
-                )
-            }
+private fun List<SettingsGroup>.filterSettings(query: String): List<SettingsGroup> {
+    val term = query.trim()
+    if (term.isEmpty()) return this
+    return mapNotNull { group ->
+        if (group.title?.contains(term, ignoreCase = true) == true) return@mapNotNull group
+        val matches = group.links.filter { link ->
+            link.title.contains(term, ignoreCase = true) ||
+                link.summary?.contains(term, ignoreCase = true) == true ||
+                link.value?.contains(term, ignoreCase = true) == true
         }
+        if (matches.isEmpty()) null else group.copy(links = matches)
     }
 }
 

@@ -18,7 +18,6 @@ import com.kylecorry.trail_sense.shared.views.compose.AppHost
 import com.kylecorry.trail_sense.shared.sensors.SensorRefreshPolicy
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -72,7 +71,7 @@ import com.kylecorry.trail_sense.shared.time.nowLocal
 import com.kylecorry.trail_sense.shared.time.toInstant
 import com.kylecorry.trail_sense.shared.time.toLocalDateTime
 import com.kylecorry.trail_sense.shared.views.TrailSenseTheme
-import com.kylecorry.trail_sense.shared.views.compose.TrailSenseButton
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSaveAction
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseDialog
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseListItem
@@ -287,7 +286,6 @@ private fun CreateFieldGuideSightingScreen(
     onBack: () -> Unit = {},
     onDelete: (() -> Unit)? = null
 ) {
-    val saveLabel = appString(Res.string.save)
     val locationTitle = appString(Res.string.location)
     val notesTitle = appString(Res.string.tool_notes_title)
     val harvestedLabel = appString(Res.string.harvested)
@@ -323,15 +321,10 @@ private fun CreateFieldGuideSightingScreen(
                         }
                     }
                 }
-                IconButton(
+                TrailSenseSaveAction(
                     onClick = onSave,
                     modifier = Modifier.testTag("field_guide_sighting_save_btn")
-                ) {
-                    Icon(
-                        painter = rememberVectorPainter(TrailIcons.Check),
-                        contentDescription = saveLabel
-                    )
-                }
+                )
             }
         ) {
             trailSenseSection(key = "time") {
@@ -395,16 +388,6 @@ private fun CreateFieldGuideSightingScreen(
                         position = position
                     )
                 }
-            }
-
-            item(key = "save") {
-                TrailSenseButton(
-                    text = saveLabel,
-                    onClick = onSave,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("field_guide_sighting_save_btn_primary")
-                )
             }
         }
     }

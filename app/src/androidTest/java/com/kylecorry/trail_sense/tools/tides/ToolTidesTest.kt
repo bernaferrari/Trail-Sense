@@ -58,9 +58,7 @@ class ToolTidesTest : ToolTestBase(ToolIds.TIDES) {
 
         // TODO: Manual lunitidal interval
 
-        // Save
-        // Save is the last item of the form list, so it only exists once scrolled into view
-        scrollUntil { click(id("create_tide_save_btn"), waitForTime = 0) }
+        click(id("create_tide_save_btn"))
 
         hasText(id("tide_list_title"), string(R.string.tides))
         hasText(id("tide_table_title", index = 1), "Tide 1")
@@ -118,8 +116,7 @@ class ToolTidesTest : ToolTestBase(ToolIds.TIDES) {
             hasText(id("tide_type", index = 1), string(R.string.high_tide_letter))
         }
 
-        // Save is the last item of the form list, so it only exists once scrolled into view
-        scrollUntil { click(id("create_tide_save_btn"), waitForTime = 0) }
+        click(id("create_tide_save_btn"))
 
         hasText(id("tide_list_title"), string(R.string.tides))
         hasText(id("tide_table_title", index = 1), "Tide 1")
@@ -141,24 +138,16 @@ class ToolTidesTest : ToolTestBase(ToolIds.TIDES) {
         hasText(id("tide_list_date"), string(R.string.today))
         isVisible(id("chart"))
 
-        // Verify at least one high and low tide is shown
-        var isHighFirst = false
-        hasText(id("tide_event_title")) {
-            isHighFirst = it == string(R.string.high_tide)
-            it == string(R.string.high_tide) || it == string(R.string.low_tide)
-        }
-
-        // The list sits under the chart, so the second tide can be below the fold
+        // On compact displays both events can be below the chart.
+        val high = string(R.string.high_tide)
+        val low = string(R.string.low_tide)
         scrollUntil {
-            hasText(
-                id("tide_event_title", index = 1), string(
-                    if (isHighFirst) {
-                        R.string.low_tide
-                    } else {
-                        R.string.high_tide
-                    }
-                )
-            )
+            var first = ""
+            hasText(id("tide_event_title")) {
+                first = it
+                it == high || it == low
+            }
+            hasText(id("tide_event_title", index = 1), if (first == high) low else high)
         }
 
         // TODO: Verify the times are correct

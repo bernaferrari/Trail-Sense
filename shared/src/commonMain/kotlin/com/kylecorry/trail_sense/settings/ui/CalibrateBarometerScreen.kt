@@ -205,7 +205,7 @@ private fun CalibrateBarometerContent(viewModel: CalibrateBarometerViewModel) {
     val units = viewModel.units
     val dash = appString(Res.string.dash)
     val currentPressure = viewModel.pressure
-    val pressure = currentPressure?.let {
+    val pressure = currentPressure?.takeIf { it.value != 0f }?.let {
         formatService.formatPressure(it.convertTo(units), Units.getDecimalPlaces(units))
     } ?: dash
     val pressureAvailable = currentPressure != null && currentPressure.value != 0f
@@ -255,16 +255,18 @@ private fun CalibrateBarometerContent(viewModel: CalibrateBarometerViewModel) {
             )
         }
 
-        trailSenseSection("history", title = historyTitle, footer = chartLegend) {
-            row { position ->
-                CalibrationHistoryChart(
-                    data = chartData?.data,
-                    raw = chartData?.raw.orEmpty(),
-                    margin = chartData?.margin ?: 0f,
-                    minRange = chartData?.minRange ?: 0f,
-                    emptyText = noData,
-                    position = position
-                )
+        if (chartData != null && chartData.data.size >= 2) {
+            trailSenseSection("history", title = historyTitle, footer = chartLegend) {
+                row { position ->
+                    CalibrationHistoryChart(
+                        data = chartData.data,
+                        raw = chartData.raw,
+                        margin = chartData.margin,
+                        minRange = chartData.minRange,
+                        emptyText = noData,
+                        position = position
+                    )
+                }
             }
         }
 

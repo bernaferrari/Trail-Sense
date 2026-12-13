@@ -31,7 +31,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -62,11 +61,7 @@ fun rememberTrailSenseBack(): (() -> Unit)? {
     return LocalTrailSenseBack.current ?: rememberSystemBack()
 }
 
-/**
- * The top bar of an instrument: back arrow, title, actions, on [containerColor]. With [largeTitle] the title sits
- * large under the arrow like every [TrailSensePage] (the rule for instruments); without it, the small one-line bar
- * kept for full-bleed camera and light screens (Flashlight, Magnifier, QR, AR).
- */
+/** A single header leaves room for the live measurement and its controls. */
 @Composable
 fun TrailSenseInstrumentTopBar(
     title: String,
@@ -74,13 +69,12 @@ fun TrailSenseInstrumentTopBar(
     onBack: (() -> Unit)? = rememberTrailSenseBack(),
     containerColor: Color = MaterialTheme.colorScheme.surface,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
-    largeTitle: Boolean = false,
     subtitle: String? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     val titleContent: @Composable () -> Unit = {
         androidx.compose.foundation.layout.Column {
-            Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+            TrailSenseBarTitle(title)
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     subtitle,
@@ -106,25 +100,14 @@ fun TrailSenseInstrumentTopBar(
         navigationIconContentColor = contentColor,
         actionIconContentColor = contentColor
     )
-    if (largeTitle) {
-        androidx.compose.material3.MediumFlexibleTopAppBar(
-            modifier = modifier,
-            title = titleContent,
-            navigationIcon = navigation,
-            actions = actions,
-            windowInsets = LocalAppBarInsets.current,
-            colors = colors
-        )
-    } else {
-        TopAppBar(
-            modifier = modifier,
-            title = titleContent,
-            navigationIcon = navigation,
-            actions = actions,
-            windowInsets = LocalAppBarInsets.current,
-            colors = colors
-        )
-    }
+    TopAppBar(
+        modifier = modifier,
+        title = titleContent,
+        navigationIcon = navigation,
+        actions = actions,
+        windowInsets = LocalAppBarInsets.current,
+        colors = colors
+    )
 }
 
 /**
@@ -139,7 +122,6 @@ fun TrailSenseInstrumentScaffold(
     onBack: (() -> Unit)? = rememberTrailSenseBack(),
     containerColor: Color = MaterialTheme.colorScheme.surface,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
-    largeTitle: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable BoxScope.() -> Unit
 ) {
@@ -150,7 +132,6 @@ fun TrailSenseInstrumentScaffold(
                 onBack = onBack,
                 containerColor = containerColor,
                 contentColor = contentColor,
-                largeTitle = largeTitle,
                 actions = actions
             )
             Box(

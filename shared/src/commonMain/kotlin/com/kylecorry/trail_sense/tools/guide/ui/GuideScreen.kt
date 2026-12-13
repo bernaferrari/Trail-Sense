@@ -6,12 +6,17 @@ package com.kylecorry.trail_sense.tools.guide.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,9 +33,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kylecorry.trail_sense.main.getAppService
+import com.kylecorry.trail_sense.shared.coroutines.ioDispatcher
 import com.kylecorry.trail_sense.shared.generated.resources.*
 import com.kylecorry.trail_sense.shared.navigation.rememberSystemBack
 import com.kylecorry.trail_sense.shared.text.RawText
@@ -41,13 +46,11 @@ import com.kylecorry.trail_sense.shared.text.appPluralString
 import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.shared.views.compose.TrailSensePage
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
-import com.kylecorry.trail_sense.shared.coroutines.ioDispatcher
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * One user guide as an article: a book-shaped hero with the reading time, a contents strip that jumps to a section,
- * the introduction, then each section under a numbered heading in reading typography. Text is selectable.
+ * Keep section navigation available from the toolbar throughout the article.
  */
 @Composable
 fun GuideScreen(name: String, resource: RawText) {
@@ -63,12 +66,25 @@ fun GuideScreen(name: String, resource: RawText) {
         }
     }
 
-    // One question: how does this tool work? The guide's text answers it, as an article with its contents up front.
+    val visible = remember(sections) {
+        sections.orEmpty().filter { it.title != null || it.content.isNotBlank() }
+    }
+    val major = remember(visible) {
+        visible.withIndex().filter { it.value.title != null && (it.value.level ?: 2) <= 2 }
+    }
     TrailSensePage(
         title = name,
         onBack = { dispatcher?.invoke() },
         backLabel = appString(Res.string.back),
         state = listState,
+        actions = {
+            if (major.size >= 3) {
+                GuideContents(major) { index ->
+                    // The reading time is the only item before the article.
+                    scope.launch { listState.animateScrollToItem(index + 1) }
+                }
+            }
+        },
         modifier = Modifier.testTag("guide_scroll")
     ) {
         val loadedSections = sections
@@ -84,24 +100,12 @@ fun GuideScreen(name: String, resource: RawText) {
                 }
             }
         } else {
-            val visible = loadedSections.filter { it.title != null || it.content.isNotBlank() }
             val words = visible.sumOf { it.content.split(Regex("\\s+")).size }
-            val major = visible.filter { it.title != null && (it.level ?: 2) <= 2 }
             item(key = "hero") {
                 GuideHero(
-                    title = name,
                     minutes = (words / 200).coerceAtLeast(1),
                     sections = major.size
                 )
-            }
-            if (major.size >= 3) {
-                item(key = "contents") {
-                    GuideContents(major.mapNotNull { it.title }) { index ->
-                        val target = visible.indexOf(major[index])
-                        // Hero and contents come first.
-                        scope.launch { listState.animateScrollToItem(target + 2) }
-                    }
-                }
             }
             var number = 0
             visible.forEachIndexed { index, section ->
@@ -120,15 +124,15 @@ fun GuideScreen(name: String, resource: RawText) {
 
 /** The top bar already names the guide, so its top is one quiet line: how long it takes and how many sections. */
 @Composable
-private fun GuideHero(@Suppress("UNUSED_PARAMETER") title: String, minutes: Int, sections: Int) {
+private fun GuideHero(minutes: Int, sections: Int) {
     Text(
         listOfNotNull(
             appString(Res.string.sky_minutes_read, minutes),
             if (sections > 0) pluralSections(sections) else null
         ).joinToString(" · "),
-        style = MaterialTheme.typography.bodyLarge,
+        style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = TrailSenseSpacing.lg)
+        modifier = Modifier.padding(horizontal = TrailSenseSpacing.xs)
     )
 }
 
@@ -136,30 +140,21 @@ private fun GuideHero(@Suppress("UNUSED_PARAMETER") title: String, minutes: Int,
 private fun pluralSections(count: Int): String =
     appPluralString(Res.plurals.sky_sections, count, count)
 
-/** The guide's sections as tappable chips, numbered like their headings. */
 @Composable
-private fun GuideContents(titles: List<String>, onSelect: (Int) -> Unit) {
-    Column {
-        Text(
-            appString(Res.string.sky_in_this_guide),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = TrailSenseSpacing.lg, bottom = TrailSenseSpacing.sm)
-        )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm),
-            verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)
-        ) {
-            titles.forEachIndexed { index, title ->
-                // A jump to a section: a standard Material assist chip, numbered like the section it opens.
-                androidx.compose.material3.AssistChip(
-                    onClick = { onSelect(index) },
-                    label = {
-                        Text(
-                            "${index + 1}  $title",
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+private fun GuideContents(sections: List<IndexedValue<TextSection>>, onSelect: (Int) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { expanded = true }) {
+            Icon(Icons.AutoMirrored.Filled.List, appString(Res.string.sky_in_this_guide))
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            sections.forEachIndexed { number, section ->
+                DropdownMenuItem(
+                    text = { Text(section.value.title.orEmpty()) },
+                    leadingIcon = { Text((number + 1).toString()) },
+                    onClick = {
+                        expanded = false
+                        onSelect(section.index)
                     }
                 )
             }

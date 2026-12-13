@@ -265,10 +265,8 @@ fun FlashlightScreen(
     val isOn = flashlightMode != FlashlightMode.Off
 
     // One question: is the light on?
-    // The same medium title as the family's other tools.
     TrailSenseInstrumentScaffold(
         title = appString(Res.string.flashlight_title),
-        largeTitle = true,
         modifier = modifier
     ) {
         if (!hasFlashlight) {

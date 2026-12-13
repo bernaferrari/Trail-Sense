@@ -159,7 +159,7 @@ fun CalibrateAltimeterToolScreen() {
             )
         }
 
-        trailSenseSection("source", title = sourceTitle) {
+        trailSenseSection("source") {
             row { position ->
                 SettingsPickerRow(
                     label = sourceTitle,

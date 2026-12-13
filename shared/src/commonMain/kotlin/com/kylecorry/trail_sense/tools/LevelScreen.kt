@@ -176,7 +176,6 @@ fun LevelScreen(
 
     TrailSenseInstrumentScaffold(
         title = appString(Res.string.tool_bubble_level_title),
-        largeTitle = true,
         containerColor = screenColor,
         contentColor = inkColor,
         modifier = modifier

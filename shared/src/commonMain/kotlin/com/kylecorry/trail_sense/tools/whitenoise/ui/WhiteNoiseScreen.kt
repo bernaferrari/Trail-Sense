@@ -17,11 +17,11 @@ import kotlin.time.Duration.Companion.minutes
 import androidx.compose.ui.semantics.contentDescription
 import com.kylecorry.trail_sense.shared.icons.trail.BaselineStop24
 import com.kylecorry.trail_sense.shared.icons.trail.BaselinePlayArrow24
-import com.kylecorry.trail_sense.shared.icons.trail.Check
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupHeader
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseInputField
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.kylecorry.trail_sense.shared.icons.trail.TrailIcons
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseOptionGrid
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -36,14 +36,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.kylecorry.trail_sense.shared.views.compose.trailSenseGroupShape
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
@@ -109,7 +104,6 @@ fun WhiteNoiseScreen(
         )
     }
     var isRunning by remember { mutableStateOf(player.isRunning) }
-    var showSoundPicker by remember { mutableStateOf(false) }
     var useSleepTimer by remember {
         val stopTime = cache.getInstant(WhiteNoisePlayer.CACHE_KEY_OFF_TIME)
         mutableStateOf(stopTime != null && stopTime > kotlin.time.Clock.System.now())
@@ -204,26 +198,16 @@ fun WhiteNoiseScreen(
                 verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xxs)
             ) {
                 TrailSenseGroupHeader(appString(Res.string.tool_sound))
-                // Every sound one tap away instead of behind a dialog, as one quiet list with the chosen one checked.
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xxs),
-                    modifier = Modifier.selectableGroup()
-                ) {
-                    soundTypes.forEachIndexed { index, sound ->
-                        SoundTile(
-                            label = sound.second,
-                            selected = sound.first == selectedSound,
-                            shape = trailSenseGroupShape(TrailSenseGroupPosition.at(index, soundTypes.size)),
-                            onClick = {
-                                if (sound.first != selectedSound) {
-                                    selectedSound = sound.first
-                                    cache.putLong(WhiteNoisePlayer.CACHE_KEY_SLEEP_SOUND_ID, sound.first.id)
-                                    stopWhiteNoise()
-                                }
-                            }
-                        )
+                TrailSenseOptionGrid(
+                    options = soundTypes.map { (id, name) -> TrailSenseChoice(id, name) },
+                    selected = selectedSound,
+                    maxColumns = 2,
+                    onSelect = { sound ->
+                        selectedSound = sound
+                        cache.putLong(WhiteNoisePlayer.CACHE_KEY_SLEEP_SOUND_ID, sound.id)
+                        stopWhiteNoise()
                     }
-                }
+                )
                 Spacer(Modifier.height(TrailSenseSpacing.lg))
                 TrailSenseSwitchRow(
                     label = appString(Res.string.sleep_timer),
@@ -325,7 +309,7 @@ private fun PlayControl(
         color = MaterialTheme.colorScheme.primary,
         contentColor = MaterialTheme.colorScheme.onPrimary,
         modifier = Modifier
-            .size(144.dp)
+            .size(104.dp)
             .trailSensePressScale(interactions)
             .semantics {
                 this.contentDescription = contentDescription
@@ -338,50 +322,8 @@ private fun PlayControl(
                     if (isRunning) TrailIcons.BaselineStop24 else TrailIcons.BaselinePlayArrow24
                 ),
                 contentDescription = null,
-                modifier = Modifier.size(56.dp)
+                modifier = Modifier.size(44.dp)
             )
-        }
-    }
-}
-
-/**
- * A sound as a quiet list row: just its name (the icons said nothing the names don't), the chosen one in the
- * selection fill with a check.
- */
-@Composable
-private fun SoundTile(
-    label: String,
-    selected: Boolean,
-    shape: androidx.compose.ui.graphics.Shape,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit
-) {
-    val scheme = MaterialTheme.colorScheme
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
-        shape = shape,
-        color = if (selected) scheme.secondaryContainer else scheme.surfaceContainer,
-        contentColor = if (selected) scheme.onSecondaryContainer else scheme.onSurface
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = TrailSenseSpacing.lg, vertical = TrailSenseSpacing.md),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                label,
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f)
-            )
-            if (selected) {
-                Icon(
-                    rememberVectorPainter(TrailIcons.Check),
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
         }
     }
 }

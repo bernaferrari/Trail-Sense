@@ -5,10 +5,10 @@ import com.kylecorry.trail_sense.shared.generated.resources.*
 import com.kylecorry.trail_sense.shared.text.SystemString
 import com.kylecorry.trail_sense.shared.text.systemString
 import com.kylecorry.trail_sense.shared.views.compose.AppHost
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseHint
 import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.shared.text.AppStrings
 import com.kylecorry.trail_sense.shared.text.LocalAppStrings
-import com.kylecorry.trail_sense.shared.dialogs.oneTimeSnackbar
 
 import com.kylecorry.trail_sense.shared.views.compose.chartHeight
 
@@ -124,7 +124,6 @@ import com.kylecorry.trail_sense.tools.augmented_reality.ui.openAugmentedReality
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolCatalog
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolIds
 import androidx.lifecycle.LifecycleOwner
-import com.kylecorry.trail_sense.shared.dialogs.oneTimeSnackbar
 import com.kylecorry.trail_sense.shared.sensors.gps.CachedLocationGPS
 import com.kylecorry.trail_sense.shared.views.LocalErrorBanner
 import kotlin.time.Clock
@@ -181,11 +180,6 @@ fun AstronomyToolScreen(
 
     LifecycleResumeEffect(viewModel) {
         viewModel.onResume()
-        Alerts.oneTimeSnackbar(
-            host,
-            strings.get(Res.string.tap_sun_moon_hint),
-            "cache_tap_sun_moon_shown"
-        )
         onPauseOrDispose { viewModel.onPause() }
     }
 
@@ -964,7 +958,10 @@ private fun AstronomyScreen(
         val others = astronomyItems.filter { it.id != SUN_ITEM_ID }
         if (sun != null && seeker == null) {
             item(key = "sun") {
-                AstronomyDetailRow(sun, TrailSenseGroupPosition.Single)
+                Column(verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)) {
+                    AstronomyDetailRow(sun, TrailSenseGroupPosition.Single)
+                    TrailSenseHint("cache_tap_sun_moon_shown", appString(Res.string.tap_sun_moon_hint))
+                }
             }
         }
 

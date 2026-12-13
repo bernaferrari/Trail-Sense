@@ -10,7 +10,6 @@ import com.kylecorry.trail_sense.test_utils.AutomationLibrary.input
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.isVisible
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.longClick
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.not
-import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollUntil
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.scrollToEnd
 import com.kylecorry.trail_sense.test_utils.AutomationLibrary.string
 import com.kylecorry.trail_sense.test_utils.TestUtils.back
@@ -47,9 +46,15 @@ class ToolsTabTest : ToolTestBase(0L) {
     private fun canOpenSettings() {
         click(desc(string(R.string.settings)))
         hasText(string(R.string.units), exact = true)
-        scrollUntil { click(string(R.string.appearance), exact = true) }
+        input(searchBox, "zzzzzz", closeKeyboardOnCompletion = true)
+        hasText(string(R.string.no_results))
+        input(searchBox, string(R.string.appearance).take(4), closeKeyboardOnCompletion = true)
+        not { hasText(string(R.string.units), exact = true) }
+        click(string(R.string.appearance), exact = true)
         hasText(string(R.string.theme_light), exact = true)
         back()
+        click(desc(string(R.string.paths_clear_search)))
+        hasText(string(R.string.units), exact = true)
         back()
     }
 
@@ -102,6 +107,8 @@ class ToolsTabTest : ToolTestBase(0L) {
     private fun canOpenToolUserGuide() {
         longClick(string(R.string.flashlight_title))
         click(string(R.string.tool_user_guide_title))
+        click(desc(string(R.string.sky_in_this_guide)))
+        click("SOS")
         hasText("SOS")
         back(false)
     }

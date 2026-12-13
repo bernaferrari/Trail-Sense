@@ -72,7 +72,6 @@ import com.kylecorry.trail_sense.shared.FormatService
 import com.kylecorry.trail_sense.shared.UserPreferences
 import com.kylecorry.trail_sense.shared.dialogs.Alerts
 import com.kylecorry.trail_sense.shared.dialogs.Pickers
-import com.kylecorry.trail_sense.shared.dialogs.oneTimeSnackbar
 import com.kylecorry.trail_sense.shared.generated.resources.*
 import com.kylecorry.trail_sense.shared.icons.trail.*
 import com.kylecorry.trail_sense.shared.morse.ISignalingDevice
@@ -240,14 +239,6 @@ fun TrailSenseDestinationHost.SharedDestinationContent(
                 pinnedTools = pinnedTools,
                 keywordReader = rawTexts,
                 quickActions = emptyList(),
-                onShowLongPressHint = {
-                    Alerts.oneTimeSnackbar(
-                        host,
-                        strings.get(Res.string.tool_long_press_hint_toast),
-                        "tools_long_press_notice_shown",
-                        short = false
-                    )
-                },
                 onToolClick = { navigator.navigate(it.route) },
                 onToolLongClick = { tool, model ->
                     val pinLabel = strings.get(if (model.isPinned(tool.id)) Res.string.unpin else Res.string.pin)

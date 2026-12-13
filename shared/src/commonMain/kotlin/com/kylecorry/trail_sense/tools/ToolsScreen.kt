@@ -2,19 +2,13 @@
 
 package com.kylecorry.trail_sense.tools.tools.ui
 
-
-import com.kylecorry.trail_sense.shared.text.LocalAppStrings
-import com.kylecorry.trail_sense.shared.text.RawTextReader
-import com.kylecorry.trail_sense.shared.text.appString
-import com.kylecorry.trail_sense.shared.generated.resources.*
-
-import com.kylecorry.trail_sense.shared.quickactions.ComposeQuickActionButtonView
-import androidx.compose.ui.platform.testTag
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
@@ -38,17 +32,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import com.kylecorry.trail_sense.shared.generated.resources.*
+import com.kylecorry.trail_sense.shared.quickactions.ComposeQuickActionButtonView
+import com.kylecorry.trail_sense.shared.text.LocalAppStrings
+import com.kylecorry.trail_sense.shared.text.RawTextReader
+import com.kylecorry.trail_sense.shared.text.appString
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseEmptyState
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupHeader
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseGroupPosition
+import com.kylecorry.trail_sense.shared.views.compose.TrailSenseHint
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseListItem
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseSpacing
-import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolDescriptor
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseTile
 import com.kylecorry.trail_sense.shared.views.compose.TrailSenseTileGrid
+import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolDescriptor
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolKeywordLoader
 import com.kylecorry.trail_sense.tools.tools.infrastructure.ToolSearch
 import com.kylecorry.trail_sense.tools.tools.ui.sort.CategoricalToolSort
@@ -61,7 +65,6 @@ import kotlinx.coroutines.launch
 fun <T : ToolDescriptor> ToolsScreen(
     tools: List<T>,
     keywordReader: RawTextReader,
-    onShowLongPressHint: () -> Unit,
     pinnedToolIds: List<Long>,
     quickActions: List<ComposeQuickActionButtonView> = emptyList(),
     onToolClick: (T) -> Unit,
@@ -81,8 +84,6 @@ fun <T : ToolDescriptor> ToolsScreen(
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
     var filter by rememberSaveable { mutableStateOf("") }
-
-    LaunchedEffect(Unit) { onShowLongPressHint() }
 
     DisposableEffect(onSearchFocusRequestChanged, keyboard) {
         onSearchFocusRequestChanged?.invoke {
@@ -108,45 +109,38 @@ fun <T : ToolDescriptor> ToolsScreen(
         pinnedToolIds.mapNotNull { id -> allTools.firstOrNull { it.id == id } }
     }
 
+    val title = appString(Res.string.tools)
+    val visibleActions = quickActions.filter { it.isVisible }
+    val inHeader = actionsFitHeader(title, visibleActions.size, onSettingsClick != null)
+
     com.kylecorry.trail_sense.shared.views.compose.TrailSensePage(
-        title = appString(Res.string.tools),
+        title = title,
         onBack = null,
         modifier = modifier,
         state = listState,
         compactHeader = true,
         actions = {
-            if (onSettingsClick != null) {
-                IconButton(onClick = onSettingsClick) {
-                    Icon(Icons.Rounded.Settings, contentDescription = appString(Res.string.settings))
-                }
-            }
+            ToolBarActions(if (inHeader) visibleActions else emptyList(), onSettingsClick)
         }
     ) {
         item("search") {
-            com.kylecorry.trail_sense.shared.views.compose.TrailSenseSearchBar(
-                value = filter,
-                onValueChange = { filter = it },
-                placeholder = appString(Res.string.search_tools),
-                clearContentDescription = appString(Res.string.clouds_clear),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusRequester(searchFocusRequester)
-            )
-        }
-
-        if (!isSearching && quickActions.isNotEmpty()) {
-            item("quick_actions") {
-                FlowRow(
+            Column(verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)) {
+                com.kylecorry.trail_sense.shared.views.compose.TrailSenseSearchBar(
+                    value = filter,
+                    onValueChange = { filter = it },
+                    placeholder = appString(Res.string.search_tools),
+                    clearContentDescription = appString(Res.string.clouds_clear),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("tool_quick_actions"),
-                    horizontalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)
-                ) {
-                    quickActions.forEach { it.Content() }
+                        .focusRequester(searchFocusRequester)
+                )
+                if (!isSearching) {
+                    TrailSenseHint("tools_long_press_notice_shown", appString(Res.string.tool_long_press_hint_toast))
                 }
             }
         }
+
+        if (!inHeader && !isSearching) quickActionRow(visibleActions)
 
         if (isSearching) {
             if (results.isEmpty()) {
@@ -154,7 +148,7 @@ fun <T : ToolDescriptor> ToolsScreen(
                     TrailSenseEmptyState(
                         icon = Icons.Rounded.Search,
                         title = appString(Res.string.no_results),
-                        modifier = Modifier.fillParentMaxHeight(0.9f)
+                        compact = true
                     )
                 }
             } else {
@@ -212,3 +206,50 @@ private fun <T : ToolDescriptor> ToolRows(
     }
 }
 
+@Composable
+private fun actionsFitHeader(title: String, count: Int, hasSettings: Boolean): Boolean {
+    val titleWidth = rememberTextMeasurer().measure(title, MaterialTheme.typography.titleLarge, maxLines = 1).size.width
+    val actionsWidth = with(LocalDensity.current) {
+        // Include the title gutters, the gap before Settings and the Settings button itself.
+        (48.dp * count + 40.dp + if (hasSettings) 48.dp else 0.dp).roundToPx()
+    }
+    return titleWidth + actionsWidth <= LocalWindowInfo.current.containerSize.width
+}
+
+@Composable
+private fun ToolBarActions(actions: List<ComposeQuickActionButtonView>, onSettingsClick: (() -> Unit)?) {
+    if (actions.isNotEmpty()) {
+        Row(Modifier.testTag("tool_quick_actions")) {
+            actions.forEach {
+                it.Content(
+                    modifier = Modifier.size(48.dp),
+                    offContainerColor = Color.Transparent,
+                    offContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+    if (onSettingsClick != null) {
+        IconButton(onClick = onSettingsClick) {
+            Icon(Icons.Rounded.Settings, contentDescription = appString(Res.string.settings))
+        }
+    }
+}
+
+private fun LazyListScope.quickActionRow(
+    visibleActions: List<ComposeQuickActionButtonView>
+) {
+    if (visibleActions.isNotEmpty()) {
+        item("quick_actions") {
+            FlowRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("tool_quick_actions"),
+                horizontalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.sm)
+            ) {
+                visibleActions.forEach { it.Content() }
+            }
+        }
+    }
+}

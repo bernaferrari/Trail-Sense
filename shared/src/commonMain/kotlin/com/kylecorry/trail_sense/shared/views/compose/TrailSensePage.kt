@@ -5,6 +5,9 @@
 
 package com.kylecorry.trail_sense.shared.views.compose
 
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -70,6 +73,20 @@ internal val LocalAppBarInsets = staticCompositionLocalOf { WindowInsets(0) }
 /** The screen's bottom safe area when no navigation bar holds the content above it. */
 internal val LocalScreenBottomInsets = staticCompositionLocalOf { WindowInsets(0) }
 
+/** Fit translated headings within the space left by the actual navigation and action buttons. */
+@Composable
+internal fun TrailSenseBarTitle(title: String) {
+    val size = LocalTextStyle.current.fontSize
+    Text(
+        title,
+        fontWeight = FontWeight.SemiBold,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(16.sp, size),
+        modifier = Modifier.semantics { heading() }
+    )
+}
+
 /**
  * A screen's title bar for screens that don't scroll as a page (instruments, maps, lists with their own scrolling):
  * a back arrow when there is somewhere to go back to, the title, and actions.
@@ -87,7 +104,7 @@ fun TrailSenseTopBar(
         modifier = modifier,
         title = {
             Column {
-                Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+                TrailSenseBarTitle(title)
                 if (subtitle != null) {
                     Text(
                         subtitle,
@@ -159,7 +176,7 @@ fun TrailSensePage(
         floatingActionButton = floatingActionButton,
         topBar = {
             val titleContent: @Composable () -> Unit = {
-                Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+                TrailSenseBarTitle(title)
             }
             val subtitleContent: (@Composable () -> Unit)? = subtitle?.let { { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) } }
             val navigation: @Composable () -> Unit = {
@@ -396,6 +413,7 @@ fun RowScope.TrailSenseChoiceContent(label: String, icon: ImageVector?, checked:
         label,
         style = MaterialTheme.typography.labelLarge,
         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        autoSize = TextAutoSize.StepBased(12.sp, MaterialTheme.typography.labelLarge.fontSize),
         maxLines = 2,
         overflow = TextOverflow.Ellipsis
     )

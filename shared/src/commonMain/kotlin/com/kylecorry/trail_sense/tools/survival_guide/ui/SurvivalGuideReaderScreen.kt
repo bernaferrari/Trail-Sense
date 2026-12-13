@@ -160,7 +160,7 @@ fun SurvivalGuideReaderScreen(
         }
 
         item(key = "hero") {
-            ReaderHero(chapter, sections = blocks.sumOf { (it as? ReaderBlock.Sections)?.groups?.size ?: 0 })
+            ReaderHero(sections = blocks.sumOf { (it as? ReaderBlock.Sections)?.groups?.size ?: 0 })
         }
 
         var sectionNumber = 0
@@ -251,7 +251,7 @@ private fun ReaderSection(
                 text = title,
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = if (expanded) FontWeight.SemiBold else FontWeight.Medium,
+                fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Icon(
@@ -322,12 +322,12 @@ private fun buildSectionMarkdown(sections: List<TextSection>): String {
  * The top of a chapter: the top bar already names it, so only how many sections it holds, as one quiet line.
  */
 @Composable
-private fun ReaderHero(@Suppress("UNUSED_PARAMETER") chapter: Chapter, sections: Int) {
+private fun ReaderHero(sections: Int) {
     if (sections <= 0) return
     Text(
         appPluralString(Res.plurals.sky_sections, sections, sections),
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = TrailSenseSpacing.lg)
+        modifier = Modifier.padding(horizontal = TrailSenseSpacing.xs)
     )
 }

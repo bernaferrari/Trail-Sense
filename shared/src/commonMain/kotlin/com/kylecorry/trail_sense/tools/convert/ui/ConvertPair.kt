@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
@@ -38,6 +40,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +57,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import org.jetbrains.compose.resources.stringResource
@@ -162,7 +166,7 @@ fun ConvertRow(
         verticalArrangement = Arrangement.Center,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 128.dp)
+            .heightIn(min = 112.dp)
             .graphicsLayer { this.alpha = alpha }
             .clip(trailSenseGroupShape(position))
             .background(field)
@@ -181,8 +185,8 @@ fun ConvertRow(
             .padding(
                 start = if (leaveRoomForSwap) 88.dp else TrailSenseSpacing.lg,
                 end = TrailSenseSpacing.screen,
-                top = TrailSenseSpacing.md,
-                bottom = TrailSenseSpacing.md
+                top = TrailSenseSpacing.sm,
+                bottom = TrailSenseSpacing.sm
             )
     ) {
         if (unit != null) {
@@ -219,7 +223,7 @@ fun ConvertRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = TrailSenseSpacing.sm),
+                .padding(top = TrailSenseSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
             content = content
         )
@@ -343,7 +347,12 @@ fun <T> ConvertUnitGrid(
     modifier: Modifier = Modifier,
     columns: Int = 3
 ) {
-    val gap = TrailSenseSpacing.xs + TrailSenseSpacing.xxs
+    val gap = TrailSenseSpacing.xs
+    val currentUnit = remember { BringIntoViewRequester() }
+    var placed by remember(selected) { mutableStateOf(false) }
+    LaunchedEffect(selected, placed) {
+        if (placed) currentUnit.bringIntoView()
+    }
     Column(
         verticalArrangement = Arrangement.spacedBy(gap),
         modifier = modifier
@@ -363,6 +372,10 @@ fun <T> ConvertUnitGrid(
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = if (option.symbol != null) 64.dp else 56.dp)
+                            .then(
+                                if (checked) Modifier.bringIntoViewRequester(currentUnit).onPlaced { placed = true }
+                                else Modifier
+                            )
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             if (option.symbol != null) {

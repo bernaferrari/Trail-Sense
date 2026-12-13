@@ -675,7 +675,6 @@ private fun ClinometerHost(
     val scheme = MaterialTheme.colorScheme
     TrailSenseInstrumentScaffold(
         title = stringResource(R.string.clinometer_title),
-        largeTitle = true,
         modifier = modifier
     ) {
         // Tap or hold anywhere below the bar to lock the reading, as before.

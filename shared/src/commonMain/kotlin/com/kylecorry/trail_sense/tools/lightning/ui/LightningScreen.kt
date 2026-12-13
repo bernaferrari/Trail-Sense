@@ -61,7 +61,10 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import com.kylecorry.trail_sense.shared.views.compose.rememberSystemAnimationsEnabled
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -359,12 +362,16 @@ private fun StormSky(
         fontFeatureSettings = "tnum",
         fontWeight = FontWeight.SemiBold
     )
-    val rolling by rememberInfiniteTransition(label = "sound").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(1200, easing = LinearEasing), RepeatMode.Restart),
-        label = "roll"
-    )
+    val rolling = if (stage == StrikeStage.Counting && rememberSystemAnimationsEnabled()) {
+        rememberInfiniteTransition(label = "sound").animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(1200, easing = LinearEasing), RepeatMode.Restart),
+            label = "roll"
+        ).value
+    } else 0f
+    val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val diameter = (windowHeight * 0.32f).coerceIn(192.dp, 288.dp)
     val description = value?.let { "$it $unit" } ?: appString(Res.string.lightning_hint_flash)
     // The sky is the button too: it presses in under the finger and ripples, then springs back.
     val interaction = remember { MutableInteractionSource() }
@@ -378,7 +385,7 @@ private fun StormSky(
     Box(
         modifier = Modifier
             .padding(vertical = TrailSenseSpacing.sm)
-            .widthIn(max = 320.dp)
+            .widthIn(max = diameter)
             .fillMaxWidth()
             .aspectRatio(1f)
             .graphicsLayer {
@@ -402,6 +409,10 @@ private fun StormSky(
             val perMeter = radius / sky
             // The face, lit by the flash.
             drawCircle(lerp(face, scheme.primaryContainer, flash), radius)
+            if (stage == StrikeStage.Ready) {
+                drawCircle(accent.copy(alpha = 0.22f), radius * 0.80f, style = Stroke(1.dp.toPx()))
+                drawCircle(accent.copy(alpha = 0.12f), radius * 0.58f)
+            }
 
             // The danger zone appears only as the sound nears it, and stays for the verdict; red when the strike
             // landed inside it.
@@ -464,7 +475,7 @@ private fun StormSky(
                     val padY = 4.dp.toPx()
                     val w = text.size.width + padX * 2
                     val h = text.size.height + padY * 2
-                    val y = (center.y - r).coerceAtMost(center.y - 36.dp.toPx())
+                    val y = (center.y - r).coerceAtMost(center.y - 36.dp.toPx()).coerceAtLeast(h / 2f + 8.dp.toPx())
                     val topLeft = Offset(center.x - w / 2f, y - h / 2f)
                     drawRoundRect(
                         pill,

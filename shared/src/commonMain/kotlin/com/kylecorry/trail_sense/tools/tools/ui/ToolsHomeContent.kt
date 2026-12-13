@@ -16,7 +16,6 @@ fun <T : ToolDescriptor> ToolsHomeContent(
     pinnedTools: PinnedToolManager,
     keywordReader: RawTextReader,
     quickActions: List<ComposeQuickActionButtonView>,
-    onShowLongPressHint: () -> Unit,
     onToolClick: (T) -> Unit,
     onToolLongClick: (T, ToolsHomeViewModel) -> Unit,
     onSettingsClick: (() -> Unit)?,
@@ -31,7 +30,6 @@ fun <T : ToolDescriptor> ToolsHomeContent(
     ToolsScreen(
         tools = tools,
         keywordReader = keywordReader,
-        onShowLongPressHint = onShowLongPressHint,
         pinnedToolIds = model.pinnedToolIds,
         quickActions = quickActions,
         onToolClick = onToolClick,

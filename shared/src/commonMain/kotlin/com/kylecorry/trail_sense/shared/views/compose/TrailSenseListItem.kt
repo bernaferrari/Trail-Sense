@@ -5,6 +5,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,14 +36,9 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 /**
- * The family's list row. Every grouped list follows this spec:
- * - 16 dp side padding, 12 dp top and bottom; at least 56 dp tall with one line, 72 dp with a supporting line.
- * - An optional leading icon in a 40 dp, 12 dp-radius tile tinted 10% primary (the family's well). Use icons only when they differ in
- *   meaning; if every row would get the same icon, pass none.
- * - Title in titleMedium onSurface; one supporting line in bodyMedium onSurfaceVariant (at most two lines).
- * - At most one trailing element: either [trailingText] (a short value, bodyLarge onSurfaceVariant) or [trailing]
- *   (one switch, icon button or chevron), never both.
- * - State colour comes from the caller only for real meaning: error for danger, tertiary for attention.
+ * A grouped row with an optional icon, a label and supporting text. One-line rows are at
+ * least 56 dp tall. Rows with a summary start at 72 dp and grow with [subtitleMaxLines].
+ * Pass a [trailing] control or a [trailingText] value. Values wrap below the label when needed.
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -61,7 +57,8 @@ fun TrailSenseListItem(
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     // Off by default: in a LazyColumn this would re-fire every time a row scrolls
     // back into view, which reads as jank. Opt in for short, static lists only.
-    animateEntrance: Boolean = false
+    animateEntrance: Boolean = false,
+    subtitleMaxLines: Int = 2
 ) {
     var visible by remember { mutableStateOf(!animateEntrance) }
 
@@ -126,37 +123,68 @@ fun TrailSenseListItem(
                 Spacer(Modifier.width(TrailSenseSpacing.md))
             }
 
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xxs)
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                if (subtitle != null) {
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            if (trailingText != null) {
-                Spacer(Modifier.width(TrailSenseSpacing.md))
-                Text(
-                    text = trailingText,
-                    style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1
-                )
-            } else if (trailing != null) {
+            ListItemText(
+                title, subtitle, subtitleMaxLines, trailingText,
+                interactive = onClick != null,
+                modifier = Modifier.weight(1f)
+            )
+            if (trailingText == null && trailing != null) {
                 Spacer(Modifier.width(TrailSenseSpacing.md))
                 trailing()
+            }
+        }
+    }
+}
+
+@Composable
+private fun ListItemText(
+    title: String,
+    subtitle: String?,
+    subtitleMaxLines: Int,
+    trailingText: String?,
+    interactive: Boolean,
+    modifier: Modifier
+) {
+    // A long value belongs on its own line before it crowds out the row title.
+    if (trailingText != null && subtitle == null) {
+        FlowRow(
+            modifier = modifier,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xxs)
+        ) {
+            Text(
+                title,
+                modifier = Modifier.padding(end = TrailSenseSpacing.md),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                trailingText,
+                style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
+                color = if (interactive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    } else {
+        Column(
+            modifier = modifier,
+            verticalArrangement = Arrangement.spacedBy(TrailSenseSpacing.xxs)
+        ) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            if (subtitle != null) {
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = subtitleMaxLines,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            if (trailingText != null) {
+                Text(
+                    trailingText,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }

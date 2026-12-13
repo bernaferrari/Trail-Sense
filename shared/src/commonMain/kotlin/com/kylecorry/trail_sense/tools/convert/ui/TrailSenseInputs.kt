@@ -36,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -94,7 +96,7 @@ fun TrailSenseInputField(
     TextField(
         value = value,
         onValueChange = onValueChange,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().pickerAction(enabled, onClick),
         label = { Text(label) },
         enabled = enabled,
         readOnly = onClick != null,
@@ -199,10 +201,10 @@ private fun trailSenseInputColors(inCard: Boolean = false): TextFieldColors {
         MaterialTheme.colorScheme.surfaceContainer
     }
     return TextFieldDefaults.colors(
-        focusedContainerColor = container,
+        focusedContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
         unfocusedContainerColor = container,
         disabledContainerColor = container,
-        errorContainerColor = container,
+        errorContainerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f),
         focusedIndicatorColor = Color.Transparent,
         unfocusedIndicatorColor = Color.Transparent,
         disabledIndicatorColor = Color.Transparent,
@@ -272,6 +274,16 @@ fun <T> TrailSenseOptionsDialog(
                     Text(name, style = MaterialTheme.typography.bodyLarge)
                 }
             }
+        }
+    }
+}
+
+private fun Modifier.pickerAction(enabled: Boolean, open: (() -> Unit)?): Modifier {
+    if (!enabled || open == null) return this
+    return semantics {
+        onClick {
+            open()
+            true
         }
     }
 }

@@ -1,6 +1,5 @@
 package com.kylecorry.trail_sense.settings.ui
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -102,14 +101,14 @@ fun SettingsSwitchRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 72.dp)
+                .heightIn(min = if (summary == null) 56.dp else 72.dp)
                 .toggleable(
                     value = checked,
                     enabled = enabled,
                     role = Role.Switch,
                     onValueChange = onCheckedChange
                 )
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = TrailSenseSpacing.lg, vertical = if (summary == null) TrailSenseSpacing.sm else TrailSenseSpacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (icon != null) {
@@ -154,19 +153,15 @@ fun SettingsActionRow(
     TrailSenseListItem(
         title = label,
         subtitle = summary,
+        subtitleMaxLines = Int.MAX_VALUE,
         icon = icon?.let { androidx.compose.ui.graphics.vector.rememberVectorPainter(it) },
         trailing = trailing ?: {
-            Box(
-                modifier = Modifier.size(TrailSenseSize.minimumTouchTarget),
-                contentAlignment = Alignment.Center
-            ) {
-                // The row is the button and already reads its label; the chevron is decoration.
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                modifier = Modifier.size(TrailSenseSize.compactIcon),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         },
         onClick = if (enabled) onClick else null,
         animateEntrance = false,
@@ -186,6 +181,7 @@ fun SettingsInfoRow(
     TrailSenseListItem(
         title = label,
         subtitle = summary,
+        subtitleMaxLines = Int.MAX_VALUE,
         onClick = null,
         animateEntrance = false,
         position = position,
@@ -203,14 +199,13 @@ fun SettingsPickerRow(
     position: TrailSenseGroupPosition = SettingsInnerPosition,
     icon: androidx.compose.ui.graphics.vector.ImageVector? = null
 ) {
-    SettingsActionRow(
-        label = label,
-        summary = selected,
-        onClick = onClick,
-        modifier = modifier,
-        enabled = enabled,
+    TrailSenseListItem(
+        title = label,
+        trailingText = selected,
+        onClick = if (enabled) onClick else null,
+        modifier = modifier.alpha(if (enabled) 1f else 0.55f),
         position = position,
-        icon = icon
+        icon = icon?.let { androidx.compose.ui.graphics.vector.rememberVectorPainter(it) }
     )
 }
 
@@ -314,7 +309,7 @@ fun SettingsSliderRow(
     }
 }
 
-/** WiFi Weakspot's row icon: a 40 dp Cookie6 in a 12% primary tint, the glyph in primary. */
+/** Use the same leading icon as the settings directory. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsRowIcon(icon: androidx.compose.ui.graphics.vector.ImageVector) {
