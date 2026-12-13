@@ -14,7 +14,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,13 +55,10 @@ class NorthReferenceBadgeState() {
         if (!isVisible) {
             return
         }
-        val text = when {
-            !showLabel -> null
-            useTrueNorth -> getAppService<AppStrings>().get(Res.string.true_north)
-            else -> getAppService<AppStrings>().get(Res.string.magnetic_north)
-        }
+        val text = getAppService<AppStrings>().get(
+            if (useTrueNorth) Res.string.true_north else Res.string.magnetic_north
+        )
 
-        // A tonal pill (the app's own theme, not a fixed one), so the reference reads as a chip, not a stray glyph.
         Surface(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -72,18 +74,32 @@ class NorthReferenceBadgeState() {
                     onClick = { showDescription() }
                 )
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = if (text != null) 12.dp else 8.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(
-                    imageVector = formatter.getCompassReferenceIcon(useTrueNorth),
-                    contentDescription = text,
-                    modifier = Modifier.size(16.dp)
-                )
-                if (text != null) {
-                    Text(text = text, style = MaterialTheme.typography.labelLarge)
+            BoxWithConstraints(contentAlignment = Alignment.Center) {
+                // Give the reference name priority when the toolbar is crowded.
+                val hasLabel = showLabel && maxWidth >= 60.dp
+                val hasIcon = !hasLabel || maxWidth >= 88.dp
+                Row(
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    if (hasIcon) {
+                        Icon(
+                            imageVector = formatter.getCompassReferenceIcon(useTrueNorth),
+                            contentDescription = if (hasLabel) null else text,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                    if (hasLabel) {
+                        Text(
+                            text = text,
+                            style = MaterialTheme.typography.labelLarge,
+                            textAlign = TextAlign.Center,
+                            autoSize = TextAutoSize.StepBased(10.sp, MaterialTheme.typography.labelLarge.fontSize),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }

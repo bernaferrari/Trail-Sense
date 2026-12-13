@@ -17,8 +17,11 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
@@ -45,7 +48,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.kylecorry.trail_sense.shared.views.compose.LocalScreenBottomInsets
 
 class MainBottomNavigationState {
@@ -168,7 +173,7 @@ fun MainAdaptiveNavigation(
                             onClick = { onItemClick(item.route) },
                             icon = { ItemIcon(item, selected) },
                             label = if (state.showAllLabels || !state.useCompactMode || selected) {
-                                { Text(item.title, maxLines = 1) }
+                                { NavigationLabel(item.title) }
                             } else {
                                 null
                             },
@@ -189,7 +194,7 @@ fun MainAdaptiveNavigation(
                             enabled = state.isEnabled,
                             onClick = { onItemClick(item.route) },
                             icon = { ItemIcon(item, selected) },
-                            label = { Text(item.title, maxLines = 1) },
+                            label = { NavigationLabel(item.title) },
                             railExpanded = false,
                             modifier = Modifier.longPress(item)
                         )
@@ -205,4 +210,16 @@ fun MainAdaptiveNavigation(
             }
         }
     }
+}
+
+/** Fit longer labels to their tab while letting shorter names use the full system text scale. */
+@Composable
+private fun NavigationLabel(title: String) {
+    Text(
+        text = title,
+        modifier = Modifier.padding(horizontal = 2.dp),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(10.sp, LocalTextStyle.current.fontSize)
+    )
 }
