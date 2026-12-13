@@ -227,15 +227,12 @@ class ToolPackingListTest : ToolTestBase(ToolIds.PACKING_LISTS) {
 
     private fun canExportPack() {
         clickToolbarMenuItem(string(R.string.export))
-        // TODO: Figure out how to click save
-//            viewWithText("SAVE").click()
-        // Pressing back is needed sometimes to close the drive selector
-        backUntil {
-            hasText("test-pack-2.csv")
-        }
+        // Wait for Android's file picker before pressing Back, which cancels the export.
+        hasText("test-pack-2.csv", waitForTime = 15000L)
         backUntil {
             hasText("Test Pack 2")
         }
+        not { hasText(string(R.string.export_failed)) }
     }
 
     private fun canShowPackList() {

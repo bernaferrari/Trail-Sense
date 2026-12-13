@@ -6,6 +6,7 @@ import com.kylecorry.luna.text.slugify
 import com.kylecorry.trail_sense.R
 import com.kylecorry.trail_sense.shared.commands.generic.Command
 import com.kylecorry.trail_sense.shared.dialogs.Alerts
+import com.kylecorry.trail_sense.shared.io.CsvExportResult
 import com.kylecorry.trail_sense.shared.views.compose.ScreenEffects
 import com.kylecorry.trail_sense.tools.packs.domain.Pack
 import com.kylecorry.trail_sense.tools.packs.domain.PackItem
@@ -34,11 +35,10 @@ class ExportPackingListCommand(
             Alerts.withLoading(context, context.getString(R.string.loading)) {
                 items = repo.getItemsFromPackAsync(value.id)
             }
-            val exported = exportService.export(items, "${value.name.slugify()}.csv")
-            if (exported) {
-                effects.showMessage(context.getString(R.string.exported))
-            } else {
-                effects.showMessage(context.getString(R.string.export_failed))
+            when (exportService.exportWithResult(items, "${value.name.slugify()}.csv")) {
+                CsvExportResult.Saved -> effects.showMessage(context.getString(R.string.exported))
+                CsvExportResult.Failed -> effects.showMessage(context.getString(R.string.export_failed))
+                CsvExportResult.Cancelled -> Unit
             }
         }
     }

@@ -5,6 +5,7 @@ import com.kylecorry.andromeda.core.system.IntentResultRetriever
 import com.kylecorry.luna.text.toDoubleCompat
 import com.kylecorry.sol.units.Weight
 import com.kylecorry.sol.units.WeightUnits
+import com.kylecorry.trail_sense.shared.io.CsvExportResult
 import com.kylecorry.trail_sense.shared.io.CsvIOService
 import com.kylecorry.trail_sense.shared.io.ExternalUriService
 import com.kylecorry.trail_sense.shared.io.IOService
@@ -23,10 +24,11 @@ class LighterPackIOService(uriPicker: UriPicker, uriService: UriService) :
 
     private val csvService = CsvIOService(uriPicker, uriService)
 
-    override suspend fun export(data: List<PackItem>, filename: String): Boolean {
-        val csv = toCsv(data)
-        return csvService.export(csv, filename)
-    }
+    override suspend fun export(data: List<PackItem>, filename: String): Boolean =
+        exportWithResult(data, filename) == CsvExportResult.Saved
+
+    internal suspend fun exportWithResult(data: List<PackItem>, filename: String): CsvExportResult =
+        csvService.exportWithResult(toCsv(data), filename)
 
     override suspend fun import(): List<PackItem>? {
         val data = csvService.import() ?: return null

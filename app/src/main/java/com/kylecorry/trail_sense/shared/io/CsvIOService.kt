@@ -6,12 +6,17 @@ import com.kylecorry.luna.concurrency.onIO
 import com.kylecorry.luna.streams.readText
 import com.kylecorry.luna.result.getOrNull
 
+internal enum class CsvExportResult { Saved, Cancelled, Failed }
+
 class CsvIOService(private val uriPicker: UriPicker, private val uriService: UriService) :
     IOService<List<List<String>>> {
-    override suspend fun export(data: List<List<String>>, filename: String): Boolean {
-        val uri = uriPicker.create(filename, "text/csv") ?: return false
-        val csvString = CSVConvert.toCSV(data)
-        return uriService.write(uri, csvString)
+    override suspend fun export(data: List<List<String>>, filename: String): Boolean =
+        exportWithResult(data, filename) == CsvExportResult.Saved
+
+    internal suspend fun exportWithResult(data: List<List<String>>, filename: String): CsvExportResult {
+        val uri = uriPicker.create(filename, "text/csv") ?: return CsvExportResult.Cancelled
+        val saved = uriService.write(uri, CSVConvert.toCSV(data))
+        return if (saved) CsvExportResult.Saved else CsvExportResult.Failed
     }
 
     override suspend fun import(): List<List<String>>? = onIO {
